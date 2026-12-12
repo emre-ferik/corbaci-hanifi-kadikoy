@@ -269,8 +269,8 @@ function initBackgroundMusic() {
     // Ignore storage restrictions
   }
 
-  // Soft, atmospheric background level (16%)
-  audio.volume = 0.16;
+  // Very gentle ambient background level (7%)
+  audio.volume = 0.07;
 
   const syncUI = (playing) => {
     toggleBtn.classList.toggle('is-playing', playing);
