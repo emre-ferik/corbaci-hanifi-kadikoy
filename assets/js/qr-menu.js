@@ -199,8 +199,7 @@ function renderContinuousList() {
 
       const rating = document.createElement('span');
       rating.className = 'menu-row-rating';
-      const rText = currentLang === 'tr' ? item.rating : (item.ratingEn || item.rating);
-      rating.textContent = rText ? `★ ${rText}` : '';
+      rating.textContent = '';
 
       const addBtn = document.createElement('button');
       addBtn.type = 'button';

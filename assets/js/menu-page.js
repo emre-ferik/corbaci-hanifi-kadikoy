@@ -133,14 +133,6 @@ function renderContinuousMenu() {
         row.appendChild(desc);
       }
 
-      const ratingText = currentLang === 'tr' ? item.rating : (item.ratingEn || item.rating);
-      if (ratingText) {
-        const r = document.createElement('span');
-        r.className = 'menu-row-rating';
-        r.textContent = `★ ${ratingText}`;
-        row.appendChild(r);
-      }
-
       grid.appendChild(row);
     }
 
