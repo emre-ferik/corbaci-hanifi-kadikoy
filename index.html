@@ -68,6 +68,10 @@
       </nav>
 
       <div class="header-meta">
+        <button id="bg-music-toggle" class="music-btn is-muted" type="button" aria-pressed="false" aria-label="Arka plan müziğini aç veya kapat">
+          <span class="music-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span data-music-label>Müzik Aç</span>
+        </button>
         <span class="status-pill" data-live-status>
           <span class="status-dot" aria-hidden="true"></span>
           <span data-live-status-text>Şu an açık · 08:30–03:30</span>
@@ -381,6 +385,8 @@
       </form>
     </div>
   </dialog>
+
+  <audio id="bg-music" src="assets/audio/gaziantep-ciftetelli.mp3" loop preload="auto"></audio>
 
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 

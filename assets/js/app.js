@@ -255,6 +255,83 @@ document.querySelector('[data-copy-address]')?.addEventListener('click', async (
 
 document.querySelector('[data-print-qr]')?.addEventListener('click', () => window.print());
 
+function initBackgroundMusic() {
+  const audio = document.getElementById('bg-music');
+  const toggleBtn = document.getElementById('bg-music-toggle');
+  const labelEl = toggleBtn?.querySelector('[data-music-label]');
+  if (!audio || !toggleBtn) return;
+
+  const STORAGE_KEY = 'hanifi_music_muted';
+  let userMuted = false;
+  try {
+    userMuted = localStorage.getItem(STORAGE_KEY) === '1';
+  } catch {
+    // Ignore storage restrictions
+  }
+
+  // Soft, atmospheric background level (16%)
+  audio.volume = 0.16;
+
+  const syncUI = (playing) => {
+    toggleBtn.classList.toggle('is-playing', playing);
+    toggleBtn.classList.toggle('is-muted', !playing);
+    toggleBtn.setAttribute('aria-pressed', playing ? 'true' : 'false');
+    if (labelEl) {
+      labelEl.textContent = playing ? 'Müziği Kapat' : 'Müzik Aç';
+    }
+  };
+
+  const tryStart = async () => {
+    if (userMuted) {
+      syncUI(false);
+      return;
+    }
+    try {
+      await audio.play();
+      syncUI(true);
+    } catch {
+      // Browser blocked autoplay until first user gesture
+      syncUI(false);
+      const unlock = async () => {
+        if (userMuted) return;
+        try {
+          await audio.play();
+          syncUI(true);
+        } catch {
+          // Still blocked
+        }
+      };
+      window.addEventListener('pointerdown', unlock, { once: true });
+      window.addEventListener('keydown', unlock, { once: true });
+    }
+  };
+
+  toggleBtn.addEventListener('click', async (e) => {
+    e.stopPropagation();
+    if (!audio.paused) {
+      audio.pause();
+      userMuted = true;
+      try { localStorage.setItem(STORAGE_KEY, '1'); } catch {}
+      syncUI(false);
+    } else {
+      userMuted = false;
+      try { localStorage.setItem(STORAGE_KEY, '0'); } catch {}
+      try {
+        await audio.play();
+        syncUI(true);
+      } catch {
+        syncUI(false);
+      }
+    }
+  });
+
+  audio.addEventListener('play', () => syncUI(true));
+  audio.addEventListener('pause', () => syncUI(false));
+
+  tryStart();
+}
+
+initBackgroundMusic();
 initVideos();
 initWhatsApp();
 initHeaderAndReveal();
