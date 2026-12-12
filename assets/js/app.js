@@ -258,16 +258,10 @@ document.querySelector('[data-print-qr]')?.addEventListener('click', () => windo
 function initBackgroundMusic() {
   const audio = document.getElementById('bg-music');
   const toggleBtn = document.getElementById('bg-music-toggle');
-  const labelEl = toggleBtn?.querySelector('[data-music-label]');
   if (!audio || !toggleBtn) return;
 
-  const STORAGE_KEY = 'hanifi_music_muted';
+  // Always default to ON on every visit (only muted when clicked during session)
   let userMuted = false;
-  try {
-    userMuted = localStorage.getItem(STORAGE_KEY) === '1';
-  } catch {
-    // Ignore storage restrictions
-  }
 
   // Very gentle ambient background level (7%)
   audio.volume = 0.07;
@@ -281,28 +275,32 @@ function initBackgroundMusic() {
     toggleBtn.setAttribute('title', lbl);
   };
 
-  const tryStart = async () => {
-    if (userMuted) {
-      syncUI(false);
-      return;
-    }
+  const unlockEvents = ['pointerdown', 'touchstart', 'keydown'];
+  const removeUnlockers = () => {
+    unlockEvents.forEach((ev) => window.removeEventListener(ev, unlock));
+  };
+
+  const unlock = async (e) => {
+    if (userMuted || e.target?.closest?.('#bg-music-toggle')) return;
     try {
       await audio.play();
       syncUI(true);
+      removeUnlockers();
     } catch {
-      // Browser blocked autoplay until first user gesture
+      // Keep listening for next valid user activation
+    }
+  };
+
+  const tryStart = async () => {
+    if (userMuted) return;
+    try {
+      await audio.play();
+      syncUI(true);
+      removeUnlockers();
+    } catch {
+      // Browser autoplay policy blocked unmuted audio until first gesture
       syncUI(false);
-      const unlock = async () => {
-        if (userMuted) return;
-        try {
-          await audio.play();
-          syncUI(true);
-        } catch {
-          // Still blocked
-        }
-      };
-      window.addEventListener('pointerdown', unlock, { once: true });
-      window.addEventListener('keydown', unlock, { once: true });
+      unlockEvents.forEach((ev) => window.addEventListener(ev, unlock, { passive: true }));
     }
   };
 
@@ -311,11 +309,11 @@ function initBackgroundMusic() {
     if (!audio.paused) {
       audio.pause();
       userMuted = true;
-      try { localStorage.setItem(STORAGE_KEY, '1'); } catch {}
+      removeUnlockers();
       syncUI(false);
     } else {
       userMuted = false;
-      try { localStorage.setItem(STORAGE_KEY, '0'); } catch {}
+      removeUnlockers();
       try {
         await audio.play();
         syncUI(true);
@@ -328,7 +326,12 @@ function initBackgroundMusic() {
   audio.addEventListener('play', () => syncUI(true));
   audio.addEventListener('pause', () => syncUI(false));
 
-  tryStart();
+  if (audio.readyState >= 2) {
+    tryStart();
+  } else {
+    audio.addEventListener('canplay', tryStart, { once: true });
+    tryStart();
+  }
 }
 
 initBackgroundMusic();
