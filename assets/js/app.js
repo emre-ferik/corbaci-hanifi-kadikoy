@@ -276,9 +276,9 @@ function initBackgroundMusic() {
     toggleBtn.classList.toggle('is-playing', playing);
     toggleBtn.classList.toggle('is-muted', !playing);
     toggleBtn.setAttribute('aria-pressed', playing ? 'true' : 'false');
-    if (labelEl) {
-      labelEl.textContent = playing ? 'Müziği Kapat' : 'Müzik Aç';
-    }
+    const lbl = playing ? 'Müziği kapat' : 'Müziği aç';
+    toggleBtn.setAttribute('aria-label', lbl);
+    toggleBtn.setAttribute('title', lbl);
   };
 
   const tryStart = async () => {
