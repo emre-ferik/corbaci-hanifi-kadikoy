@@ -7,10 +7,6 @@ export const MENU_CATEGORIES = [
       {
         name: 'Mercimek Çorbası',
         price: 295,
-        rating: '%86 beğeni · 122 değerlendirme',
-        ratingEn: '86% liked · 122 reviews',
-        badge: 'En Popüler',
-        badgeEn: 'Most Popular',
         desc: 'Bol kolajenli özel tarif. Kıtır ekmek, yeşillik ve çiğ köfte ile servis edilir.',
         descEn: 'Collagen-rich recipe served with crispy croutons, fresh greens, and çiğ köfte.'
       },
@@ -18,42 +14,30 @@ export const MENU_CATEGORIES = [
         name: 'Antep Lahmacunu',
         weight: '140 g',
         price: 275,
-        rating: '%89 beğeni · 89 değerlendirme',
-        ratingEn: '89% liked · 89 reviews',
-        badge: 'En Yüksek Beğeni',
-        badgeEn: 'Top Rated',
         desc: 'Yeşillik ve çiğ köfte ile servis edilir.',
         descEn: 'Served with fresh greens and çiğ köfte.'
       },
       {
         name: 'Atom Çorba',
         price: 595,
-        rating: '%78 beğeni · 14 değerlendirme',
-        ratingEn: '78% liked · 14 reviews',
         desc: 'Gerdan eti, et paça ve kelle paça karışımı. Bol kolajenli özel tarif, hafif acılı, Taşköprü sarımsağı ile hazırlanır. Kıtır ekmek, tırnaklı pide, çiğ köfte ve yeşillikler ile servis edilir.',
         descEn: 'Lamb neck, et paça, and kelle paça blend with Taşköprü garlic. Served with croutons, tırnaklı pide, çiğ köfte, and greens.'
       },
       {
         name: 'Beyran',
         price: 585,
-        rating: '44 değerlendirme',
-        ratingEn: '44 reviews',
         desc: 'Gerçek Antep usulü. Kıtır ekmek, yeşillik ve çiğ köfte ile servis edilir.',
         descEn: 'Authentic Gaziantep style served with croutons, greens, and çiğ köfte.'
       },
       {
         name: 'Kelle Paça',
         price: 585,
-        rating: '%68 beğeni · 38 değerlendirme',
-        ratingEn: '68% liked · 38 reviews',
         desc: '16 saat kaynatılarak yapılır. Bol ilikli kolajenli. Yeşillik, çiğ köfte ve kıtır ekmek ile servis edilir.',
         descEn: 'Simmered for 16 hours. Rich marrow broth served with greens, çiğ köfte, and croutons.'
       },
       {
         name: 'Etli Mercimek Çorbası',
         price: 450,
-        rating: '%73 beğeni · 23 değerlendirme',
-        ratingEn: '73% liked · 23 reviews',
         desc: 'Kıtır ekmek, çiğ köfte ve yeşillik ile servis edilir.',
         descEn: 'Meat-topped lentil soup served with croutons, çiğ köfte, and greens.'
       }
@@ -67,16 +51,12 @@ export const MENU_CATEGORIES = [
       {
         name: 'Mercimek Çorbası',
         price: 295,
-        rating: '%86 beğeni',
-        ratingEn: '86% liked',
         desc: 'Bol kolajenli özel tarif. Kıtır ekmek, yeşillik ve çiğ köfte ile servis edilir.',
         descEn: 'Collagen-rich lentil soup served with croutons, greens, and çiğ köfte.'
       },
       {
         name: 'Etli Mercimek Çorbası',
         price: 450,
-        rating: '%73 beğeni',
-        ratingEn: '73% liked',
         desc: 'Kıtır ekmek, çiğ köfte ve yeşillik ile servis edilir.',
         descEn: 'Served with croutons, çiğ köfte, and greens.'
       },
@@ -89,16 +69,12 @@ export const MENU_CATEGORIES = [
       {
         name: 'Atom Çorba',
         price: 595,
-        rating: '%78 beğeni',
-        ratingEn: '78% liked',
         desc: 'Gerdan eti, et paça ve kelle paça karışımı. Hafif acılı, Taşköprü sarımsağı ile hazırlanır. Kıtır ekmek, tırnaklı pide, çiğ köfte ve yeşillikler ile servis edilir.',
         descEn: 'Lamb neck, et paça, and kelle paça blend with Taşköprü garlic, tırnaklı pide, croutons, çiğ köfte, and greens.'
       },
       {
         name: 'Kelle Paça',
         price: 585,
-        rating: '%68 beğeni',
-        ratingEn: '68% liked',
         desc: '16 saat kaynatılarak yapılır. Bol ilikli kolajenli. Yeşillik, çiğ köfte ve kıtır ekmek ile servis edilir.',
         descEn: 'Simmered for 16 hours. Served with greens, çiğ köfte, and croutons.'
       },
@@ -137,8 +113,6 @@ export const MENU_CATEGORIES = [
         name: 'Antep Lahmacunu',
         weight: '140 g',
         price: 275,
-        rating: '%89 beğeni',
-        ratingEn: '89% liked',
         desc: 'Yeşillik ve çiğ köfte ile servis edilir.',
         descEn: 'Served with greens and çiğ köfte.'
       },
@@ -146,8 +120,6 @@ export const MENU_CATEGORIES = [
         name: 'Soğanlı Lahmacun',
         weight: '150 g',
         price: 295,
-        rating: '%86 beğeni',
-        ratingEn: '86% liked',
         desc: 'İçeriğinde ceviz bulunmaktadır. Yeşillik ve çiğ köfte ile servis edilir.',
         descEn: 'Contains walnuts. Served with greens and çiğ köfte.'
       },
@@ -161,8 +133,6 @@ export const MENU_CATEGORIES = [
       {
         name: 'Fındık Lahmacun',
         price: 220,
-        rating: '%86 beğeni',
-        ratingEn: '86% liked',
         desc: 'Küçük boy lahmacun.',
         descEn: 'Mini lahmacun.'
       },
@@ -304,8 +274,6 @@ export const MENU_CATEGORIES = [
         name: 'Adana Dürüm',
         weight: '130 g',
         price: 585,
-        rating: '%85 beğeni',
-        ratingEn: '85% liked',
         desc: 'Çiğ köfte ile servis edilir.',
         descEn: 'Served with çiğ köfte.'
       },
@@ -313,8 +281,6 @@ export const MENU_CATEGORIES = [
         name: 'Urfa Dürüm',
         weight: '130 g',
         price: 585,
-        rating: '%71 beğeni',
-        ratingEn: '71% liked',
         desc: 'Çiğ köfte ile servis edilir.',
         descEn: 'Served with çiğ köfte.'
       },
@@ -350,8 +316,6 @@ export const MENU_CATEGORIES = [
         name: 'İçli Köfte',
         weight: '100 g',
         price: 270,
-        rating: '%75 beğeni · 20 değerlendirme',
-        ratingEn: '75% liked · 20 reviews',
         desc: '',
         descEn: ''
       },
@@ -394,9 +358,9 @@ export const MENU_CATEGORIES = [
     label: 'İçecekler',
     subtitle: 'Soğuk içecekler',
     items: [
-      { name: 'Ayran', price: 95, rating: '%88 beğeni', ratingEn: '88% liked', desc: '', descEn: '' },
+      { name: 'Ayran', price: 95, desc: '', descEn: '' },
       { name: 'Şalgam', price: 110, desc: '', descEn: '' },
-      { name: 'Kola', price: 110, rating: '%100 beğeni', ratingEn: '100% liked', desc: '', descEn: '' },
+      { name: 'Kola', price: 110, desc: '', descEn: '' },
       { name: 'Fanta', price: 110, desc: '', descEn: '' },
       { name: 'Su', price: 40, desc: '', descEn: '' }
     ]
