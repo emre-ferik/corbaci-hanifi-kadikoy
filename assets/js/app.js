@@ -1,4 +1,4 @@
-import { LANGUAGES, UI_STRINGS } from './i18n.js?v=12';
+import { LANGUAGES, UI_STRINGS } from './i18n.js?v=13';
 
 let currentLang = 'tr';
 try {

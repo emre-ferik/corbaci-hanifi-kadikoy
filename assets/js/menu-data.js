@@ -1,356 +1,368 @@
+// Source: the restaurant's own in-store digital menu (corbacihanifi.netlify.app),
+// imported 13.12.2026. Prices are restaurant prices, VAT included.
+// Weights come from the earlier TGO Yemek branch listing where the dish matches.
+// Photos: assets/menu/*.webp (the restaurant's own product photos, square crops).
+const IMG = (slug) => `assets/menu/${slug}.webp`;
+
 export const MENU_CATEGORIES = [
   {
     id: 'en-sevilenler',
     label: 'En Sevilenler',
     subtitle: 'En çok sipariş edilenler',
     items: [
-      {
-        name: 'Mercimek Çorbası',
-        price: 295,
-        desc: 'Bol kolajenli özel tarif. Kıtır ekmek, yeşillik ve çiğ köfte ile servis edilir.',
-        descEn: 'Collagen-rich recipe served with crispy croutons, fresh greens, and çiğ köfte.'
-      },
-      {
-        name: 'Antep Lahmacunu',
-        weight: '140 g',
-        price: 275,
-        desc: 'Yeşillik ve çiğ köfte ile servis edilir.',
-        descEn: 'Served with fresh greens and çiğ köfte.'
-      },
-      {
-        name: 'Atom Çorba',
-        price: 595,
-        desc: 'Gerdan eti, et paça ve kelle paça karışımı. Bol kolajenli özel tarif, hafif acılı, Taşköprü sarımsağı ile hazırlanır. Kıtır ekmek, tırnaklı pide, çiğ köfte ve yeşillikler ile servis edilir.',
-        descEn: 'Lamb neck, et paça, and kelle paça blend with Taşköprü garlic. Served with croutons, tırnaklı pide, çiğ köfte, and greens.'
-      },
-      {
-        name: 'Beyran',
-        price: 585,
-        desc: 'Gerçek Antep usulü. Kıtır ekmek, yeşillik ve çiğ köfte ile servis edilir.',
-        descEn: 'Authentic Gaziantep style served with croutons, greens, and çiğ köfte.'
-      },
-      {
-        name: 'Kelle Paça',
-        price: 585,
-        desc: '16 saat kaynatılarak yapılır. Bol ilikli kolajenli. Yeşillik, çiğ köfte ve kıtır ekmek ile servis edilir.',
-        descEn: 'Simmered for 16 hours. Rich marrow broth served with greens, çiğ köfte, and croutons.'
-      },
-      {
-        name: 'Etli Mercimek Çorbası',
-        price: 450,
-        desc: 'Kıtır ekmek, çiğ köfte ve yeşillik ile servis edilir.',
-        descEn: 'Meat-topped lentil soup served with croutons, çiğ köfte, and greens.'
-      }
+      { name: 'Beyran', price: 470, img: IMG('paca') },
+      { name: 'Antep Lahmacunu', weight: '140 g', price: 220, img: IMG('findik') },
+      { name: 'Adana Kebap', weight: '250 g', price: 800, img: IMG('adana') },
+      { name: 'Karışık Kebap (2 Kişilik)', price: 3600, img: IMG('karisik-2') },
+      { name: 'Başpınar Lahmacunu', price: 370, img: IMG('baspinar') },
+      { name: 'Antep Yuvalama', price: 480, img: IMG('yuvalama') }
     ]
   },
   {
     id: 'corbalar',
     label: 'Çorbalar',
-    subtitle: 'Kıtır ekmek, tırnaklı pide, yeşillik ve çiğ köfte ikramıyla',
+    subtitle: '15 saat kaynayan kemik suyu, Taşköprü sarımsağı ve tırnaklı pide eşliğinde',
     items: [
       {
         name: 'Mercimek Çorbası',
-        price: 295,
-        desc: 'Bol kolajenli özel tarif. Kıtır ekmek, yeşillik ve çiğ köfte ile servis edilir.',
-        descEn: 'Collagen-rich lentil soup served with croutons, greens, and çiğ köfte.'
+        price: 220,
+        img: IMG('mercimek'),
+        desc: 'Kırmızı mercimek, az pirinç ve günlük et kemik suyu; sarımsak ve pul biberle.',
+        descEn: 'Red lentils, a little rice and fresh bone broth, finished with garlic and chili flakes.'
       },
       {
         name: 'Etli Mercimek Çorbası',
-        price: 450,
-        desc: 'Kıtır ekmek, çiğ köfte ve yeşillik ile servis edilir.',
-        descEn: 'Served with croutons, çiğ köfte, and greens.'
+        price: 370,
+        img: IMG('mercimek'),
+        desc: 'Mercimek çorbası, yumuşacık kuzu eti ile.',
+        descEn: 'Our lentil soup with tender lamb.'
       },
       {
         name: 'Beyran',
-        price: 585,
-        desc: 'Gerçek Antep usulü. Kıtır ekmek, yeşillik ve çiğ köfte ile servis edilir.',
-        descEn: 'Authentic Antep style served with croutons, greens, and çiğ köfte.'
-      },
-      {
-        name: 'Atom Çorba',
-        price: 595,
-        desc: 'Gerdan eti, et paça ve kelle paça karışımı. Hafif acılı, Taşköprü sarımsağı ile hazırlanır. Kıtır ekmek, tırnaklı pide, çiğ köfte ve yeşillikler ile servis edilir.',
-        descEn: 'Lamb neck, et paça, and kelle paça blend with Taşköprü garlic, tırnaklı pide, croutons, çiğ köfte, and greens.'
+        price: 470,
+        img: IMG('paca'),
+        desc: 'Kuzu eti, pirinç, sarımsak ve pul biber; günlük et kemik suyunda Antep usulü.',
+        descEn: 'Gaziantep classic of lamb, rice, garlic and chili in fresh bone broth.'
       },
       {
         name: 'Kelle Paça',
-        price: 585,
-        desc: '16 saat kaynatılarak yapılır. Bol ilikli kolajenli. Yeşillik, çiğ köfte ve kıtır ekmek ile servis edilir.',
-        descEn: 'Simmered for 16 hours. Served with greens, çiğ köfte, and croutons.'
-      },
-      {
-        name: 'Dil Paça',
-        price: 585,
-        desc: 'Kıtır ekmek, tırnaklı pide, çiğ köfte ve yeşillikler ile servis edilir.',
-        descEn: 'Served with croutons, tırnaklı pide, çiğ köfte, and greens.'
+        price: 470,
+        img: IMG('paca'),
+        desc: 'Antep usulü; kuzu kelle eti, et suyu, sarımsak ve pul biber.',
+        descEn: 'Antep style: lamb head meat, broth, garlic and chili flakes.'
       },
       {
         name: 'Et Paça',
-        price: 585,
-        desc: 'Kıtır ekmek, tırnaklı pide, çiğ köfte ve yeşillikler ile servis edilir.',
-        descEn: 'Served with croutons, tırnaklı pide, çiğ köfte, and greens.'
+        price: 470,
+        img: IMG('paca'),
+        desc: 'Kuzu eti ve kemik suyu, uzun saatler ağır ateşte; sarımsak ve pul biberle.',
+        descEn: 'Lamb and bone broth slow-simmered for hours, with garlic and chili.'
       },
       {
-        name: 'Yuvalama',
-        price: 575,
-        desc: 'Özel Antep yuvalama; çiğ köfte ve yeşillikler ile servis edilir.',
-        descEn: 'Special Antep yuvalama served with çiğ köfte and greens.'
+        name: 'Dil Paça',
+        price: 470,
+        img: IMG('paca'),
+        desc: 'Kuzu dil eti, et suyu, sarımsak ve pul biber.',
+        descEn: 'Lamb tongue in broth with garlic and chili flakes.'
       },
       {
-        name: 'Şehriye Çorbası',
-        price: 295,
-        desc: 'Antep usulü baharatlı şehriye çorbası; çiğ köfte, yeşillik ve tırnaklı pide ile servis edilir.',
-        descEn: 'Antep-style spiced vermicelli soup served with çiğ köfte, greens, and tırnaklı pide.'
+        name: 'Karışık Paça',
+        price: 470,
+        img: IMG('paca'),
+        desc: 'Kuzu kelle eti, dil ve beyin bir arada; sarımsak ve pul biberle.',
+        descEn: 'Lamb head meat, tongue and brain together, with garlic and chili.'
+      },
+      {
+        name: 'Beyin Kavurma',
+        price: 470,
+        img: IMG('beyin-kavurma'),
+        desc: 'Kuzu beyni, pul biberle kavrularak.',
+        descEn: 'Lamb brain sautéed with chili flakes.'
+      }
+    ]
+  },
+  {
+    id: 'yoresel',
+    label: 'Yöresel & Güveç',
+    subtitle: 'Antep yuvalama ve taş güveçte Antep tava',
+    items: [
+      {
+        name: 'Antep Yuvalama',
+        price: 480,
+        img: IMG('yuvalama'),
+        desc: 'Yoğurtlu terbiye, haşlanmış nohut, pirinç köfteleri ve kuzu eti; nane yağıyla.',
+        descEn: 'Yogurt broth with chickpeas, tiny rice dumplings and lamb, finished with mint butter.'
+      },
+      {
+        name: 'Antep Tava',
+        price: 1200,
+        img: IMG('antep-tava'),
+        desc: 'Kuzu eti, domates, biber ve sarımsak; taş güveçte fırında ağır ağır.',
+        descEn: 'Lamb, tomato, pepper and garlic, slow-baked in a stone casserole.'
       }
     ]
   },
   {
     id: 'lahmacun-pideler',
     label: 'Lahmacun & Pideler',
-    subtitle: 'Yeşillik ve çiğ köfte eşliğinde fırından sıcak',
+    subtitle: 'Taş fırından sıcak Antep lahmacunları ve pideler',
     items: [
       {
         name: 'Antep Lahmacunu',
         weight: '140 g',
-        price: 275,
-        desc: 'Yeşillik ve çiğ köfte ile servis edilir.',
-        descEn: 'Served with greens and çiğ köfte.'
+        price: 220,
+        img: IMG('findik'),
+        desc: 'İnce hamur; zırh kıyması kuzu, domates, sarımsak, biber ve maydanoz.',
+        descEn: 'Thin crust with hand-minced lamb, tomato, garlic, pepper and parsley.'
+      },
+      {
+        name: 'Başpınar Lahmacunu',
+        price: 370,
+        img: IMG('baspinar'),
+        desc: '1,5 porsiyon; bol iç harçlı büyük boy Antep lahmacunu.',
+        descEn: '1.5 portions: a large Antep lahmacun with a generous topping.'
       },
       {
         name: 'Soğanlı Lahmacun',
         weight: '150 g',
-        price: 295,
-        desc: 'İçeriğinde ceviz bulunmaktadır. Yeşillik ve çiğ köfte ile servis edilir.',
-        descEn: 'Contains walnuts. Served with greens and çiğ köfte.'
+        price: 250,
+        desc: 'Bol soğan, nar ekşisi, ayva ve ceviz ile; tatlı-ekşi Antep usulü.',
+        descEn: 'Onion, pomegranate molasses, quince and walnuts: sweet-sour Antep style.'
+      },
+      {
+        name: 'Fındık Lahmacun',
+        price: 180,
+        img: IMG('findik'),
+        desc: 'Antep lahmacununun küçük boyu; atıştırmalık ya da paylaşmalık.',
+        descEn: 'Mini Antep lahmacun, for a snack or for sharing.'
       },
       {
         name: 'Vegan Lahmacun',
         weight: '140 g',
-        price: 225,
-        desc: 'Bitkisel harçlı vegan lahmacun.',
-        descEn: 'Plant-based vegan lahmacun.'
-      },
-      {
-        name: 'Fındık Lahmacun',
-        price: 220,
-        desc: 'Küçük boy lahmacun.',
-        descEn: 'Mini lahmacun.'
+        price: 200,
+        img: IMG('vegan'),
+        desc: 'Domates, soğan, biber, sarımsak, maydanoz ve zeytinyağlı sebze harcı.',
+        descEn: 'Vegetable topping of tomato, onion, peppers, garlic, parsley and olive oil.'
       },
       {
         name: 'Kaşarlı Pide',
         weight: '180 g',
-        price: 560,
-        desc: 'Çiğ köfte ve yeşillikler ile servis edilir.',
-        descEn: 'Served with çiğ köfte and greens.'
+        price: 490,
+        img: IMG('kasarli-pide'),
+        desc: 'Bol eritmelik kaşar peyniri.',
+        descEn: 'Generous melted kaşar cheese.'
       },
       {
         name: 'Kaşarlı Sucuklu Pide',
         weight: '200 g',
-        price: 675,
-        desc: 'Çiğ köfte ve yeşillikler ile servis edilir.',
-        descEn: 'Served with çiğ köfte and greens.'
-      },
-      {
-        name: 'Kıymalı Pide',
-        weight: '180 g',
-        price: 650,
-        desc: 'Çiğ köfte ve yeşillikler ile servis edilir.',
-        descEn: 'Served with çiğ köfte and greens.'
-      },
-      {
-        name: 'Kaşarlı Kıymalı Pide',
-        weight: '180 g',
-        price: 700,
-        desc: 'Çiğ köfte ve yeşillikler ile servis edilir.',
-        descEn: 'Served with çiğ köfte and greens.'
+        price: 530,
+        desc: 'Kaşar peyniri ve dilim sucuk.',
+        descEn: 'Kaşar cheese and sliced sucuk.'
       },
       {
         name: 'Kuşbaşılı Pide',
         weight: '180 g',
-        price: 725,
-        desc: 'Çiğ köfte ve yeşillikler ile servis edilir.',
-        descEn: 'Served with çiğ köfte and greens.'
+        price: 590,
+        img: IMG('kusbasili-pide'),
+        desc: 'Kuşbaşı kuzu eti, domates ve biber.',
+        descEn: 'Diced lamb, tomato and pepper.'
       },
       {
         name: 'Kaşarlı Kuşbaşılı Pide',
         weight: '200 g',
-        price: 775,
-        desc: 'Çiğ köfte ve yeşillikler ile servis edilir.',
-        descEn: 'Served with çiğ köfte and greens.'
+        price: 640,
+        img: IMG('kasarli-kusbasili-pide'),
+        desc: 'Kuşbaşı kuzu eti, domates, biber ve kaşar.',
+        descEn: 'Diced lamb, tomato, pepper and kaşar cheese.'
+      },
+      {
+        name: 'Kıymalı Pide',
+        weight: '180 g',
+        price: 560,
+        desc: 'Zırh kıyması kuzu, domates, biber ve maydanoz.',
+        descEn: 'Hand-minced lamb, tomato, pepper and parsley.'
+      },
+      {
+        name: 'Kaşarlı Kıymalı Pide',
+        weight: '180 g',
+        price: 610,
+        desc: 'Zırh kıyması kuzu ve bol kaşar.',
+        descEn: 'Hand-minced lamb with plenty of kaşar cheese.'
       },
       {
         name: 'Karışık Pide',
         weight: '180 g',
-        price: 725,
-        desc: 'Çiğ köfte ve yeşillikler ile servis edilir.',
-        descEn: 'Served with çiğ köfte and greens.'
+        price: 650,
+        img: IMG('karisik-pide'),
+        desc: 'Kıyma, kuşbaşı kuzu eti, kaşar ve sucuk.',
+        descEn: 'Minced lamb, diced lamb, kaşar cheese and sucuk.'
       },
       {
         name: 'Tavuklu Pide',
         weight: '180 g',
-        price: 625,
-        desc: 'Çiğ köfte ve yeşillikler ile servis edilir.',
-        descEn: 'Served with çiğ köfte and greens.'
+        price: 500,
+        img: IMG('tavuklu-pide'),
+        desc: 'Kuşbaşı tavuk, domates ve biber.',
+        descEn: 'Diced chicken, tomato and pepper.'
       },
       {
         name: 'Kaşarlı Tavuklu Pide',
         weight: '200 g',
-        price: 675,
-        desc: 'Çiğ köfte ve yeşillikler ile servis edilir.',
-        descEn: 'Served with çiğ köfte and greens.'
+        price: 550,
+        img: IMG('kasarli-tavuklu-pide'),
+        desc: 'Kuşbaşı tavuk, domates, biber ve kaşar.',
+        descEn: 'Diced chicken, tomato, pepper and kaşar cheese.'
       }
     ]
   },
   {
     id: 'kebaplar',
     label: 'Kebaplar',
-    subtitle: 'Yeşillik, ezme ve çiğ köfte eşliğinde',
+    subtitle: 'Köz ateşinde, çift şiş kebaplar ve paylaşmalık karışık tabaklar',
     items: [
       {
         name: 'Adana Kebap',
         weight: '250 g',
-        price: 920,
-        desc: 'Yeşillik, ezme ve çiğ köfte ile servis edilir.',
-        descEn: 'Served with greens, spicy ezme, and çiğ köfte.'
-      },
-      {
-        name: 'Adana Kebap (2 Şiş Zırh)',
-        weight: '240 g',
-        price: 890,
-        desc: 'Zırh kıyması olup 2 şiş olarak servis edilmektedir. Çiğ köfte ve yeşillik ikramı ile.',
-        descEn: 'Hand-minced meat served as 2 skewers with çiğ köfte and greens.'
+        price: 800,
+        img: IMG('adana'),
+        desc: 'Zırh kıyması kuzu ve kuyruk yağı, acılı; lavaş, közlenmiş domates, biber ve soğanla.',
+        descEn: 'Spicy hand-minced lamb with tail fat; with lavash, charred tomato, pepper and onion.'
       },
       {
         name: 'Urfa Kebap',
         weight: '250 g',
-        price: 920,
-        desc: 'Yeşillik ve çiğ köfte ile servis edilir.',
-        descEn: 'Served with greens and çiğ köfte.'
+        price: 800,
+        img: IMG('urfa'),
+        desc: 'Zırh kıyması kuzu ve kuyruk yağı, acısız; lavaş ve közle.',
+        descEn: 'Mild hand-minced lamb with tail fat; with lavash and charred vegetables.'
+      },
+      {
+        name: 'Beyti Kebabı',
+        price: 870,
+        desc: 'Zırh kıyması lavaşa sarılıp dilimlenir, fırınlanır; özel sos ve yoğurtla.',
+        descEn: 'Hand-minced lamb wrapped in lavash, sliced and baked; with tomato sauce and yogurt.'
       },
       {
         name: 'Kuzu Şiş Kuşbaşı',
         weight: '250 g',
-        price: 980,
-        desc: 'Yeşillik ve çiğ köfte ile servis edilir.',
-        descEn: 'Served with greens and çiğ köfte.'
+        price: 890,
+        img: IMG('kuzu-sis'),
+        desc: 'Marine kuşbaşı kuzu eti, dört çöp şiş; lavaş ve közle.',
+        descEn: 'Marinated lamb cubes on four skewers; with lavash and charred vegetables.'
       },
       {
         name: 'Maraş Taraklığı',
         weight: '240 g',
-        price: 980,
-        desc: 'Kuzu kaburga kısmından löp et. Yeşillik ve çiğ köfte ile servis edilir.',
-        descEn: 'Boneless lamb rib cut served with greens and çiğ köfte.'
+        price: 810,
+        img: IMG('maras'),
+        desc: 'Kuzu kaburgadan, doğal yağ dokusuyla köz ateşinde ağır ağır.',
+        descEn: 'Lamb rib cut, slow-grilled over charcoal in its own marbling.'
       },
       {
         name: 'Tavuk Şiş',
         weight: '300 g',
-        price: 750,
-        desc: 'Yeşillik ve çiğ köfte ile servis edilir.',
-        descEn: 'Served with greens and çiğ köfte.'
+        price: 670,
+        img: IMG('tavuk-sis'),
+        desc: 'Pul biberle marine kuşbaşı tavuk, iki çöp şiş.',
+        descEn: 'Chili-marinated chicken cubes on two skewers.'
       },
       {
         name: 'Tavuk Kanat',
         weight: '420 g',
-        price: 825,
-        desc: 'Yeşillik ve çiğ köfte ile servis edilir.',
-        descEn: 'Served with greens and çiğ köfte.'
+        price: 700,
+        img: IMG('tavuk-kanat'),
+        desc: 'Pul biberle marine kanat; dışı çıtır, içi sulu.',
+        descEn: 'Chili-marinated wings, crisp outside and juicy inside.'
       },
       {
-        name: 'Karışık Kebap',
-        weight: '850 g',
-        price: 2500,
-        oldPrice: 3350,
-        desc: '1 şiş tavuk, 1 şiş kanat, 2 şiş kuşbaşı, 1 şiş urfa, 1 şiş adana ve 1 şiş haşhaş. Çiğ köfte, yeşillik, acılı ezme ve salata ile servis edilir.',
-        descEn: 'Chicken shish, wings, 2 lamb shish, Urfa, Adana, and Haşhaş kebab with çiğ köfte, greens, ezme, and salad.'
+        name: 'Karışık Kebap (2 Kişilik)',
+        price: 3600,
+        img: IMG('karisik-2'),
+        desc: 'Adana, tavuk şiş, kuzu şiş ve diğer kebaplar bir tabakta.',
+        descEn: 'Adana, chicken shish, lamb shish and more on one platter.'
+      },
+      {
+        name: 'Karışık Kebap (3 Kişilik)',
+        price: 4900,
+        img: IMG('karisik-3'),
+        desc: 'Kuzu ve tavuk kebap çeşitlerinden doyurucu, paylaşmalık tabak.',
+        descEn: 'A generous sharing platter of lamb and chicken kebabs.'
       }
     ]
   },
   {
     id: 'durumler',
     label: 'Dürümler',
-    subtitle: 'Çiğ köfte eşliğinde',
+    subtitle: 'İnce lavaşa sarılı, köz ateşinden',
     items: [
       {
         name: 'Adana Dürüm',
         weight: '130 g',
-        price: 585,
-        desc: 'Çiğ köfte ile servis edilir.',
-        descEn: 'Served with çiğ köfte.'
+        price: 470,
+        img: IMG('durum'),
+        desc: 'Acılı Adana; soğan, maydanoz ve domatesle.',
+        descEn: 'Spicy Adana with onion, parsley and tomato.'
       },
       {
         name: 'Urfa Dürüm',
         weight: '130 g',
-        price: 585,
-        desc: 'Çiğ köfte ile servis edilir.',
-        descEn: 'Served with çiğ köfte.'
+        price: 470,
+        img: IMG('durum'),
+        desc: 'Acısız Urfa; soğan, maydanoz ve domatesle.',
+        descEn: 'Mild Urfa with onion, parsley and tomato.'
       },
       {
         name: 'Kuzu Şiş Dürüm',
         weight: '130 g',
-        price: 630,
-        desc: 'Çiğ köfte ile servis edilir.',
-        descEn: 'Served with çiğ köfte.'
+        price: 540,
+        img: IMG('durum'),
+        desc: 'Köz ateşinde kuşbaşı kuzu eti.',
+        descEn: 'Charcoal-grilled lamb cubes.'
       },
       {
         name: 'Maraş Taraklığı Dürüm',
         weight: '130 g',
-        price: 630,
-        desc: 'Löp kuzu etinden. Acılı ezme ve çiğ köfte ile servis edilir.',
-        descEn: 'Boneless lamb cut wrap with spicy ezme and çiğ köfte.'
+        price: 480,
+        img: IMG('durum'),
+        desc: 'Kuzu kaburga eti, köz ateşinde.',
+        descEn: 'Charcoal-grilled lamb rib meat.'
       },
       {
         name: 'Tavuk Şiş Dürüm',
         weight: '160 g',
-        price: 550,
-        desc: 'Yoğurtlu köz patlıcan ve çiğ köfte ile servis edilir.',
-        descEn: 'Served with yogurt roasted eggplant and çiğ köfte.'
+        price: 420,
+        img: IMG('durum'),
+        desc: 'Pul biberle marine tavuk.',
+        descEn: 'Chili-marinated chicken.'
       }
     ]
   },
   {
     id: 'ara-sicaklar',
     label: 'Ara Sıcaklar',
-    subtitle: 'Eşlikçiler ve ev yapımı turşu',
+    subtitle: 'İçli köfte, dolma ve çiğ köfte',
     items: [
       {
         name: 'İçli Köfte',
         weight: '100 g',
+        price: 210,
+        img: IMG('icli-kofte'),
+        desc: 'Bulgur ve irmik kabuk; kuzu kıyması, soğan ve cevizli iç.',
+        descEn: 'Bulgur and semolina shell filled with minced lamb, onion and walnuts.'
+      },
+      {
+        name: 'Dolma',
         price: 270,
-        desc: '',
-        descEn: ''
+        img: IMG('dolma'),
+        desc: 'Bir porsiyon: iki patlıcan, bir biber dolması.',
+        descEn: 'One portion: two stuffed aubergines and one stuffed pepper.'
       },
       {
         name: 'Çiğ Köfte Porsiyon',
-        price: 350,
-        desc: '',
-        descEn: ''
-      },
-      {
-        name: 'Ev Yapımı Karışık Turşu',
-        weight: '150 g',
-        price: 150,
-        desc: 'Hakiki ev yapımı karışık turşu (150 g).',
-        descEn: 'Homemade mixed pickles (150 g).'
+        price: 320,
+        desc: 'İnce bulgur, soğan, sarımsak, salça ve maydanoz ile yoğrulur.',
+        descEn: 'Fine bulgur kneaded with onion, garlic, pepper paste and parsley.'
       }
-    ]
-  },
-  {
-    id: 'avantajli-menuler',
-    label: 'Avantajlı Menüler',
-    subtitle: 'Set menüler ve lahmacun paketleri',
-    items: [
-      { name: 'Adana Dürüm Menü', price: 675, desc: 'Çiğ köfte ile servis edilir.', descEn: 'Served with çiğ köfte.' },
-      { name: 'Urfa Dürüm Menü', price: 675, desc: 'Çiğ köfte ile servis edilir.', descEn: 'Served with çiğ köfte.' },
-      { name: 'Kaşarlı Kuşbaşılı Pide Menü', price: 850, desc: '', descEn: '' },
-      { name: 'Tavuk Kanat Menü', price: 925, desc: 'Çiğ köfte, yeşillik tabağı ve soslu soğan ile servis edilir.', descEn: 'Served with çiğ köfte, greens, and seasoned onions.' },
-      { name: 'Adana Kebap Menü', price: 975, desc: 'Çiğ köfte, yeşillik tabağı ve soslu soğan ile servis edilir.', descEn: 'Served with çiğ köfte, greens, and seasoned onions.' },
-      { name: 'Çorba + Kuşbaşılı Pide + Ayran', price: 975, desc: '', descEn: '' },
-      { name: '3 Lahmacun + 1 Mercimek Çorbası', price: 1000, desc: 'Çiğ köfte, yeşillik ve kıtır ekmek ile servis edilir.', descEn: 'Served with çiğ köfte, greens, and croutons.' },
-      { name: '2 Lahmacun + Mercimek Çorbası + İçli Köfte', price: 1100, desc: 'Kıtır ekmek, çiğ köfte ve yeşillik tabağı ile servis edilir.', descEn: 'Served with croutons, çiğ köfte, and greens.' },
-      { name: '5 Lahmacun Paketi', price: 1250, desc: '', descEn: '' },
-      { name: '3 Lahmacun + 2 Mercimek + 2 İçli Köfte', price: 1650, desc: '', descEn: '' },
-      { name: '2 Mercimek + 4 Lahmacun + 2 İçli Köfte + 1 L Ayran', price: 1950, desc: '', descEn: '' },
-      { name: '10 Lahmacun Paketi', price: 2200, desc: '', descEn: '' }
     ]
   },
   {
@@ -358,11 +370,11 @@ export const MENU_CATEGORIES = [
     label: 'İçecekler',
     subtitle: 'Soğuk içecekler',
     items: [
-      { name: 'Ayran', price: 95, desc: '', descEn: '' },
-      { name: 'Şalgam', price: 110, desc: '', descEn: '' },
-      { name: 'Kola', price: 110, desc: '', descEn: '' },
-      { name: 'Fanta', price: 110, desc: '', descEn: '' },
-      { name: 'Su', price: 40, desc: '', descEn: '' }
+      { name: 'Ayran', price: 80, desc: '', descEn: '' },
+      { name: 'Şalgam', price: 90, desc: 'Acılı ya da acısız.', descEn: 'Hot or mild.' },
+      { name: 'Kola', price: 90, desc: '', descEn: '' },
+      { name: 'Fanta', price: 90, desc: '', descEn: '' },
+      { name: 'Su', price: 30, desc: '', descEn: '' }
     ]
   }
 ];

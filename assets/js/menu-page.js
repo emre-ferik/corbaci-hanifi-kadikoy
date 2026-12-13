@@ -1,5 +1,5 @@
-import { MENU_CATEGORIES } from './menu-data.js?v=12';
-import { LANGUAGES, UI_STRINGS, CATEGORY_LABELS, DISH_NAMES } from './i18n.js?v=12';
+import { MENU_CATEGORIES } from './menu-data.js?v=13';
+import { LANGUAGES, UI_STRINGS, CATEGORY_LABELS, DISH_NAMES } from './i18n.js?v=13';
 
 let currentLang = 'tr';
 try {
@@ -59,8 +59,20 @@ function renderSignature(cat, dishIds) {
 
   for (const item of cat.items) {
     const card = document.createElement('a');
-    card.className = 'sig-card';
+    card.className = item.img ? 'sig-card has-img' : 'sig-card';
     card.href = `#${dishIds.get(item.name) || 'corbalar'}`;
+
+    if (item.img) {
+      const img = document.createElement('img');
+      img.className = 'sig-img';
+      img.src = item.img;
+      img.alt = '';
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      img.width = 640;
+      img.height = 640;
+      card.appendChild(img);
+    }
 
     const name = document.createElement('span');
     name.className = 'sig-name';
@@ -86,6 +98,30 @@ function renderSignature(cat, dishIds) {
 
   section.append(head, grid);
   return section;
+}
+
+// Large photo view for a dish (native <dialog>, closes on backdrop tap or Esc)
+let photoDialog = null;
+function openPhoto(item) {
+  if (!photoDialog) {
+    photoDialog = document.createElement('dialog');
+    photoDialog.className = 'photo-dialog';
+    photoDialog.innerHTML = `
+      <figure>
+        <img alt="" width="640" height="640">
+        <figcaption><span class="photo-name"></span><span class="photo-price"></span></figcaption>
+      </figure>
+      <button type="button" class="photo-close" aria-label="×">×</button>`;
+    photoDialog.addEventListener('click', (e) => {
+      if (e.target === photoDialog || e.target.closest('.photo-close')) photoDialog.close();
+    });
+    document.body.appendChild(photoDialog);
+  }
+  photoDialog.querySelector('img').src = item.img;
+  photoDialog.querySelector('img').alt = getDishName(item);
+  photoDialog.querySelector('.photo-name').textContent = getDishName(item);
+  photoDialog.querySelector('.photo-price').textContent = formatPrice(item.price);
+  photoDialog.showModal();
 }
 
 // Highlight the category currently on screen in the sticky jump bar
@@ -237,14 +273,36 @@ function renderContinuousMenu() {
       leader.setAttribute('aria-hidden', 'true');
 
       top.append(nameWrap, leader, priceWrap);
-      row.appendChild(top);
+
+      // Rows with a photo: thumbnail on the side, opens large on tap.
+      let body = row;
+      if (item.img) {
+        row.classList.add('has-img');
+        const thumb = document.createElement('button');
+        thumb.type = 'button';
+        thumb.className = 'menu-row-thumb';
+        thumb.setAttribute('aria-label', getDishName(item));
+        const img = document.createElement('img');
+        img.src = item.img;
+        img.alt = '';
+        img.loading = 'lazy';
+        img.decoding = 'async';
+        img.width = 640;
+        img.height = 640;
+        thumb.appendChild(img);
+        thumb.addEventListener('click', () => openPhoto(item));
+        body = document.createElement('div');
+        body.className = 'menu-row-body';
+        row.append(thumb, body);
+      }
+      body.appendChild(top);
 
       const descText = getDishDesc(item);
       if (descText) {
         const desc = document.createElement('p');
         desc.className = 'menu-row-desc';
         desc.textContent = descText;
-        row.appendChild(desc);
+        body.appendChild(desc);
       }
 
       grid.appendChild(row);
