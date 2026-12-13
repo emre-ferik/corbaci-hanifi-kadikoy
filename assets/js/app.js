@@ -85,8 +85,57 @@ function showToast(message) {
   }, 2400);
 }
 
+// Lazy video loading: no video bytes are fetched until the element is near the
+// viewport. Phones (<=820px) get lighter "-mobile" encodes. Videos auto-pause
+// when scrolled away and resume when back, unless the visitor paused them.
+// Data Saver / reduced motion: poster only, video loads on tap.
+const MOBILE_MQ = window.matchMedia('(max-width: 820px)');
+
+function ensureVideoSrc(v) {
+  if (v.dataset.loaded) return;
+  const mobile = v.dataset.srcMobile;
+  v.src = MOBILE_MQ.matches && mobile ? mobile : v.dataset.src;
+  v.dataset.loaded = '1';
+}
+
+function playVideo(v) {
+  ensureVideoSrc(v);
+  return v.play().catch(() => {});
+}
+
 function initVideos() {
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const saveData = Boolean(navigator.connection && navigator.connection.saveData);
+  const autoPlayAllowed = !prefersReduced && !saveData;
+
+  const lazyVideos = Array.from(document.querySelectorAll('video[data-src]'));
+  const inView = new WeakMap();
+
+  // Visitor-initiated pause/play is remembered so scrolling doesn't override it
+  const setUserPaused = (v, paused) => {
+    if (paused) v.dataset.userPaused = '1';
+    else delete v.dataset.userPaused;
+  };
+
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          const v = entry.target;
+          inView.set(v, entry.isIntersecting);
+          if (entry.isIntersecting) {
+            if (autoPlayAllowed && !v.dataset.userPaused) playVideo(v);
+          } else if (!v.paused) {
+            v.pause();
+          }
+        });
+      },
+      { rootMargin: '200px 0px', threshold: 0 }
+    );
+    lazyVideos.forEach((v) => io.observe(v));
+  } else if (autoPlayAllowed) {
+    lazyVideos.forEach((v) => playVideo(v));
+  }
 
   // Single Hero intro video + live 2px gold progress bar + pause/play toggle
   const heroVideo = document.getElementById('hero-main-video');
@@ -100,7 +149,6 @@ function initVideos() {
       heroPauseBtn.setAttribute('aria-label', heroVideo.paused ? 'Videoyu oynat' : 'Videoyu duraklat');
     };
 
-    if (prefersReduced) heroVideo.pause();
     syncHeroBtn();
     heroVideo.addEventListener('play', syncHeroBtn);
     heroVideo.addEventListener('pause', syncHeroBtn);
@@ -112,8 +160,13 @@ function initVideos() {
     });
 
     heroPauseBtn?.addEventListener('click', () => {
-      if (heroVideo.paused) heroVideo.play().catch(() => {});
-      else heroVideo.pause();
+      if (heroVideo.paused) {
+        setUserPaused(heroVideo, false);
+        playVideo(heroVideo);
+      } else {
+        setUserPaused(heroVideo, true);
+        heroVideo.pause();
+      }
       syncHeroBtn();
     });
   }
@@ -121,7 +174,7 @@ function initVideos() {
   // 5-square horizontal video row controls (individual click + master pause/play)
   const squareCards = Array.from(document.querySelectorAll('[data-square-video]'));
   const masterBtn = document.getElementById('strip-pause-all');
-  let allPaused = prefersReduced;
+  let allPaused = !autoPlayAllowed;
 
   const syncSquare = (card) => {
     const v = card.querySelector('video');
@@ -132,12 +185,18 @@ function initVideos() {
   squareCards.forEach((card) => {
     const v = card.querySelector('video');
     if (!v) return;
-    if (prefersReduced) v.pause();
     syncSquare(card);
+    v.addEventListener('play', () => syncSquare(card));
+    v.addEventListener('pause', () => syncSquare(card));
 
     const toggle = () => {
-      if (v.paused) v.play().catch(() => {});
-      else v.pause();
+      if (v.paused) {
+        setUserPaused(v, false);
+        playVideo(v);
+      } else {
+        setUserPaused(v, true);
+        v.pause();
+      }
       syncSquare(card);
     };
 
@@ -160,8 +219,9 @@ function initVideos() {
       squareCards.forEach((card) => {
         const v = card.querySelector('video');
         if (!v) return;
+        setUserPaused(v, allPaused);
         if (allPaused) v.pause();
-        else v.play().catch(() => {});
+        else if (inView.get(v) !== false) playVideo(v);
         syncSquare(card);
       });
       syncMaster();
@@ -260,10 +320,7 @@ function initBackgroundMusic() {
   const toggleBtn = document.getElementById('bg-music-toggle');
   if (!audio || !toggleBtn) return;
 
-  // Always default to ON on every visit (only muted when clicked during session)
-  let userMuted = false;
-
-  // Very gentle ambient background level (7%)
+  // Off by default: the mp3 is only downloaded when the visitor taps the button
   audio.volume = 0.07;
 
   const syncUI = (playing) => {
@@ -275,48 +332,13 @@ function initBackgroundMusic() {
     toggleBtn.setAttribute('title', lbl);
   };
 
-  const unlockEvents = ['pointerdown', 'touchstart', 'keydown'];
-  const removeUnlockers = () => {
-    unlockEvents.forEach((ev) => window.removeEventListener(ev, unlock));
-  };
-
-  const unlock = async (e) => {
-    if (userMuted || e.target?.closest?.('#bg-music-toggle')) return;
-    try {
-      await audio.play();
-      syncUI(true);
-      removeUnlockers();
-    } catch {
-      // Keep listening for next valid user activation
-    }
-  };
-
-  const tryStart = async () => {
-    if (userMuted) return;
-    try {
-      await audio.play();
-      syncUI(true);
-      removeUnlockers();
-    } catch {
-      // Browser autoplay policy blocked unmuted audio until first gesture
-      syncUI(false);
-      unlockEvents.forEach((ev) => window.addEventListener(ev, unlock, { passive: true }));
-    }
-  };
-
   toggleBtn.addEventListener('click', async (e) => {
     e.stopPropagation();
     if (!audio.paused) {
       audio.pause();
-      userMuted = true;
-      removeUnlockers();
-      syncUI(false);
     } else {
-      userMuted = false;
-      removeUnlockers();
       try {
         await audio.play();
-        syncUI(true);
       } catch {
         syncUI(false);
       }
@@ -325,13 +347,7 @@ function initBackgroundMusic() {
 
   audio.addEventListener('play', () => syncUI(true));
   audio.addEventListener('pause', () => syncUI(false));
-
-  if (audio.readyState >= 2) {
-    tryStart();
-  } else {
-    audio.addEventListener('canplay', tryStart, { once: true });
-    tryStart();
-  }
+  syncUI(false);
 }
 
 initBackgroundMusic();

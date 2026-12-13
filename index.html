@@ -63,7 +63,7 @@
       </nav>
 
       <div class="header-meta">
-        <button id="bg-music-toggle" class="music-btn is-playing" type="button" aria-pressed="true" aria-label="Müziği kapat" title="Müziği kapat">
+        <button id="bg-music-toggle" class="music-btn is-muted" type="button" aria-pressed="false" aria-label="Müziği aç" title="Müziği aç">
           <svg class="icon-sound-on" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
             <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
@@ -118,13 +118,13 @@
         <div class="hero-media">
           <video
             id="hero-main-video"
-            src="assets/video/hanifi-tanitim-hero.mp4?v=6"
+            data-src="assets/video/hanifi-tanitim-hero.mp4?v=7"
+            data-src-mobile="assets/video/hanifi-tanitim-hero-mobile.mp4?v=7"
             poster="assets/video/hanifi-tanitim-poster.webp?v=6"
             muted
             loop
             playsinline
-            autoplay
-            preload="metadata"
+            preload="none"
             aria-label="Çorbacı Hanifi Kadıköy Gaziantep lezzetleri tanıtım videosu"
           ></video>
 
@@ -199,7 +199,7 @@
 
       <div class="video-strip-5" aria-label="Çorbacı Hanifi Kadıköy mutfak videoları">
         <div class="video-square" role="button" tabindex="0" data-square-video aria-label="Beyin Kavurma ve Çorba videosunu oynat veya duraklat">
-          <video src="assets/video/mutfak-tezgah-reel.mp4" poster="assets/video/mutfak-tezgah-poster.webp" muted loop playsinline autoplay preload="metadata"></video>
+          <video data-src="assets/video/mutfak-tezgah-reel.mp4?v=7" data-src-mobile="assets/video/mutfak-tezgah-reel-mobile.mp4?v=7" poster="assets/video/mutfak-tezgah-poster.webp?v=7" muted loop playsinline preload="none"></video>
           <div class="video-square-caption">
             <strong>Beyin Kavurma &amp; Çorba</strong>
             <span class="video-square-state" aria-hidden="true">❚❚</span>
@@ -207,7 +207,7 @@
         </div>
 
         <div class="video-square" role="button" tabindex="0" data-square-video aria-label="Alacalı Antep Lahmacunu videosunu oynat veya duraklat">
-          <video src="assets/video/antep-lahmacun-reel.mp4" poster="assets/video/antep-lahmacun-poster.webp" muted loop playsinline autoplay preload="metadata"></video>
+          <video data-src="assets/video/antep-lahmacun-reel.mp4?v=7" data-src-mobile="assets/video/antep-lahmacun-reel-mobile.mp4?v=7" poster="assets/video/antep-lahmacun-poster.webp?v=7" muted loop playsinline preload="none"></video>
           <div class="video-square-caption">
             <strong>Alacalı Antep Lahmacunu</strong>
             <span class="video-square-state" aria-hidden="true">❚❚</span>
@@ -215,7 +215,7 @@
         </div>
 
         <div class="video-square" role="button" tabindex="0" data-square-video aria-label="Zırhta Adana Kebap videosunu oynat veya duraklat">
-          <video src="assets/video/zirh-adana-reel.mp4" poster="assets/video/zirh-adana-poster.webp" muted loop playsinline autoplay preload="metadata"></video>
+          <video data-src="assets/video/zirh-adana-reel.mp4?v=7" data-src-mobile="assets/video/zirh-adana-reel-mobile.mp4?v=7" poster="assets/video/zirh-adana-poster.webp?v=7" muted loop playsinline preload="none"></video>
           <div class="video-square-caption">
             <strong>Zırhta Adana Kebap</strong>
             <span class="video-square-state" aria-hidden="true">❚❚</span>
@@ -223,7 +223,7 @@
         </div>
 
         <div class="video-square" role="button" tabindex="0" data-square-video aria-label="Başpınar Lahmacunu videosunu oynat veya duraklat">
-          <video src="assets/video/baspinar-lahmacun-reel.mp4" poster="assets/video/baspinar-lahmacun-poster.webp" muted loop playsinline autoplay preload="metadata"></video>
+          <video data-src="assets/video/baspinar-lahmacun-reel.mp4?v=7" data-src-mobile="assets/video/baspinar-lahmacun-reel-mobile.mp4?v=7" poster="assets/video/baspinar-lahmacun-poster.webp?v=7" muted loop playsinline preload="none"></video>
           <div class="video-square-caption">
             <strong>Başpınar Lahmacunu</strong>
             <span class="video-square-state" aria-hidden="true">❚❚</span>
@@ -231,7 +231,7 @@
         </div>
 
         <div class="video-square" role="button" tabindex="0" data-square-video aria-label="Karışık Kebap Tepsisi videosunu oynat veya duraklat">
-          <video src="assets/video/ocakbasi-ozel-reel.mp4" poster="assets/video/ocakbasi-ozel-poster.webp" muted loop playsinline autoplay preload="metadata"></video>
+          <video data-src="assets/video/ocakbasi-ozel-reel.mp4?v=7" data-src-mobile="assets/video/ocakbasi-ozel-reel-mobile.mp4?v=7" poster="assets/video/ocakbasi-ozel-poster.webp?v=7" muted loop playsinline preload="none"></video>
           <div class="video-square-caption">
             <strong>Karışık Kebap Tepsisi</strong>
             <span class="video-square-state" aria-hidden="true">❚❚</span>
@@ -387,10 +387,10 @@
     </div>
   </dialog>
 
-  <audio id="bg-music" src="assets/audio/gaziantep-ciftetelli.mp3" autoplay loop preload="auto"></audio>
+  <audio id="bg-music" src="assets/audio/gaziantep-ciftetelli.mp3?v=2" loop preload="none"></audio>
 
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
-  <script type="module" src="assets/js/app.js?v=9"></script>
+  <script type="module" src="assets/js/app.js?v=10"></script>
 </body>
 </html>
