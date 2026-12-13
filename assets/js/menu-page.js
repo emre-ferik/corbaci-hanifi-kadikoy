@@ -1,5 +1,5 @@
-import { MENU_CATEGORIES } from './menu-data.js?v=9';
-import { LANGUAGES, UI_STRINGS, CATEGORY_LABELS, DISH_NAMES } from './i18n.js?v=9';
+import { MENU_CATEGORIES } from './menu-data.js?v=11';
+import { LANGUAGES, UI_STRINGS, CATEGORY_LABELS, DISH_NAMES } from './i18n.js?v=11';
 
 let currentLang = 'tr';
 try {
@@ -29,6 +29,95 @@ const getCatMeta = (cat) => {
   return entry ? { label: entry[0], subtitle: entry[1] } : { label: cat.label, subtitle: cat.subtitle };
 };
 
+const SIGNATURE_ID = 'en-sevilenler';
+
+const slugify = (s) =>
+  normalize(s)
+    .replace(/ı/g, 'i')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+
+// "En Sevilenler": compact signature cards (name + price) that link to the
+// full row in its own category, instead of repeating every description.
+function renderSignature(cat, dishIds) {
+  const { label, subtitle } = getCatMeta(cat);
+
+  const section = document.createElement('section');
+  section.id = cat.id;
+  section.className = 'menu-cat-block';
+
+  const head = document.createElement('div');
+  head.className = 'menu-cat-head';
+  const h2 = document.createElement('h2');
+  h2.textContent = label;
+  const p = document.createElement('p');
+  p.textContent = subtitle;
+  head.append(h2, p);
+
+  const grid = document.createElement('div');
+  grid.className = 'sig-grid';
+
+  for (const item of cat.items) {
+    const card = document.createElement('a');
+    card.className = 'sig-card';
+    card.href = `#${dishIds.get(item.name) || 'corbalar'}`;
+
+    const name = document.createElement('span');
+    name.className = 'sig-name';
+    name.textContent = getDishName(item);
+    if (item.weight) {
+      const w = document.createElement('span');
+      w.className = 'menu-row-weight';
+      w.textContent = item.weight;
+      name.appendChild(w);
+    }
+
+    const price = document.createElement('span');
+    price.className = 'sig-price';
+    price.textContent = formatPrice(item.price);
+
+    const see = document.createElement('span');
+    see.className = 'sig-see';
+    see.textContent = t('sigSee');
+
+    card.append(name, price, see);
+    grid.appendChild(card);
+  }
+
+  section.append(head, grid);
+  return section;
+}
+
+// Highlight the category currently on screen in the sticky jump bar
+let spyObserver = null;
+function initScrollSpy() {
+  spyObserver?.disconnect();
+  const nav = document.getElementById('menu-jump-links');
+  if (!nav || !('IntersectionObserver' in window)) return;
+
+  const setActive = (id) => {
+    nav.querySelectorAll('.menu-jump-link').forEach((a) => {
+      const on = a.getAttribute('href') === `#${id}`;
+      if (on) {
+        a.setAttribute('aria-current', 'true');
+        a.scrollIntoView({ block: 'nearest', inline: 'center' });
+      } else {
+        a.removeAttribute('aria-current');
+      }
+    });
+  };
+
+  spyObserver = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) setActive(entry.target.id);
+      }
+    },
+    { rootMargin: '-35% 0px -60% 0px' }
+  );
+  document.querySelectorAll('.menu-cat-block').forEach((s) => spyObserver.observe(s));
+}
+
 function renderJumpLinks() {
   const nav = document.getElementById('menu-jump-links');
   if (!nav) return;
@@ -53,9 +142,25 @@ function renderContinuousMenu() {
   const q = normalize((searchInput?.value ?? '').trim());
   let totalRendered = 0;
 
+  // Anchor id for each dish's first appearance in a regular category,
+  // so signature cards can jump straight to the full row.
+  const dishIds = new Map();
+  for (const cat of MENU_CATEGORIES) {
+    if (cat.id === SIGNATURE_ID) continue;
+    for (const item of cat.items) {
+      if (!dishIds.has(item.name)) dishIds.set(item.name, `yemek-${slugify(item.name)}`);
+    }
+  }
+  const assignedIds = new Set();
+
   for (const cat of MENU_CATEGORIES) {
     // Skip duplicate "En Sevilenler" when searching so results don't repeat
-    if (q && cat.id === 'en-sevilenler') continue;
+    if (q && cat.id === SIGNATURE_ID) continue;
+
+    if (cat.id === SIGNATURE_ID) {
+      host.appendChild(renderSignature(cat, dishIds));
+      continue;
+    }
 
     const matchingItems = q
       ? cat.items.filter((item) => {
@@ -88,6 +193,11 @@ function renderContinuousMenu() {
     for (const item of matchingItems) {
       const row = document.createElement('article');
       row.className = 'menu-row';
+      const rowId = dishIds.get(item.name);
+      if (rowId && !assignedIds.has(rowId)) {
+        row.id = rowId;
+        assignedIds.add(rowId);
+      }
 
       const top = document.createElement('div');
       top.className = 'menu-row-top';
@@ -122,7 +232,11 @@ function renderContinuousMenu() {
       price.textContent = formatPrice(item.price);
       priceWrap.appendChild(price);
 
-      top.append(nameWrap, priceWrap);
+      const leader = document.createElement('span');
+      leader.className = 'menu-row-leader';
+      leader.setAttribute('aria-hidden', 'true');
+
+      top.append(nameWrap, leader, priceWrap);
       row.appendChild(top);
 
       const descText = getDishDesc(item);
@@ -154,6 +268,8 @@ function renderContinuousMenu() {
     `;
     host.appendChild(banner);
   }
+
+  initScrollSpy();
 }
 
 function applyLang(lang) {
@@ -210,5 +326,17 @@ clearBtn?.addEventListener('click', () => {
   clearBtn.hidden = true;
   renderContinuousMenu();
 });
+
+// Keep the sticky jump bar just under the sticky header (header height varies by width)
+const syncHeaderOffset = () => {
+  const header = document.querySelector('.site-header');
+  if (!header) return;
+  const sticky = getComputedStyle(header).position === 'sticky';
+  document.documentElement.style.setProperty('--header-h', `${sticky ? header.offsetHeight : 0}px`);
+  const jump = document.querySelector('.menu-jump-bar');
+  if (jump) document.documentElement.style.setProperty('--jump-h', `${jump.offsetHeight}px`);
+};
+syncHeaderOffset();
+window.addEventListener('resize', syncHeaderOffset, { passive: true });
 
 applyLang(currentLang);

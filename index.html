@@ -10,8 +10,9 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/styles.css?v=8">
+  <link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@400;500;600&family=Markazi+Text:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/video/hanifi-tanitim-poster.webp?v=6" fetchpriority="high">
+  <link rel="stylesheet" href="assets/css/styles.css?v=9">
 
   <script type="application/ld+json">
   {
@@ -105,7 +106,7 @@
           </p>
 
           <div class="hero-actions">
-            <a class="btn btn-primary" href="menu.html" data-menu-link data-i18n="heroCtaMenu">Menüye göz at</a>
+            <a class="btn btn-primary btn-go" href="menu.html" data-menu-link data-i18n="heroCtaMenu">Menüye göz at</a>
             <a class="btn btn-outline-light" href="#iletisim" data-i18n="heroCtaMap">Yol tarifi al</a>
           </div>
 
@@ -128,6 +129,15 @@
             aria-label="Çorbacı Hanifi Kadıköy Gaziantep lezzetleri tanıtım videosu"
           ></video>
 
+          <svg class="seal" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+            <defs><path id="seal-ring" d="M60,60 m-43,0 a43,43 0 1,1 86,0 a43,43 0 1,1 -86,0"/></defs>
+            <circle cx="60" cy="60" r="57" fill="rgba(26,11,8,0.72)" stroke="currentColor" stroke-width="1"/>
+            <circle cx="60" cy="60" r="52" fill="none" stroke="currentColor" stroke-width="0.6" stroke-dasharray="1.6 2.4"/>
+            <circle cx="60" cy="60" r="31" fill="none" stroke="currentColor" stroke-width="0.8"/>
+            <g class="seal-ring"><text font-size="10" font-weight="600" fill="currentColor" font-family="Plus Jakarta Sans, sans-serif"><textPath href="#seal-ring" textLength="268" lengthAdjust="spacing">GAZİANTEP USULÜ · KADIKÖY · 08:30–03:30 ·</textPath></text></g>
+            <text x="60" y="68" text-anchor="middle" font-size="25" fill="currentColor" font-family="Newsreader, Georgia, serif" letter-spacing="-1">ÇH</text>
+          </svg>
+
           <div class="hero-stage-bar">
             <button id="hero-pause-btn" class="video-toggle-btn" type="button" aria-label="Videoyu duraklat">❚❚</button>
             <span class="hero-caption">Çorbacı Hanifi · Kadıköy</span>
@@ -147,11 +157,12 @@
           <p class="eyebrow" style="color: var(--spice);" data-i18n="trioEyebrow">Hanifi’nin Üç Temeli</p>
           <h2 id="pillars-heading" class="section-heading" data-i18n="trioHeading">Çorba, fırın &amp; ocakbaşı</h2>
         </div>
-        <a class="btn btn-outline-dark" href="menu.html" data-menu-link data-i18n="galleryBtn">Tüm menüyü gör</a>
+        <a class="btn btn-outline-dark btn-go" href="menu.html" data-menu-link data-i18n="galleryBtn">Tüm menüyü gör</a>
       </div>
 
       <div class="pillars-grid">
         <a class="pillar-card" href="menu.html#corbalar" data-menu-hash="#corbalar">
+          <span class="pillar-media"><img src="assets/video/mutfak-tezgah-poster.webp" alt="" loading="lazy" decoding="async"></span>
           <span class="pillar-tag" data-i18n="trio1Tag">16 Saat Kısık Ateş · 9 Çeşit</span>
           <h3 data-i18n="trio1Title">İlikli Çorbalar &amp; Beyran</h3>
           <p data-i18n="trio1Desc">Mercimek, Etli Mercimek, Beyran, Taşköprü sarımsaklı Atom, 16 saat kaynatılan Kelle Paça, Dil Paça, Et Paça, Yuvalama ve Şehriye.</p>
@@ -159,6 +170,7 @@
         </a>
 
         <a class="pillar-card" href="menu.html#lahmacun-pideler" data-menu-hash="#lahmacun-pideler">
+          <span class="pillar-media"><img src="assets/video/antep-lahmacun-poster.webp" alt="" loading="lazy" decoding="async"></span>
           <span class="pillar-tag" data-i18n="trio2Tag">Fırından Sıcak · 13 Çeşit</span>
           <h3 data-i18n="trio2Title">Antep Lahmacun &amp; Pideler</h3>
           <p data-i18n="trio2Desc">140 g Antep Lahmacunu, cevizli Soğanlı Lahmacun, Vegan ve Fındık Lahmacun ile bol malzemeli pide çeşitleri.</p>
@@ -166,12 +178,31 @@
         </a>
 
         <a class="pillar-card" href="menu.html#kebaplar" data-menu-hash="#kebaplar">
+          <span class="pillar-media"><img src="assets/video/zirh-adana-poster.webp" alt="" loading="lazy" decoding="async"></span>
           <span class="pillar-tag" data-i18n="trio3Tag">Zırh Kıyması · 13 Çeşit</span>
           <h3 data-i18n="trio3Title">Kebaplar &amp; Dürümler</h3>
           <p data-i18n="trio3Desc">250 g Adana ve Urfa, Kuzu Şiş, kuzu kaburgadan Maraş Taraklığı, 850 g Karışık Kebap ve sıcak lavaş dürümler.</p>
           <span class="pillar-link" data-i18n="trio3Link">Kebapları gör →</span>
         </a>
       </div>
+    </section>
+
+    <!-- 2b. Glossary — what the menu words mean -->
+    <section class="section gloss-band reveal" aria-labelledby="gloss-heading">
+      <div class="section-header">
+        <div>
+          <p class="eyebrow" style="color: var(--spice);" data-i18n="glossEyebrow">Antep Sofrasının Dili</p>
+          <h2 id="gloss-heading" class="section-heading" data-i18n="glossHeading">Menüdeki kelimeler ne anlatır?</h2>
+        </div>
+      </div>
+      <dl class="gloss-grid">
+        <div class="gloss-item"><dt>Beyran</dt><dd data-i18n="gBeyran">Gaziantep’in sabah çorbası: kuzu eti, pirinç ve bol sarımsakla, kızgın pul biber yağıyla gelen sıcak et suyu.</dd></div>
+        <div class="gloss-item"><dt>Kelle Paça</dt><dd data-i18n="gKelle">Kuzu kellesinden, bizde 16 saat kısık ateşte kaynatılan, bol ilikli ve kolajenli çorba.</dd></div>
+        <div class="gloss-item"><dt>Atom</dt><dd data-i18n="gAtom">Hanifi’nin karışımı: gerdan eti, et paça ve kelle paça; Taşköprü sarımsağıyla, hafif acılı.</dd></div>
+        <div class="gloss-item"><dt>Yuvalama</dt><dd data-i18n="gYuvalama">Antep’in bayram çorbası: minik pirinç-kıyma topları, nohut ve et, yoğurtlu sıcak suyunda.</dd></div>
+        <div class="gloss-item"><dt>Zırh</dt><dd data-i18n="gZirh">Eti makinede değil, iki saplı kavisli zırh bıçağıyla elde kıyma usulü; Adana ve Urfa böyle hazırlanır.</dd></div>
+        <div class="gloss-item"><dt>Tırnaklı Pide</dt><dd data-i18n="gTirnakli">Hamuru parmak uçlarıyla bastırılarak açılan, üstü çukurlu taş fırın pidesi; çorbanın yanında gelir.</dd></div>
+      </dl>
     </section>
 
     <!-- 3. Dark Kitchen Band — Single Horizontal Row of 5 Authentic Square Videos -->
@@ -199,7 +230,7 @@
 
       <div class="video-strip-5" aria-label="Çorbacı Hanifi Kadıköy mutfak videoları">
         <div class="video-square" role="button" tabindex="0" data-square-video aria-label="Beyin Kavurma ve Çorba videosunu oynat veya duraklat">
-          <video src="assets/video/mutfak-tezgah-reel.mp4" poster="assets/video/mutfak-tezgah-poster.webp" muted loop playsinline autoplay preload="metadata"></video>
+          <video src="assets/video/mutfak-tezgah-reel.mp4" poster="assets/video/mutfak-tezgah-poster.webp" muted loop playsinline preload="none" data-lazy-play></video>
           <div class="video-square-caption">
             <strong>Beyin Kavurma &amp; Çorba</strong>
             <span class="video-square-state" aria-hidden="true">❚❚</span>
@@ -207,7 +238,7 @@
         </div>
 
         <div class="video-square" role="button" tabindex="0" data-square-video aria-label="Alacalı Antep Lahmacunu videosunu oynat veya duraklat">
-          <video src="assets/video/antep-lahmacun-reel.mp4" poster="assets/video/antep-lahmacun-poster.webp" muted loop playsinline autoplay preload="metadata"></video>
+          <video src="assets/video/antep-lahmacun-reel.mp4" poster="assets/video/antep-lahmacun-poster.webp" muted loop playsinline preload="none" data-lazy-play></video>
           <div class="video-square-caption">
             <strong>Alacalı Antep Lahmacunu</strong>
             <span class="video-square-state" aria-hidden="true">❚❚</span>
@@ -215,7 +246,7 @@
         </div>
 
         <div class="video-square" role="button" tabindex="0" data-square-video aria-label="Zırhta Adana Kebap videosunu oynat veya duraklat">
-          <video src="assets/video/zirh-adana-reel.mp4" poster="assets/video/zirh-adana-poster.webp" muted loop playsinline autoplay preload="metadata"></video>
+          <video src="assets/video/zirh-adana-reel.mp4" poster="assets/video/zirh-adana-poster.webp" muted loop playsinline preload="none" data-lazy-play></video>
           <div class="video-square-caption">
             <strong>Zırhta Adana Kebap</strong>
             <span class="video-square-state" aria-hidden="true">❚❚</span>
@@ -223,7 +254,7 @@
         </div>
 
         <div class="video-square" role="button" tabindex="0" data-square-video aria-label="Başpınar Lahmacunu videosunu oynat veya duraklat">
-          <video src="assets/video/baspinar-lahmacun-reel.mp4" poster="assets/video/baspinar-lahmacun-poster.webp" muted loop playsinline autoplay preload="metadata"></video>
+          <video src="assets/video/baspinar-lahmacun-reel.mp4" poster="assets/video/baspinar-lahmacun-poster.webp" muted loop playsinline preload="none" data-lazy-play></video>
           <div class="video-square-caption">
             <strong>Başpınar Lahmacunu</strong>
             <span class="video-square-state" aria-hidden="true">❚❚</span>
@@ -231,7 +262,7 @@
         </div>
 
         <div class="video-square" role="button" tabindex="0" data-square-video aria-label="Karışık Kebap Tepsisi videosunu oynat veya duraklat">
-          <video src="assets/video/ocakbasi-ozel-reel.mp4" poster="assets/video/ocakbasi-ozel-poster.webp" muted loop playsinline autoplay preload="metadata"></video>
+          <video src="assets/video/ocakbasi-ozel-reel.mp4" poster="assets/video/ocakbasi-ozel-poster.webp" muted loop playsinline preload="none" data-lazy-play></video>
           <div class="video-square-caption">
             <strong>Karışık Kebap Tepsisi</strong>
             <span class="video-square-state" aria-hidden="true">❚❚</span>
@@ -391,6 +422,21 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
-  <script type="module" src="assets/js/app.js?v=10"></script>
+  <nav class="mobile-bar" aria-label="Hızlı işlemler">
+    <a class="mobile-bar-item" href="menu.html" data-menu-link>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h10"/></svg>
+      <span data-i18n="barMenu">Menü</span>
+    </a>
+    <a class="mobile-bar-item" href="https://www.google.com/maps/search/?api=1&amp;query=Gaziantep+%C3%87orbac%C4%B1+Hanifi+Cafera%C4%9Fa+G%C3%BCne%C5%9Fli+Bah%C3%A7e+Sok+No+18+Kad%C4%B1k%C3%B6y+%C4%B0stanbul" target="_blank" rel="noopener noreferrer">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+      <span data-i18n="barDirections">Yol tarifi</span>
+    </a>
+    <button class="mobile-bar-item is-primary" type="button" data-open-wa>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-4.2A8.5 8.5 0 1 1 20 11.5z"/></svg>
+      <span data-i18n="barWhatsapp">WhatsApp</span>
+    </button>
+  </nav>
+
+  <script type="module" src="assets/js/app.js?v=11"></script>
 </body>
 </html>

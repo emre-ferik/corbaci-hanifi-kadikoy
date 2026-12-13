@@ -1,4 +1,4 @@
-import { LANGUAGES, UI_STRINGS } from './i18n.js?v=9';
+import { LANGUAGES, UI_STRINGS } from './i18n.js?v=11';
 
 let currentLang = 'tr';
 try {
@@ -135,9 +135,17 @@ function initVideos() {
     if (prefersReduced) v.pause();
     syncSquare(card);
 
+    v.addEventListener('play', () => syncSquare(card));
+    v.addEventListener('pause', () => syncSquare(card));
+
     const toggle = () => {
-      if (v.paused) v.play().catch(() => {});
-      else v.pause();
+      if (v.paused) {
+        delete card.dataset.userPaused;
+        v.play().catch(() => {});
+      } else {
+        card.dataset.userPaused = 'true';
+        v.pause();
+      }
       syncSquare(card);
     };
 
@@ -150,6 +158,28 @@ function initVideos() {
     });
   });
 
+  // Lazy play: square videos load and play only while on screen (saves data on mobile)
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          const card = entry.target;
+          const v = card.querySelector('video');
+          if (!v) continue;
+          if (entry.isIntersecting) {
+            if (!allPaused && !card.dataset.userPaused) v.play().catch(() => {});
+          } else if (!v.paused) {
+            v.pause();
+          }
+        }
+      },
+      { rootMargin: '120px 0px', threshold: 0.15 }
+    );
+    squareCards.forEach((card) => io.observe(card));
+  } else if (!prefersReduced) {
+    squareCards.forEach((card) => card.querySelector('video')?.play().catch(() => {}));
+  }
+
   if (masterBtn) {
     const syncMaster = () => {
       masterBtn.textContent = allPaused ? '▶ Oynat' : '❚❚ Duraklat';
@@ -160,6 +190,7 @@ function initVideos() {
       squareCards.forEach((card) => {
         const v = card.querySelector('video');
         if (!v) return;
+        delete card.dataset.userPaused;
         if (allPaused) v.pause();
         else v.play().catch(() => {});
         syncSquare(card);
