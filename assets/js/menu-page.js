@@ -1,5 +1,5 @@
-import { MENU_CATEGORIES } from './menu-data.js?v=11';
-import { LANGUAGES, UI_STRINGS, CATEGORY_LABELS, DISH_NAMES } from './i18n.js?v=11';
+import { MENU_CATEGORIES } from './menu-data.js?v=12';
+import { LANGUAGES, UI_STRINGS, CATEGORY_LABELS, DISH_NAMES } from './i18n.js?v=12';
 
 let currentLang = 'tr';
 try {

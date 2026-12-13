@@ -2,7 +2,7 @@ export const MENU_CATEGORIES = [
   {
     id: 'en-sevilenler',
     label: 'En Sevilenler',
-    subtitle: 'Mutfağımızın en çok tercih edilen imza lezzetleri',
+    subtitle: 'En çok sipariş edilenler',
     items: [
       {
         name: 'Mercimek Çorbası',

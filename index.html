@@ -10,9 +10,9 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@400;500;600&family=Markazi+Text:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="preload" as="image" href="assets/video/hanifi-tanitim-poster.webp?v=6" fetchpriority="high">
-  <link rel="stylesheet" href="assets/css/styles.css?v=9">
+  <link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@400;500;600&family=Markazi+Text:wght@400;500;600&family=PT+Serif:wght@400;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/video/hanifi-baspinar-hero-poster.webp?v=7" fetchpriority="high">
+  <link rel="stylesheet" href="assets/css/styles.css?v=10">
 
   <script type="application/ld+json">
   {
@@ -57,8 +57,8 @@
       </a>
 
       <nav class="site-nav" aria-label="Ana gezinme">
-        <a href="index.html" aria-current="page">Ana Sayfa</a>
-        <a href="menu.html" data-menu-link data-i18n="navMenu">Menü</a>
+        <a href="index.html" aria-current="page" data-i18n="navHome">Ana Sayfa</a>
+        <a href="menu.html" data-menu-link data-i18n="navMenu">Tam Menü</a>
         <a href="#hikayemiz" data-i18n="navMutfak">Mutfağımız</a>
         <a href="#iletisim" data-i18n="navAdres">Adres &amp; Ulaşım</a>
       </nav>
@@ -97,56 +97,57 @@
     <div class="hero-outer">
       <section class="hero" aria-labelledby="hero-title">
         <div class="hero-copy">
-          <p class="eyebrow" data-i18n="heroEyebrow">Caferağa · Kadıköy · Güneşlibahçe</p>
+          <svg class="seal" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+            <defs><path id="seal-ring" d="M60,60 m-43,0 a43,43 0 1,1 86,0 a43,43 0 1,1 -86,0"/></defs>
+            <circle cx="60" cy="60" r="57" fill="none" stroke="currentColor" stroke-width="1"/>
+            <circle cx="60" cy="60" r="31" fill="none" stroke="currentColor" stroke-width="0.8"/>
+            <text font-size="10" font-weight="600" fill="currentColor" font-family="Plus Jakarta Sans, sans-serif"><textPath href="#seal-ring" textLength="268" lengthAdjust="spacing">GAZİANTEP · KADIKÖY · CAFERAĞA ·</textPath></text>
+            <text x="60" y="68" text-anchor="middle" font-size="25" fill="currentColor" font-family="Newsreader, Georgia, serif" letter-spacing="-1">ÇH</text>
+          </svg>
+
+          <p class="eyebrow" data-i18n="heroEyebrow">Caferağa · Güneşli Bahçe Sokak · Kadıköy</p>
           <h1 id="hero-title" class="hero-title" data-i18n="heroTitle" data-i18n-html="true">
-            Beyran, kelle paça <em>&amp;</em> taş fırın.
+            Beyran, kelle paça <em>&amp;</em> lahmacun.
           </h1>
           <p class="hero-desc" data-i18n="heroDesc">
-            16 saat kısık ateşte kaynayan bol ilikli Gaziantep çorbaları, çıtır Antep lahmacunu ve zırh kıyması kebaplar. Her gün 08:30’dan gece 03:30’a kadar açık.
+            Kelle paça, beyran ve Antep usulü çorbalar; fırından sıcak lahmacun ve zırh kıyması kebap. Her gün 08:30–03:30.
           </p>
 
           <div class="hero-actions">
             <a class="btn btn-primary btn-go" href="menu.html" data-menu-link data-i18n="heroCtaMenu">Menüye göz at</a>
-            <a class="btn btn-outline-light" href="#iletisim" data-i18n="heroCtaMap">Yol tarifi al</a>
+            <a class="btn btn-outline-light" href="https://www.google.com/maps/search/?api=1&amp;query=Gaziantep+%C3%87orbac%C4%B1+Hanifi+Cafera%C4%9Fa+G%C3%BCne%C5%9Fli+Bah%C3%A7e+Sok+No+18+Kad%C4%B1k%C3%B6y+%C4%B0stanbul" target="_blank" rel="noopener noreferrer" data-i18n="heroCtaMap">Yol tarifi al</a>
           </div>
 
           <div class="hero-proof">
-            <span><strong>08:30 – 03:30</strong></span>
             <span data-i18n="heroProofSides">İkram: Çiğ köfte, yeşillik &amp; kıtır ekmek</span>
           </div>
         </div>
 
-        <div class="hero-media">
-          <video
-            id="hero-main-video"
-            src="assets/video/hanifi-tanitim-hero.mp4?v=6"
-            poster="assets/video/hanifi-tanitim-poster.webp?v=6"
-            muted
-            loop
-            playsinline
-            autoplay
-            preload="metadata"
-            aria-label="Çorbacı Hanifi Kadıköy Gaziantep lezzetleri tanıtım videosu"
-          ></video>
+        <figure class="hero-media">
+          <div class="hero-frame">
+            <video
+              id="hero-main-video"
+              src="assets/video/hanifi-baspinar-hero.mp4?v=7"
+              poster="assets/video/hanifi-baspinar-hero-poster.webp?v=7"
+              muted
+              loop
+              playsinline
+              autoplay
+              preload="metadata"
+              aria-label="Kadıköy mutfağında Başpınar lahmacununun hamuru açılıyor, fırına veriliyor ve servis ediliyor"
+            ></video>
 
-          <svg class="seal" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
-            <defs><path id="seal-ring" d="M60,60 m-43,0 a43,43 0 1,1 86,0 a43,43 0 1,1 -86,0"/></defs>
-            <circle cx="60" cy="60" r="57" fill="rgba(26,11,8,0.72)" stroke="currentColor" stroke-width="1"/>
-            <circle cx="60" cy="60" r="52" fill="none" stroke="currentColor" stroke-width="0.6" stroke-dasharray="1.6 2.4"/>
-            <circle cx="60" cy="60" r="31" fill="none" stroke="currentColor" stroke-width="0.8"/>
-            <g class="seal-ring"><text font-size="10" font-weight="600" fill="currentColor" font-family="Plus Jakarta Sans, sans-serif"><textPath href="#seal-ring" textLength="268" lengthAdjust="spacing">GAZİANTEP USULÜ · KADIKÖY · 08:30–03:30 ·</textPath></text></g>
-            <text x="60" y="68" text-anchor="middle" font-size="25" fill="currentColor" font-family="Newsreader, Georgia, serif" letter-spacing="-1">ÇH</text>
-          </svg>
+            <button id="hero-pause-btn" class="video-toggle-btn" type="button" aria-label="Videoyu duraklat">
+              <svg class="icon-pause" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+              <svg class="icon-play" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+            </button>
 
-          <div class="hero-stage-bar">
-            <button id="hero-pause-btn" class="video-toggle-btn" type="button" aria-label="Videoyu duraklat">❚❚</button>
-            <span class="hero-caption">Çorbacı Hanifi · Kadıköy</span>
+            <div class="hero-progress-track" aria-hidden="true">
+              <span id="hero-progress-fill" class="hero-progress-fill"></span>
+            </div>
           </div>
-
-          <div class="hero-progress-track" aria-hidden="true">
-            <span id="hero-progress-fill" class="hero-progress-fill"></span>
-          </div>
-        </div>
+          <figcaption class="hero-caption" data-i18n="heroCaption">Başpınar lahmacunu · Kadıköy mutfağı</figcaption>
+        </figure>
       </section>
     </div>
 
@@ -162,27 +163,27 @@
 
       <div class="pillars-grid">
         <a class="pillar-card" href="menu.html#corbalar" data-menu-hash="#corbalar">
-          <span class="pillar-media"><img src="assets/video/mutfak-tezgah-poster.webp" alt="" loading="lazy" decoding="async"></span>
-          <span class="pillar-tag" data-i18n="trio1Tag">16 Saat Kısık Ateş · 9 Çeşit</span>
+          <span class="pillar-media"><img src="assets/video/card-corba.webp" alt="" loading="lazy" decoding="async"></span>
+          <span class="pillar-tag" data-i18n="trio1Tag">Çorbalar</span>
           <h3 data-i18n="trio1Title">İlikli Çorbalar &amp; Beyran</h3>
-          <p data-i18n="trio1Desc">Mercimek, Etli Mercimek, Beyran, Taşköprü sarımsaklı Atom, 16 saat kaynatılan Kelle Paça, Dil Paça, Et Paça, Yuvalama ve Şehriye.</p>
-          <span class="pillar-link" data-i18n="trio1Link">Çorbaları gör →</span>
+          <p data-i18n="trio1Desc">Mercimek, Gerdan-Paça karışımlı Atom, Kelle Paça, Dil Paça ve Antep Yuvalama. Taşköprü sarımsağı ve tırnaklı pideyle.</p>
+          <span class="pillar-link" data-i18n="trio1Link">Çorba menüsünü incele →</span>
         </a>
 
         <a class="pillar-card" href="menu.html#lahmacun-pideler" data-menu-hash="#lahmacun-pideler">
-          <span class="pillar-media"><img src="assets/video/antep-lahmacun-poster.webp" alt="" loading="lazy" decoding="async"></span>
-          <span class="pillar-tag" data-i18n="trio2Tag">Fırından Sıcak · 13 Çeşit</span>
+          <span class="pillar-media"><img src="assets/video/card-lahmacun.webp" alt="" loading="lazy" decoding="async"></span>
+          <span class="pillar-tag" data-i18n="trio2Tag">Fırın</span>
           <h3 data-i18n="trio2Title">Antep Lahmacun &amp; Pideler</h3>
-          <p data-i18n="trio2Desc">140 g Antep Lahmacunu, cevizli Soğanlı Lahmacun, Vegan ve Fındık Lahmacun ile bol malzemeli pide çeşitleri.</p>
-          <span class="pillar-link" data-i18n="trio2Link">Lahmacun &amp; pideleri gör →</span>
+          <p data-i18n="trio2Desc">140 g Antep lahmacunu, cevizli soğanlı lahmacun, vegan seçenek ve kaşarlı kuşbaşılı pideler fırından sıcak çıkar.</p>
+          <span class="pillar-link" data-i18n="trio2Link">Fırın menüsünü incele →</span>
         </a>
 
         <a class="pillar-card" href="menu.html#kebaplar" data-menu-hash="#kebaplar">
-          <span class="pillar-media"><img src="assets/video/zirh-adana-poster.webp" alt="" loading="lazy" decoding="async"></span>
-          <span class="pillar-tag" data-i18n="trio3Tag">Zırh Kıyması · 13 Çeşit</span>
-          <h3 data-i18n="trio3Title">Kebaplar &amp; Dürümler</h3>
-          <p data-i18n="trio3Desc">250 g Adana ve Urfa, Kuzu Şiş, kuzu kaburgadan Maraş Taraklığı, 850 g Karışık Kebap ve sıcak lavaş dürümler.</p>
-          <span class="pillar-link" data-i18n="trio3Link">Kebapları gör →</span>
+          <span class="pillar-media"><img src="assets/video/card-kebap.webp" alt="" loading="lazy" decoding="async"></span>
+          <span class="pillar-tag" data-i18n="trio3Tag">Ocakbaşı</span>
+          <h3 data-i18n="trio3Title">Zırh Kebap &amp; Maraş Taraklığı</h3>
+          <p data-i18n="trio3Desc">250 g Adana ve Urfa kebapları, kuzu kaburgadan Maraş taraklığı ve 7 şişlik 850 g karışık kebap.</p>
+          <span class="pillar-link" data-i18n="trio3Link">Kebap menüsünü incele →</span>
         </a>
       </div>
     </section>
@@ -201,71 +202,64 @@
         <div class="gloss-item"><dt>Atom</dt><dd data-i18n="gAtom">Hanifi’nin karışımı: gerdan eti, et paça ve kelle paça; Taşköprü sarımsağıyla, hafif acılı.</dd></div>
         <div class="gloss-item"><dt>Yuvalama</dt><dd data-i18n="gYuvalama">Antep’in bayram çorbası: minik pirinç-kıyma topları, nohut ve et, yoğurtlu sıcak suyunda.</dd></div>
         <div class="gloss-item"><dt>Zırh</dt><dd data-i18n="gZirh">Eti makinede değil, iki saplı kavisli zırh bıçağıyla elde kıyma usulü; Adana ve Urfa böyle hazırlanır.</dd></div>
-        <div class="gloss-item"><dt>Tırnaklı Pide</dt><dd data-i18n="gTirnakli">Hamuru parmak uçlarıyla bastırılarak açılan, üstü çukurlu taş fırın pidesi; çorbanın yanında gelir.</dd></div>
+        <div class="gloss-item"><dt>Tırnaklı Pide</dt><dd data-i18n="gTirnakli">Hamuru parmak uçlarıyla bastırılarak açılan, üstü çukurlu fırın pidesi; çorbanın yanında gelir.</dd></div>
       </dl>
     </section>
 
-    <!-- 3. Dark Kitchen Band — Single Horizontal Row of 5 Authentic Square Videos -->
-    <section id="hikayemiz" class="section kitchen-band reveal" aria-labelledby="kitchen-heading">
+    <!-- 3. Kitchen band: 5 real vertical clips -->
+    <section id="hikayemiz" class="section kitchen-band" aria-labelledby="kitchen-heading">
       <div class="kitchen-top">
         <div>
-          <p class="eyebrow" data-i18n="craftEyebrow">Gaziantep’ten Kadıköy’e</p>
+          <p class="eyebrow" data-i18n="craftEyebrow">Mutfak</p>
           <h2 id="kitchen-heading" class="section-heading" data-i18n="craftHeading">
-            Mutfağımızdan canlı kareler.
+            Mutfaktan kareler.
           </h2>
-          <p class="kitchen-lead" data-i18n="craftLead">
-            Caferağa Güneşli Bahçe Sokak’taki mutfağımızda Kelle Paça 16 saat kaynatılır; Atom çorba Taşköprü sarımsağıyla hazırlanır, Antep lahmacunu ve zırh kebaplar sıcak servis edilir.
-          </p>
+          <p class="kitchen-lead" data-i18n="craftLead">Caferağa Güneşli Bahçe Sokak’taki mutfağımızda Atom çorba Taşköprü sarımsağıyla hazırlanır; Antep lahmacunu ve pideler sıcak servis edilir.</p>
         </div>
 
         <div class="kitchen-controls">
-          <span class="kitchen-mini-stats">
-            <span><strong>08:30–03:30</strong></span>
-          </span>
-          <button id="strip-pause-all" class="btn btn-outline-light" type="button" style="min-height:38px; padding:0.4rem 0.95rem; font-size:0.78rem;">
-            ❚❚ Duraklat
-          </button>
+          <button id="strip-pause-all" class="btn btn-outline-light btn-sm" type="button">Duraklat</button>
         </div>
       </div>
 
-      <div class="video-strip-5" aria-label="Çorbacı Hanifi Kadıköy mutfak videoları">
+      <div class="video-strip-5" data-strip aria-label="Çorbacı Hanifi Kadıköy mutfak videoları">
         <div class="video-square" role="button" tabindex="0" data-square-video aria-label="Beyin Kavurma ve Çorba videosunu oynat veya duraklat">
-          <video src="assets/video/mutfak-tezgah-reel.mp4" poster="assets/video/mutfak-tezgah-poster.webp" muted loop playsinline preload="none" data-lazy-play></video>
+          <video src="assets/video/tile-beyin-corba.mp4" poster="assets/video/tile-beyin-corba.webp" muted loop playsinline preload="none" data-lazy-play></video>
           <div class="video-square-caption">
-            <strong>Beyin Kavurma &amp; Çorba</strong>
-            <span class="video-square-state" aria-hidden="true">❚❚</span>
+            <strong data-i18n="cap1">Beyin Kavurma &amp; Çorba</strong>
+            <span class="video-square-state" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
           </div>
         </div>
 
         <div class="video-square" role="button" tabindex="0" data-square-video aria-label="Alacalı Antep Lahmacunu videosunu oynat veya duraklat">
-          <video src="assets/video/antep-lahmacun-reel.mp4" poster="assets/video/antep-lahmacun-poster.webp" muted loop playsinline preload="none" data-lazy-play></video>
+          <video src="assets/video/tile-alacali-lahmacun.mp4" poster="assets/video/tile-alacali-lahmacun.webp" muted loop playsinline preload="none" data-lazy-play></video>
           <div class="video-square-caption">
-            <strong>Alacalı Antep Lahmacunu</strong>
-            <span class="video-square-state" aria-hidden="true">❚❚</span>
+            <strong data-i18n="cap2">Alacalı Antep Lahmacunu</strong>
+            <span class="video-square-state" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
           </div>
         </div>
 
         <div class="video-square" role="button" tabindex="0" data-square-video aria-label="Zırhta Adana Kebap videosunu oynat veya duraklat">
-          <video src="assets/video/zirh-adana-reel.mp4" poster="assets/video/zirh-adana-poster.webp" muted loop playsinline preload="none" data-lazy-play></video>
+          <video src="assets/video/tile-zirh-adana.mp4" poster="assets/video/tile-zirh-adana.webp" muted loop playsinline preload="none" data-lazy-play></video>
           <div class="video-square-caption">
-            <strong>Zırhta Adana Kebap</strong>
-            <span class="video-square-state" aria-hidden="true">❚❚</span>
+            <strong data-i18n="cap3">Zırhta Adana Kebap</strong>
+            <span class="video-square-state" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
           </div>
         </div>
 
-        <div class="video-square" role="button" tabindex="0" data-square-video aria-label="Başpınar Lahmacunu videosunu oynat veya duraklat">
-          <video src="assets/video/baspinar-lahmacun-reel.mp4" poster="assets/video/baspinar-lahmacun-poster.webp" muted loop playsinline preload="none" data-lazy-play></video>
+        <div class="video-square" role="button" tabindex="0" data-square-video aria-label="Açılış: çorba tezgahı ve servis videosunu oynat veya duraklat">
+          <video src="assets/video/tile-acilis-servis.mp4" poster="assets/video/tile-acilis-servis.webp" muted loop playsinline preload="none" data-lazy-play></video>
           <div class="video-square-caption">
-            <strong>Başpınar Lahmacunu</strong>
-            <span class="video-square-state" aria-hidden="true">❚❚</span>
+            <strong data-i18n="cap4">Çorba Tezgahı &amp; Servis</strong>
+            <span class="video-square-state" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
           </div>
         </div>
 
         <div class="video-square" role="button" tabindex="0" data-square-video aria-label="Karışık Kebap Tepsisi videosunu oynat veya duraklat">
-          <video src="assets/video/ocakbasi-ozel-reel.mp4" poster="assets/video/ocakbasi-ozel-poster.webp" muted loop playsinline preload="none" data-lazy-play></video>
+          <video src="assets/video/tile-karisik-kebap.mp4" poster="assets/video/tile-karisik-kebap.webp" muted loop playsinline preload="none" data-lazy-play></video>
           <div class="video-square-caption">
-            <strong>Karışık Kebap Tepsisi</strong>
-            <span class="video-square-state" aria-hidden="true">❚❚</span>
+            <strong data-i18n="cap5">Karışık Kebap Tepsisi</strong>
+            <span class="video-square-state" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
           </div>
         </div>
       </div>
@@ -277,7 +271,7 @@
         <div>
           <p class="eyebrow" style="color: var(--spice);" data-i18n="visitEyebrow">Bizi Ziyaret Edin</p>
           <h2 id="visit-heading" class="section-heading" data-i18n="visitHeading">
-            Kadıköy Caferağa’da sizi bekliyoruz.
+            Caferağa, Güneşli Bahçe Sokak No: 18.
           </h2>
 
           <div class="visit-details">
@@ -296,6 +290,10 @@
             <div class="visit-row">
               <span class="visit-row-label" data-i18n="visitPayLabel">Ödeme</span>
               <span class="visit-row-val" data-i18n="visitPayVal">Banka/Kredi Kartı, Ticket Restaurant, Multinet, Setcard, Nakit</span>
+            </div>
+            <div class="visit-row">
+              <span class="visit-row-label" data-i18n="visitPressLabel">Basında</span>
+              <span class="visit-row-val"><a href="https://yemek.com/kadikoyun-en-iyi-corbacilari/" target="_blank" rel="noopener noreferrer"><span data-i18n="visitPressVal">yemek.com · “Kadıköy’ün En İyi Çorbacıları” listesinde (Kasım 2026)</span></a></span>
             </div>
           </div>
 
@@ -340,9 +338,7 @@
           </span>
           <span class="brand-name" style="color: var(--on-dark); font-size: 1.55rem;">Çorbacı Hanifi</span>
         </div>
-        <p class="footer-brand-desc" data-i18n="footerDesc">
-          Caferağa, Güneşli Bahçe Sok. No:18, Kadıköy. Her gün 08:30–03:30 açık Gaziantep çorba, taş fırın lahmacun ve kebap mutfağı.
-        </p>
+        <p class="footer-brand-desc" data-i18n="footerDesc">Caferağa, Güneşli Bahçe Sok. No:18, Kadıköy. Her gün 08:30–03:30 açık Gaziantep çorba, lahmacun ve kebap mutfağı.</p>
       </div>
 
       <div class="footer-col">
@@ -358,8 +354,8 @@
       <div class="footer-col">
         <h2 data-i18n="footerColExplore">Sayfalar</h2>
         <ul>
-          <li><a href="index.html">Ana Sayfa</a></li>
-          <li><a href="menu.html" data-menu-link data-i18n="navMenu">Menü</a></li>
+          <li><a href="index.html" data-i18n="navHome">Ana Sayfa</a></li>
+          <li><a href="menu.html" data-menu-link data-i18n="navMenu">Tam Menü</a></li>
           <li><a href="#hikayemiz" data-i18n="navMutfak">Mutfağımız</a></li>
           <li><a href="#iletisim" data-i18n="navAdres">Adres &amp; Ulaşım</a></li>
         </ul>
@@ -377,7 +373,6 @@
 
     <div class="footer-bottom">
       <span>© 2026 Gaziantep Çorbacı Hanifi · Kadıköy (Gaşe Gıda ve Lokanta Konaklama Ltd. Şti.)</span>
-      <span>08:30 – 03:30</span>
     </div>
   </footer>
 
@@ -437,6 +432,6 @@
     </button>
   </nav>
 
-  <script type="module" src="assets/js/app.js?v=11"></script>
+  <script type="module" src="assets/js/app.js?v=12"></script>
 </body>
 </html>

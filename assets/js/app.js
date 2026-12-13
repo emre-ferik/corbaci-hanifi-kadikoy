@@ -1,4 +1,4 @@
-import { LANGUAGES, UI_STRINGS } from './i18n.js?v=11';
+import { LANGUAGES, UI_STRINGS } from './i18n.js?v=12';
 
 let currentLang = 'tr';
 try {
@@ -72,6 +72,7 @@ function applyLanguage(lang) {
   });
 
   updateLiveStatus();
+  document.dispatchEvent(new CustomEvent('hanifi:lang'));
 }
 
 function showToast(message) {
@@ -96,8 +97,8 @@ function initVideos() {
   if (heroVideo) {
     const syncHeroBtn = () => {
       if (!heroPauseBtn) return;
-      heroPauseBtn.textContent = heroVideo.paused ? '▶' : '❚❚';
-      heroPauseBtn.setAttribute('aria-label', heroVideo.paused ? 'Videoyu oynat' : 'Videoyu duraklat');
+      heroPauseBtn.classList.toggle('is-paused', heroVideo.paused);
+      heroPauseBtn.setAttribute('aria-label', heroVideo.paused ? t('stripPlay') : t('stripPause'));
     };
 
     if (prefersReduced) heroVideo.pause();
@@ -125,8 +126,7 @@ function initVideos() {
 
   const syncSquare = (card) => {
     const v = card.querySelector('video');
-    const indicator = card.querySelector('.video-square-state');
-    if (v && indicator) indicator.textContent = v.paused ? '▶' : '❚❚';
+    if (v) card.classList.toggle('is-paused', v.paused);
   };
 
   squareCards.forEach((card) => {
@@ -182,9 +182,10 @@ function initVideos() {
 
   if (masterBtn) {
     const syncMaster = () => {
-      masterBtn.textContent = allPaused ? '▶ Oynat' : '❚❚ Duraklat';
+      masterBtn.textContent = allPaused ? t('stripPlay') : t('stripPause');
     };
     syncMaster();
+    document.addEventListener('hanifi:lang', syncMaster);
     masterBtn.addEventListener('click', () => {
       allPaused = !allPaused;
       squareCards.forEach((card) => {
