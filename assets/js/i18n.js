@@ -762,12 +762,12 @@ export const UI_STRINGS = {
 
 export const CATEGORY_LABELS = {
   'en-sevilenler': {
-    tr: ['En Sevilenler', 'TGO Yemek’te en yüksek beğeni alan imza lezzetler'],
-    en: ['Most Loved', 'Top-rated signatures loved by Kadıköy regulars'],
-    de: ['Am Beliebtesten', 'Die beliebtesten Klassiker unserer Gäste'],
-    ru: ['Хиты меню', 'Самые популярные блюда по оценкам гостей'],
-    ar: ['الأكثر طلباً', 'أكثر الأطباق إعجاباً لدى ضيوف كاديكوي'],
-    fr: ['Les Favoris', 'Les plats signatures les mieux notés']
+    tr: ['En Sevilenler', 'Mutfağımızın en çok tercih edilen imza lezzetleri'],
+    en: ['Most Loved', 'Our kitchen’s most-ordered signature dishes'],
+    de: ['Am Beliebtesten', 'Die meistbestellten Spezialitäten unserer Küche'],
+    ru: ['Хиты меню', 'Самые заказываемые фирменные блюда нашей кухни'],
+    ar: ['الأكثر طلباً', 'أكثر أطباق مطبخنا المميزة طلباً'],
+    fr: ['Les Favoris', 'Les plats signatures les plus commandés de notre cuisine']
   },
   corbalar: {
     tr: ['Çorbalar', '16 saat kaynayan ilikli kemik suyu, Taşköprü sarımsağı ve tırnaklı pide eşliğinde'],

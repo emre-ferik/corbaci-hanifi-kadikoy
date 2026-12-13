@@ -2,7 +2,7 @@ export const MENU_CATEGORIES = [
   {
     id: 'en-sevilenler',
     label: 'En Sevilenler',
-    subtitle: 'TGO Yemek üzerinde en çok tercih edilen ve en yüksek beğeni alan ürünler',
+    subtitle: 'Mutfağımızın en çok tercih edilen imza lezzetleri',
     items: [
       {
         name: 'Mercimek Çorbası',
