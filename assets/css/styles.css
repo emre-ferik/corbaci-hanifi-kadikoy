@@ -1592,14 +1592,54 @@ dialog.dish-dialog::backdrop {
   }
 
   .hero-media {
-    min-height: 18rem;
-    aspect-ratio: 16 / 10;
+    min-height: 0;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    max-height: 78vh;
+    border-inline-start: 0;
+    border-top: 1px solid var(--edge-dark);
   }
 }
 
 @media (max-width: 560px) {
   .status-pill {
     display: none;
+  }
+
+  /* Mobile header: keep brand + sound + 6 languages inside 390px */
+  .header-inner {
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 0.6rem;
+  }
+
+  .brand {
+    gap: 0.55rem;
+    min-width: 0;
+  }
+
+  .brand-mark {
+    width: 36px;
+    height: 36px;
+  }
+
+  .header-meta {
+    gap: 0.4rem;
+  }
+
+  .lang-btn {
+    padding: 0.28rem 0.3rem;
+    font-size: 0.66rem;
+  }
+
+  /* Mobile video strip: bigger squares, next one peeks to signal swipe */
+  .video-strip-5 {
+    grid-auto-columns: 68%;
+    gap: 0.7rem;
+    scroll-snap-type: x mandatory;
+  }
+
+  .video-square:hover {
+    transform: none;
   }
 
   .footer-grid {
@@ -1609,5 +1649,16 @@ dialog.dish-dialog::backdrop {
   .visit-row {
     grid-template-columns: 1fr;
     gap: 0.2rem;
+  }
+}
+
+/* Very narrow phones (320–380px): drop the logo square so the brand name never collides with the sound button */
+@media (max-width: 380px) {
+  .brand-mark {
+    display: none;
+  }
+
+  .header-inner {
+    padding-inline: 0.85rem;
   }
 }
