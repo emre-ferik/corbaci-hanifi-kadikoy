@@ -1,2 +1,6 @@
 # Local Instagram promo exports (kept locally, not needed on web host)
 promo/
+
+# Local Antigravity <-> Claude Code shared handover files (kept local, never pushed to public repo)
+HANDOVER.md
+CLAUDE.md
