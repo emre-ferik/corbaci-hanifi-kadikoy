@@ -260,10 +260,7 @@ function initBackgroundMusic() {
   const toggleBtn = document.getElementById('bg-music-toggle');
   if (!audio || !toggleBtn) return;
 
-  // Always default to ON on every visit (only muted when clicked during session)
-  let userMuted = false;
-
-  // Very gentle ambient background level (7%)
+  // Default OFF: music plays only when the visitor presses the speaker button.
   audio.volume = 0.07;
 
   const syncUI = (playing) => {
@@ -275,48 +272,13 @@ function initBackgroundMusic() {
     toggleBtn.setAttribute('title', lbl);
   };
 
-  const unlockEvents = ['pointerdown', 'touchstart', 'keydown'];
-  const removeUnlockers = () => {
-    unlockEvents.forEach((ev) => window.removeEventListener(ev, unlock));
-  };
-
-  const unlock = async (e) => {
-    if (userMuted || e.target?.closest?.('#bg-music-toggle')) return;
-    try {
-      await audio.play();
-      syncUI(true);
-      removeUnlockers();
-    } catch {
-      // Keep listening for next valid user activation
-    }
-  };
-
-  const tryStart = async () => {
-    if (userMuted) return;
-    try {
-      await audio.play();
-      syncUI(true);
-      removeUnlockers();
-    } catch {
-      // Browser autoplay policy blocked unmuted audio until first gesture
-      syncUI(false);
-      unlockEvents.forEach((ev) => window.addEventListener(ev, unlock, { passive: true }));
-    }
-  };
-
   toggleBtn.addEventListener('click', async (e) => {
     e.stopPropagation();
     if (!audio.paused) {
       audio.pause();
-      userMuted = true;
-      removeUnlockers();
-      syncUI(false);
     } else {
-      userMuted = false;
-      removeUnlockers();
       try {
         await audio.play();
-        syncUI(true);
       } catch {
         syncUI(false);
       }
@@ -326,12 +288,7 @@ function initBackgroundMusic() {
   audio.addEventListener('play', () => syncUI(true));
   audio.addEventListener('pause', () => syncUI(false));
 
-  if (audio.readyState >= 2) {
-    tryStart();
-  } else {
-    audio.addEventListener('canplay', tryStart, { once: true });
-    tryStart();
-  }
+  syncUI(false);
 }
 
 initBackgroundMusic();
