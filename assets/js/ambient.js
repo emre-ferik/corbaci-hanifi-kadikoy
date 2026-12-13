@@ -36,9 +36,10 @@ function initEmbers() {
   canvas.setAttribute('aria-hidden', 'true');
   hero.prepend(canvas);
   const ctx = canvas.getContext('2d');
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const mobile = window.innerWidth < 820;
+  const dpr = mobile ? 1 : Math.min(window.devicePixelRatio || 1, 1.5);
   let w = 0, h = 0, raf = 0, visible = true;
-  const count = window.innerWidth < 820 ? 16 : 30;
+  const count = mobile ? 12 : 26;
   const parts = [];
 
   const spawn = (p, initial) => {
@@ -60,24 +61,38 @@ function initEmbers() {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   };
 
+  // Pre-render one glow sprite per hue; drawing images is far cheaper than
+  // building a radial gradient for every particle on every frame.
+  const sprite = (hue) => {
+    const s = document.createElement('canvas');
+    s.width = s.height = 32;
+    const c = s.getContext('2d');
+    const g = c.createRadialGradient(16, 16, 0, 16, 16, 16);
+    g.addColorStop(0, `hsla(${hue}, 90%, 72%, 1)`);
+    g.addColorStop(1, `hsla(${hue}, 90%, 50%, 0)`);
+    c.fillStyle = g;
+    c.fillRect(0, 0, 32, 32);
+    return s;
+  };
+  const sprites = { 32: sprite(32), 14: sprite(14) };
+  let last = 0;
+
   const tick = (t) => {
+    raf = visible ? requestAnimationFrame(tick) : 0;
+    if (t - last < 33) return; // ~30 fps is plenty for slow embers
+    last = t;
     ctx.clearRect(0, 0, w, h);
     for (const p of parts) {
-      p.y -= p.vy;
-      p.x += p.vx + Math.sin(t / 1800 + p.phase) * 0.18;
+      p.y -= p.vy * 2;
+      p.x += p.vx * 2 + Math.sin(t / 1800 + p.phase) * 0.36;
       const fade = Math.max(0, Math.min(1, p.y / h)) * p.life;
       const flicker = 0.75 + Math.sin(t / 260 + p.phase * 3) * 0.25;
-      const a = fade * flicker;
-      const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 4);
-      g.addColorStop(0, `hsla(${p.hue}, 90%, 70%, ${a})`);
-      g.addColorStop(1, `hsla(${p.hue}, 90%, 50%, 0)`);
-      ctx.fillStyle = g;
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, p.r * 4, 0, Math.PI * 2);
-      ctx.fill();
+      ctx.globalAlpha = fade * flicker;
+      const size = p.r * 8;
+      ctx.drawImage(sprites[p.hue], p.x - size / 2, p.y - size / 2, size, size);
       if (p.y < -10) spawn(p, false);
     }
-    raf = visible ? requestAnimationFrame(tick) : 0;
+    ctx.globalAlpha = 1;
   };
 
   resize();
