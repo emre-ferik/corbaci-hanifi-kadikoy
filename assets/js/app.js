@@ -1,5 +1,5 @@
-import { LANGUAGES, UI_STRINGS, DISH_NAMES } from './i18n.js?v=14';
-import { MENU_CATEGORIES } from './menu-data.js?v=14';
+import { LANGUAGES, UI_STRINGS, DISH_NAMES, CATEGORY_LABELS } from './i18n.js?v=15';
+import { MENU_CATEGORIES } from './menu-data.js?v=15';
 
 let currentLang = 'tr';
 try {
@@ -110,6 +110,10 @@ function applyLanguage(lang) {
   });
   document.querySelectorAll('[data-qr-link]').forEach((a) => {
     a.href = `qr-menu.html?lang=${currentLang}`;
+  });
+
+  document.querySelectorAll('[data-cat-label]').forEach((a) => {
+    a.textContent = CATEGORY_LABELS[a.dataset.catLabel]?.[currentLang]?.[0] ?? a.textContent;
   });
 
   renderPicks();

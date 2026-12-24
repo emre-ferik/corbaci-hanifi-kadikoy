@@ -15,7 +15,7 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#0b0807">
+  <meta name="theme-color" content="#120706">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -23,7 +23,7 @@
   <link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@400;500;600&family=Gloock&family=Markazi+Text:wght@400;500;600&family=Onest:wght@400..700&family=PT+Serif:wght@400;700&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="assets/video/hero-mutfak-poster.webp?v=1" fetchpriority="high">
   <link rel="stylesheet" href="assets/css/styles.css?v=11">
-  <link rel="stylesheet" href="assets/css/theme-gece.css?v=5">
+  <link rel="stylesheet" href="assets/css/theme-gece.css?v=6">
 
   <script type="application/ld+json">
   {
@@ -159,6 +159,8 @@
       <a class="fact" href="tel:+905314367427"><bdi>0531 436 74 27</bdi></a>
       <span class="fact fact-since" data-i18n="since1985">1985’ten beri</span>
     </div>
+
+    <div class="kutnu" aria-hidden="true"></div>
 
     <!-- 2. Signature dishes (rendered from menu-data.js, so prices never drift) -->
     <section class="section picks reveal" aria-labelledby="picks-heading">
@@ -306,7 +308,7 @@
           </div>
 
           <div class="visit-actions">
-            <a class="btn btn-dark" href="https://www.google.com/maps/search/?api=1&amp;query=Gaziantep+%C3%87orbac%C4%B1+Hanifi+Cafera%C4%9Fa+G%C3%BCne%C5%9Fli+Bah%C3%A7e+Sok+No+18+Kad%C4%B1k%C3%B6y+%C4%B0stanbul" target="_blank" rel="noopener noreferrer" data-i18n="visitMapBtn">
+            <a class="btn btn-primary" href="https://www.google.com/maps/search/?api=1&amp;query=Gaziantep+%C3%87orbac%C4%B1+Hanifi+Cafera%C4%9Fa+G%C3%BCne%C5%9Fli+Bah%C3%A7e+Sok+No+18+Kad%C4%B1k%C3%B6y+%C4%B0stanbul" target="_blank" rel="noopener noreferrer" data-i18n="visitMapBtn">
               Google Haritalar’da Aç
             </a>
             <button class="btn btn-outline-dark" type="button" data-open-wa data-i18n="visitWhatsappBtn">
@@ -337,6 +339,7 @@
 
   <!-- Footer -->
   <footer class="site-footer">
+    <div class="kutnu" aria-hidden="true"></div>
     <div class="footer-grid">
       <div>
         <div style="display:flex; align-items:center; gap:0.7rem;">
@@ -353,10 +356,10 @@
       <div class="footer-col">
         <h2 data-i18n="footerColMenu">Menü</h2>
         <ul>
-          <li><a href="menu.html#corbalar" data-menu-hash="#corbalar">Çorbalar</a></li>
-          <li><a href="menu.html#lahmacun-pideler" data-menu-hash="#lahmacun-pideler">Lahmacun &amp; Pideler</a></li>
-          <li><a href="menu.html#kebaplar" data-menu-hash="#kebaplar">Kebaplar &amp; Dürümler</a></li>
-          <li><a href="menu.html#yoresel" data-menu-hash="#yoresel">Yöresel &amp; Güveç</a></li>
+          <li><a href="menu.html#corbalar" data-menu-hash="#corbalar" data-cat-label="corbalar">Çorbalar</a></li>
+          <li><a href="menu.html#lahmacun-pideler" data-menu-hash="#lahmacun-pideler" data-cat-label="lahmacun-pideler">Lahmacun &amp; Pideler</a></li>
+          <li><a href="menu.html#kebaplar" data-menu-hash="#kebaplar" data-cat-label="kebaplar">Kebaplar</a></li>
+          <li><a href="menu.html#yoresel" data-menu-hash="#yoresel" data-cat-label="yoresel">Yöresel &amp; Güveç</a></li>
         </ul>
       </div>
 
@@ -445,7 +448,7 @@
     </button>
   </nav>
 
-  <script type="module" src="assets/js/app.js?v=14"></script>
+  <script type="module" src="assets/js/app.js?v=15"></script>
 <script type="module" src="assets/js/ambient.js?v=3"></script>
 </body>
 </html>

@@ -1,5 +1,6 @@
-import { MENU_CATEGORIES } from './menu-data.js?v=14';
-import { LANGUAGES, UI_STRINGS, CATEGORY_LABELS, DISH_NAMES } from './i18n.js?v=14';
+import { DISH_DESC } from './dish-desc.js?v=15';
+import { MENU_CATEGORIES } from './menu-data.js?v=15';
+import { LANGUAGES, UI_STRINGS, CATEGORY_LABELS, DISH_NAMES } from './i18n.js?v=15';
 
 let currentLang = 'tr';
 try {
@@ -24,7 +25,7 @@ const getDishName = (item) =>
   currentLang === 'tr' ? item.name : (DISH_NAMES[item.name]?.[currentLang] || item.name);
 
 const getDishDesc = (item) =>
-  currentLang === 'tr' ? (item.desc || '') : (item.descEn || item.desc || '');
+  currentLang === 'tr' ? (item.desc || '') : (DISH_DESC[item.name]?.[currentLang] || item.descEn || item.desc || '');
 
 const getCatMeta = (cat) => {
   const entry = CATEGORY_LABELS[cat.id]?.[currentLang];
@@ -144,7 +145,7 @@ function renderContinuousList() {
 
     const items = q
       ? cat.items.filter((item) =>
-          normalize(`${item.name} ${getDishName(item)} ${item.desc ?? ''} ${item.descEn ?? ''}`).includes(q)
+          normalize(`${item.name} ${getDishName(item)} ${item.desc ?? ''} ${item.descEn ?? ''} ${getDishDesc(item)}`).includes(q)
         )
       : cat.items;
 
