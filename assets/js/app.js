@@ -1,5 +1,5 @@
-import { LANGUAGES, UI_STRINGS, DISH_NAMES, CATEGORY_LABELS } from './i18n.js?v=15';
-import { MENU_CATEGORIES } from './menu-data.js?v=15';
+import { LANGUAGES, UI_STRINGS, DISH_NAMES, CATEGORY_LABELS } from './i18n.js?v=16';
+import { MENU_CATEGORIES } from './menu-data.js?v=16';
 
 let currentLang = 'tr';
 try {
@@ -12,6 +12,14 @@ try {
 
 const t = (key) => UI_STRINGS[currentLang]?.[key] ?? UI_STRINGS.tr[key] ?? '';
 
+// Open 08:00; closes 02:00 for Mon–Fri evenings, 04:00 for Sat–Sun evenings.
+// After midnight the shop still runs on the previous day's hours. day: 0 = Sunday.
+function shopStatus(day, minutes) {
+  const shopDay = minutes < 8 * 60 ? (day + 6) % 7 : day;
+  const closeHour = shopDay === 0 || shopDay === 6 ? 4 : 2;
+  return { isOpen: minutes >= 8 * 60 || minutes < closeHour * 60, closes: `0${closeHour}:00` };
+}
+
 function updateLiveStatus() {
   const pills = document.querySelectorAll('[data-live-status]');
   const setAll = (text, isClosed) => pills.forEach((pill) => {
@@ -20,22 +28,10 @@ function updateLiveStatus() {
     if (label) label.textContent = text;
   });
 
-  try {
-    const parts = new Intl.DateTimeFormat('en-GB', {
-      timeZone: 'Europe/Istanbul',
-      hour: '2-digit',
-      minute: '2-digit',
-      hour12: false
-    }).formatToParts(new Date());
-    const hour = Number(parts.find((p) => p.type === 'hour')?.value ?? 12);
-    const minute = Number(parts.find((p) => p.type === 'minute')?.value ?? 0);
-    const totalMinutes = hour * 60 + minute;
-    const isClosed = totalMinutes >= 210 && totalMinutes < 510;
-
-    setAll(isClosed ? t('closedNow') : t('openNow'), isClosed);
-  } catch {
-    setAll('08:30–03:30', false);
-  }
+  // Istanbul time as a plain Date, read through its UTC getters.
+  const now = new Date(Date.now() + 3 * 3600 * 1000);
+  const { isOpen, closes } = shopStatus(now.getUTCDay(), now.getUTCHours() * 60 + now.getUTCMinutes());
+  setAll(isOpen ? t('openNow').replace('{c}', closes) : t('closedNow'), !isOpen);
 }
 
 // Signature dishes on the home page. Names, photos and prices come from

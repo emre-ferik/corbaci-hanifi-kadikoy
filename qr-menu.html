@@ -44,7 +44,10 @@
       text-decoration: none;
     }
 
+    .qr-top-bar { gap: 1rem; }
+    .qr-top-bar a { white-space: nowrap; }
     .qr-hours {
+      text-align: end; text-wrap: balance;
       font-size: 0.76rem;
       color: var(--on-dark-muted);
     }
@@ -322,7 +325,7 @@
     <header class="qr-top">
       <div class="qr-top-bar">
         <a class="qr-back" href="index.html" data-home-link data-i18n="qrBackHome">← Ana Sayfa</a>
-        <span class="qr-hours">08:30 – 03:30 · Kadıköy</span>
+        <span class="qr-hours" data-i18n="hoursShort">Hafta içi 08:00–02:00, hafta sonu 08:00–04:00</span>
       </div>
 
       <div class="qr-brand-row">
@@ -393,6 +396,6 @@
     </div>
   </dialog>
 
-  <script type="module" src="assets/js/qr-menu.js?v=15"></script>
+  <script type="module" src="assets/js/qr-menu.js?v=16"></script>
 </body>
 </html>

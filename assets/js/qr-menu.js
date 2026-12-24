@@ -1,6 +1,6 @@
-import { DISH_DESC } from './dish-desc.js?v=15';
-import { MENU_CATEGORIES } from './menu-data.js?v=15';
-import { LANGUAGES, UI_STRINGS, CATEGORY_LABELS, DISH_NAMES } from './i18n.js?v=15';
+import { DISH_DESC } from './dish-desc.js?v=16';
+import { MENU_CATEGORIES } from './menu-data.js?v=16';
+import { LANGUAGES, UI_STRINGS, CATEGORY_LABELS, DISH_NAMES } from './i18n.js?v=16';
 
 let currentLang = 'tr';
 try {
