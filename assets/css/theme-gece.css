@@ -577,3 +577,4 @@ a.fact:hover { color: var(--brass-hi); text-decoration: underline; text-underlin
 .qr-shell .qr-cat-link { min-block-size: 40px; display: inline-flex; align-items: center; }
 .qr-shell .qr-card-name { font-family: var(--font-sans); font-weight: 600; }
 .waiter-row strong, .waiter-qty button { color: var(--ink); }
+@media (max-width: 820px) { .mobile-bar { background: #080605 !important; } .menu-jump-bar { background: #0b0807; } }
