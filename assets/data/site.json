@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-24T10:29:31.555Z",
+ "updatedAt": "2026-12-24T10:49:25.506Z",
  "hours": [
   {
    "open": "08:00",
@@ -32,10 +32,10 @@
  ],
  "tempClosed": false,
  "notice": {
-  "active": false,
-  "until": "",
+  "active": true,
+  "until": "2026-12-25",
   "text": {
-   "tr": ""
+   "tr": "TEST"
   }
  },
  "phone": "0531 436 74 27",
