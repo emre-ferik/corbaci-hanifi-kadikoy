@@ -676,16 +676,33 @@ async function start() {
   render();
 }
 
+// Pasting from a chat can bring line breaks, invisible characters or words along.
+const KEY_LENGTH = 93;
+function readKey(raw) {
+  const clean = raw.replace(/[\u200b-\u200f\u2060\ufeff]/g, '');
+  const find = (s) => s.match(/github_pat_\w+/)?.[0] ?? '';
+  const whole = find(clean);
+  return whole.length >= KEY_LENGTH ? whole : find(clean.replace(/\s+/g, '')).slice(0, KEY_LENGTH);
+}
+
 function renderLogin(message = '') {
   const err = h('p', { className: 'error', role: 'alert' }, message);
-  const pass = h('input', { type: 'password', name: 'password', autocomplete: 'current-password', required: true });
+  const pass = h('input', { type: 'password', name: 'password', autocomplete: 'current-password', autocapitalize: 'off', spellcheck: false, required: true });
   const keep = h('input', { type: 'checkbox', checked: true });
   const btn = h('button', { className: 'btn btn-main', type: 'submit' }, 'Giriş yap');
   app.replaceChildren(h('form', { className: 'login', onsubmit: async (e) => {
     e.preventDefault();
-    btn.disabled = true;
     err.textContent = '';
-    token = pass.value.trim();
+    token = readKey(pass.value);
+    if (!token) {
+      err.textContent = 'Bu, giriş anahtarı değil. Anahtar github_pat_ ile başlar. Emre’nin gönderdiği metni baştan sona kopyalayıp yapıştır.';
+      return;
+    }
+    if (token.length < KEY_LENGTH) {
+      err.textContent = `Anahtar eksik kopyalanmış: ${KEY_LENGTH} karakter olmalı, ${token.length} karakter geldi. Tamamını yeniden kopyala.`;
+      return;
+    }
+    btn.disabled = true;
     try {
       // A stray blob is never published; creating one proves the key may write.
       await api('/git/blobs', { method: 'POST', body: { content: 'giris', encoding: 'utf-8' } });
@@ -700,7 +717,8 @@ function renderLogin(message = '') {
     h('h1', {}, 'Hanifi Yönetim'),
     h('p', { className: 'help' }, 'Menüyü, fiyatları ve saatleri buradan değiştirirsin.'),
     h('input', { type: 'text', name: 'username', autocomplete: 'username', value: 'hanifi', hidden: true, readOnly: true }),
-    field('Giriş anahtarı', pass, 'Emre’nin verdiği uzun anahtar'),
+    field('Giriş anahtarı', pass, 'Emre’nin verdiği uzun anahtar, github_pat_ ile başlar'),
+    h('label', { className: 'check' }, h('input', { type: 'checkbox', onchange: (e) => { pass.type = e.target.checked ? 'text' : 'password'; } }), 'Anahtarı göster'),
     h('label', { className: 'check' }, keep, 'Bu cihazda açık kal'),
     btn, err)));
 }
