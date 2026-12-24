@@ -1,0 +1,1616 @@
+{
+ "updatedAt": "2026-12-24T10:29:31.555Z",
+ "hours": [
+  {
+   "open": "08:00",
+   "close": "02:00"
+  },
+  {
+   "open": "08:00",
+   "close": "02:00"
+  },
+  {
+   "open": "08:00",
+   "close": "02:00"
+  },
+  {
+   "open": "08:00",
+   "close": "02:00"
+  },
+  {
+   "open": "08:00",
+   "close": "02:00"
+  },
+  {
+   "open": "08:00",
+   "close": "04:00"
+  },
+  {
+   "open": "08:00",
+   "close": "04:00"
+  }
+ ],
+ "tempClosed": false,
+ "notice": {
+  "active": false,
+  "until": "",
+  "text": {
+   "tr": ""
+  }
+ },
+ "phone": "0531 436 74 27",
+ "snow": true,
+ "picks": [
+  "adana-kebap",
+  "beyran",
+  "antep-lahmacunu",
+  "antep-yuvalama",
+  "baspinar-lahmacunu"
+ ],
+ "favorites": [
+  "beyran",
+  "antep-lahmacunu",
+  "adana-kebap",
+  "karisik-kebap-2-kisilik",
+  "baspinar-lahmacunu",
+  "antep-yuvalama"
+ ],
+ "texts": {},
+ "photos": {},
+ "menu": [
+  {
+   "id": "corbalar",
+   "name": "Çorbalar",
+   "note": "15 saat kaynayan kemik suyu, Taşköprü sarımsağı ve tırnaklı pide eşliğinde",
+   "i18n": {
+    "en": {
+     "name": "Soups",
+     "note": "15-hour bone broth with Taşköprü garlic and warm tırnaklı pide"
+    },
+    "de": {
+     "name": "Suppen",
+     "note": "15 Stunden gekochte Knochenbrühe mit Taşköprü-Knoblauch und Tırnaklı Pide"
+    },
+    "ru": {
+     "name": "Супы",
+     "note": "15-часовой костный бульон, чеснок Ташкёпрю и тёплая лепёшка"
+    },
+    "ar": {
+     "name": "الشوربات",
+     "note": "مرق عظم مطهو 15 ساعة مع ثوم طاش كوبرو وخبز البيدا"
+    },
+    "fr": {
+     "name": "Soupes",
+     "note": "Bouillon d’os mijoté 15h, ail de Taşköprü et pide chaude"
+    }
+   },
+   "items": [
+    {
+     "id": "mercimek-corbasi",
+     "name": "Mercimek Çorbası",
+     "price": 220,
+     "img": "assets/menu/mercimek.webp",
+     "desc": "Kırmızı mercimek, az pirinç ve günlük et kemik suyu; sarımsak ve pul biberle.",
+     "i18n": {
+      "en": {
+       "name": "Red Lentil Soup",
+       "desc": "Red lentils, a little rice and fresh bone broth, finished with garlic and chili flakes."
+      },
+      "de": {
+       "name": "Rote Linsensuppe",
+       "desc": "Rote Linsen, etwas Reis und frische Knochenbrühe, mit Knoblauch und Chiliflocken."
+      },
+      "ru": {
+       "name": "Чечевичный суп",
+       "desc": "Красная чечевица, немного риса и свежий костный бульон, с чесноком и хлопьями перца."
+      },
+      "ar": {
+       "name": "شوربة العدس",
+       "desc": "عدس أحمر وقليل من الأرز ومرق عظم طازج، مع الثوم ورقائق الفلفل."
+      },
+      "fr": {
+       "name": "Soupe de Lentilles Rouges",
+       "desc": "Lentilles corail, un peu de riz et bouillon d’os frais, ail et piment en flocons."
+      }
+     }
+    },
+    {
+     "id": "etli-mercimek-corbasi",
+     "name": "Etli Mercimek Çorbası",
+     "price": 370,
+     "img": "assets/menu/mercimek.webp",
+     "desc": "Mercimek çorbası, yumuşacık kuzu eti ile.",
+     "i18n": {
+      "en": {
+       "name": "Meat-Topped Lentil Soup",
+       "desc": "Our lentil soup with tender lamb."
+      },
+      "de": {
+       "name": "Linsensuppe mit Fleisch",
+       "desc": "Unsere Linsensuppe mit zartem Lammfleisch."
+      },
+      "ru": {
+       "name": "Чечевичный суп с мясом",
+       "desc": "Наш чечевичный суп с нежной бараниной."
+      },
+      "ar": {
+       "name": "شوربة عدس باللحم",
+       "desc": "شوربة العدس لدينا مع لحم ضأن طري."
+      },
+      "fr": {
+       "name": "Soupe de Lentilles à la Viande",
+       "desc": "Notre soupe de lentilles avec de l’agneau fondant."
+      }
+     }
+    },
+    {
+     "id": "beyran",
+     "name": "Beyran",
+     "price": 470,
+     "img": "assets/menu/paca.webp",
+     "desc": "Kuzu eti, pirinç, sarımsak ve pul biber; günlük et kemik suyunda Antep usulü.",
+     "i18n": {
+      "en": {
+       "name": "Gaziantep Beyran Soup",
+       "desc": "Gaziantep classic of lamb, rice, garlic and chili in fresh bone broth."
+      },
+      "de": {
+       "name": "Gaziantep Beyran-Suppe",
+       "desc": "Klassiker aus Gaziantep: Lamm, Reis, Knoblauch und Chili in frischer Knochenbrühe."
+      },
+      "ru": {
+       "name": "Суп Бейран (Газиантеп)",
+       "desc": "Классика Газиантепа: баранина, рис, чеснок и перец в свежем костном бульоне."
+      },
+      "ar": {
+       "name": "شوربة البيران العنتابية",
+       "desc": "طبق غازي عنتاب التقليدي: لحم ضأن وأرز وثوم وفلفل في مرق عظم طازج."
+      },
+      "fr": {
+       "name": "Soupe Beyran de Gaziantep",
+       "desc": "Classique de Gaziantep : agneau, riz, ail et piment dans un bouillon d’os frais."
+      }
+     }
+    },
+    {
+     "id": "kelle-paca",
+     "name": "Kelle Paça",
+     "price": 470,
+     "img": "assets/menu/paca.webp",
+     "desc": "Antep usulü; kuzu kelle eti, et suyu, sarımsak ve pul biber.",
+     "i18n": {
+      "en": {
+       "name": "Kelle Paça Soup",
+       "desc": "Antep style: lamb head meat, broth, garlic and chili flakes."
+      },
+      "de": {
+       "name": "Kelle Paça Suppe",
+       "desc": "Nach Antep-Art: Fleisch vom Lammkopf, Brühe, Knoblauch und Chiliflocken."
+      },
+      "ru": {
+       "name": "Келле Пача",
+       "desc": "По-антепски: мясо бараньей головы, бульон, чеснок и хлопья перца."
+      },
+      "ar": {
+       "name": "شوربة كيلي باتشا",
+       "desc": "على طريقة عنتاب: لحم رأس الضأن ومرق وثوم ورقائق الفلفل."
+      },
+      "fr": {
+       "name": "Soupe Kelle Paça",
+       "desc": "À la mode d’Antep : viande de tête d’agneau, bouillon, ail et piment."
+      }
+     }
+    },
+    {
+     "id": "et-paca",
+     "name": "Et Paça",
+     "price": 470,
+     "img": "assets/menu/paca.webp",
+     "desc": "Kuzu eti ve kemik suyu, uzun saatler ağır ateşte; sarımsak ve pul biberle.",
+     "i18n": {
+      "en": {
+       "name": "Lamb Meat Broth (Et Paça)",
+       "desc": "Lamb and bone broth slow-simmered for hours, with garlic and chili."
+      },
+      "de": {
+       "name": "Fleischbrühe (Et Paça)",
+       "desc": "Lammfleisch und Knochenbrühe, stundenlang sanft gekocht, mit Knoblauch und Chili."
+      },
+      "ru": {
+       "name": "Суп Эт Пача (мясной)",
+       "desc": "Баранина и костный бульон, часами томлённые на слабом огне, с чесноком и перцем."
+      },
+      "ar": {
+       "name": "شوربة اللحم (إيت باتشا)",
+       "desc": "لحم ضأن ومرق عظم على نار هادئة لساعات، مع الثوم والفلفل."
+      },
+      "fr": {
+       "name": "Bouillon de Viande (Et Paça)",
+       "desc": "Agneau et bouillon d’os mijotés des heures, avec ail et piment."
+      }
+     }
+    },
+    {
+     "id": "dil-paca",
+     "name": "Dil Paça",
+     "price": 470,
+     "img": "assets/menu/paca.webp",
+     "desc": "Kuzu dil eti, et suyu, sarımsak ve pul biber.",
+     "i18n": {
+      "en": {
+       "name": "Lamb Tongue Broth (Dil Paça)",
+       "desc": "Lamb tongue in broth with garlic and chili flakes."
+      },
+      "de": {
+       "name": "Lammzungen-Suppe (Dil Paça)",
+       "desc": "Lammzunge in Brühe mit Knoblauch und Chiliflocken."
+      },
+      "ru": {
+       "name": "Суп Диль Пача (с языком)",
+       "desc": "Бараний язык в бульоне с чесноком и хлопьями перца."
+      },
+      "ar": {
+       "name": "شوربة اللسان (ديل باتشا)",
+       "desc": "لسان ضأن في المرق مع الثوم ورقائق الفلفل."
+      },
+      "fr": {
+       "name": "Soupe à la Langue (Dil Paça)",
+       "desc": "Langue d’agneau en bouillon, ail et piment en flocons."
+      }
+     }
+    },
+    {
+     "id": "karisik-paca",
+     "name": "Karışık Paça",
+     "price": 470,
+     "img": "assets/menu/paca.webp",
+     "desc": "Kuzu kelle eti, dil ve beyin bir arada; sarımsak ve pul biberle.",
+     "i18n": {
+      "en": {
+       "name": "Mixed Paça (Head, Tongue & Brain)",
+       "desc": "Lamb head meat, tongue and brain together, with garlic and chili."
+      },
+      "de": {
+       "name": "Gemischte Paça (Kopf, Zunge & Hirn)",
+       "desc": "Lammkopffleisch, Zunge und Hirn zusammen, mit Knoblauch und Chili."
+      },
+      "ru": {
+       "name": "Смешанная Пача",
+       "desc": "Мясо бараньей головы, язык и мозги вместе, с чесноком и перцем."
+      },
+      "ar": {
+       "name": "شوربة مشكلة",
+       "desc": "لحم رأس الضأن واللسان والمخ معاً، مع الثوم والفلفل."
+      },
+      "fr": {
+       "name": "Paça Mixte (Tête, Langue & Cervelle)",
+       "desc": "Tête, langue et cervelle d’agneau réunies, avec ail et piment."
+      }
+     }
+    },
+    {
+     "id": "atom-corba",
+     "name": "Atom Çorba",
+     "price": null,
+     "desc": "Gerdan eti, et paça ve kelle paça karışımı; hafif acılı, Taşköprü sarımsağı ile.",
+     "i18n": {
+      "en": {
+       "name": "Atom Soup (Trio Bone Broth)",
+       "desc": "A mildly spicy blend of lamb neck, et paça and kelle paça with Taşköprü garlic."
+      },
+      "de": {
+       "name": "Atom-Suppe (Dreier-Brühe)",
+       "desc": "Lammnacken, Et Paça und Kelle Paça gemischt; leicht scharf, mit Taşköprü-Knoblauch."
+      },
+      "ru": {
+       "name": "Суп Атом (три вида мяса)",
+       "desc": "Баранья шея, эт пача и келле пача вместе; слегка острый, с чесноком Ташкёпрю."
+      },
+      "ar": {
+       "name": "شوربة أتوم (خلطة الكوارع واللحم)",
+       "desc": "مزيج من رقبة الضأن وإت باتشا وكيلي باتشا؛ حار قليلاً مع ثوم طاش كوبرو."
+      },
+      "fr": {
+       "name": "Soupe Atom (Trio à l’Os)",
+       "desc": "Mélange de collier d’agneau, et paça et kelle paça ; légèrement relevé, à l’ail de Taşköprü."
+      }
+     }
+    },
+    {
+     "id": "beyin-kavurma",
+     "name": "Beyin Kavurma",
+     "price": 470,
+     "img": "assets/menu/beyin-kavurma.webp",
+     "desc": "Kuzu beyni, pul biberle kavrularak.",
+     "i18n": {
+      "en": {
+       "name": "Sautéed Lamb Brain",
+       "desc": "Lamb brain sautéed with chili flakes."
+      },
+      "de": {
+       "name": "Gebratenes Lammhirn",
+       "desc": "Lammhirn, mit Chiliflocken gebraten."
+      },
+      "ru": {
+       "name": "Жареные мозги ягнёнка",
+       "desc": "Бараньи мозги, обжаренные с хлопьями перца."
+      },
+      "ar": {
+       "name": "دماغ مقلي",
+       "desc": "مخ ضأن مقلّب مع رقائق الفلفل."
+      },
+      "fr": {
+       "name": "Cervelle d’Agneau Sautée",
+       "desc": "Cervelle d’agneau sautée au piment en flocons."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "yoresel",
+   "name": "Yöresel & Güveç",
+   "note": "Antep yuvalama ve taş güveçte Antep tava",
+   "i18n": {
+    "en": {
+     "name": "Regional & Casseroles",
+     "note": "Antep yuvalama and Antep tava in a stone casserole"
+    },
+    "de": {
+     "name": "Regionales & Schmorgerichte",
+     "note": "Antep Yuvalama und Antep Tava im Steintopf"
+    },
+    "ru": {
+     "name": "Региональное и гювеч",
+     "note": "Антеп ювалама и антеп тава в каменном гювече"
+    },
+    "ar": {
+     "name": "أطباق محلية وطواجن",
+     "note": "يوفالاما عنتاب وطاجن عنتاب في قدر حجري"
+    },
+    "fr": {
+     "name": "Spécialités & Cassoles",
+     "note": "Yuvalama d’Antep et tava d’Antep en cassole de pierre"
+    }
+   },
+   "items": [
+    {
+     "id": "antep-yuvalama",
+     "name": "Antep Yuvalama",
+     "price": 480,
+     "img": "assets/menu/yuvalama.webp",
+     "desc": "Yoğurtlu terbiye, haşlanmış nohut, pirinç köfteleri ve kuzu eti; nane yağıyla.",
+     "i18n": {
+      "en": {
+       "name": "Gaziantep Yuvalama",
+       "desc": "Yogurt broth with chickpeas, tiny rice dumplings and lamb, finished with mint butter."
+      },
+      "de": {
+       "name": "Gaziantep Yuvalama",
+       "desc": "Joghurtbrühe mit Kichererbsen, kleinen Reisklößchen und Lamm, mit Minzbutter."
+      },
+      "ru": {
+       "name": "Антеп Ювалама",
+       "desc": "Йогуртовый бульон с нутом, рисовыми шариками и бараниной, с мятным маслом."
+      },
+      "ar": {
+       "name": "يوفالاما عنتاب",
+       "desc": "مرق اللبن مع الحمص وكرات الأرز الصغيرة ولحم الضأن، بزبدة النعناع."
+      },
+      "fr": {
+       "name": "Yuvalama de Gaziantep",
+       "desc": "Bouillon au yaourt, pois chiches, petites boulettes de riz et agneau, beurre à la menthe."
+      }
+     }
+    },
+    {
+     "id": "antep-tava",
+     "name": "Antep Tava",
+     "price": 1200,
+     "img": "assets/menu/antep-tava.webp",
+     "desc": "Kuzu eti, domates, biber ve sarımsak; taş güveçte fırında ağır ağır.",
+     "i18n": {
+      "en": {
+       "name": "Antep Tava (Stone Casserole)",
+       "desc": "Lamb, tomato, pepper and garlic, slow-baked in a stone casserole."
+      },
+      "de": {
+       "name": "Antep Tava (im Steintopf)",
+       "desc": "Lamm, Tomate, Paprika und Knoblauch, langsam im Steintopf im Ofen gegart."
+      },
+      "ru": {
+       "name": "Антеп Тава",
+       "desc": "Баранина, помидоры, перец и чеснок, томлённые в печи в каменном горшке."
+      },
+      "ar": {
+       "name": "طاجن عنتاب",
+       "desc": "لحم ضأن وطماطم وفلفل وثوم، تُطهى ببطء في الفرن بوعاء حجري."
+      },
+      "fr": {
+       "name": "Tava d’Antep (en cassole de pierre)",
+       "desc": "Agneau, tomate, poivron et ail, cuits lentement au four en cocotte de pierre."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "lahmacun-pideler",
+   "name": "Lahmacun & Pideler",
+   "note": "Taş fırından sıcak Antep lahmacunları ve pideler",
+   "i18n": {
+    "en": {
+     "name": "Lahmacun & Pide",
+     "note": "Antep lahmacuns and pides, hot from the stone oven"
+    },
+    "de": {
+     "name": "Lahmacun & Pide",
+     "note": "Antep-Lahmacuns und Pides, heiß aus dem Steinofen"
+    },
+    "ru": {
+     "name": "Лахмаджун и пиде",
+     "note": "Антепский лахмаджун и пиде, горячие из каменной печи"
+    },
+    "ar": {
+     "name": "لحم بعجين وبيدا",
+     "note": "لحم بعجين عنتابي وبيدا ساخنة من الفرن الحجري"
+    },
+    "fr": {
+     "name": "Lahmacun & Pide",
+     "note": "Lahmacuns d’Antep et pides, chauds sortis du four de pierre"
+    }
+   },
+   "items": [
+    {
+     "id": "antep-lahmacunu",
+     "name": "Antep Lahmacunu",
+     "weight": "140 g",
+     "price": 220,
+     "img": "assets/menu/antep-lahmacun.webp",
+     "desc": "İnce hamur; zırh kıyması kuzu, domates, sarımsak, biber ve maydanoz.",
+     "i18n": {
+      "en": {
+       "name": "Antep Lahmacun",
+       "desc": "Thin crust with hand-minced lamb, tomato, garlic, pepper and parsley."
+      },
+      "de": {
+       "name": "Antep Lahmacun",
+       "desc": "Dünner Teig mit handgehacktem Lamm, Tomate, Knoblauch, Paprika und Petersilie."
+      },
+      "ru": {
+       "name": "Антепский лахмаджун",
+       "desc": "Тонкое тесто с рубленой вручную бараниной, помидорами, чесноком, перцем и петрушкой."
+      },
+      "ar": {
+       "name": "لحم بعجين عنتابي",
+       "desc": "عجين رقيق مع لحم ضأن مفروم يدوياً وطماطم وثوم وفلفل وبقدونس."
+      },
+      "fr": {
+       "name": "Lahmacun d’Antep",
+       "desc": "Pâte fine, agneau haché à la main, tomate, ail, poivron et persil."
+      }
+     }
+    },
+    {
+     "id": "baspinar-lahmacunu",
+     "name": "Başpınar Lahmacunu",
+     "price": 370,
+     "img": "assets/menu/baspinar.webp",
+     "desc": "1,5 porsiyon; bol iç harçlı büyük boy Antep lahmacunu.",
+     "i18n": {
+      "en": {
+       "name": "Başpınar Lahmacun (1.5 Portion)",
+       "desc": "1.5 portions: a large Antep lahmacun with a generous topping."
+      },
+      "de": {
+       "name": "Başpınar Lahmacun (1,5 Portionen)",
+       "desc": "1,5 Portionen: großer Antep-Lahmacun mit reichlich Belag."
+      },
+      "ru": {
+       "name": "Лахмаджун Башпынар",
+       "desc": "Полторы порции: большой антепский лахмаджун с щедрой начинкой."
+      },
+      "ar": {
+       "name": "لحماجون باشبينار",
+       "desc": "حصة ونصف: لحم بعجين عنتابي كبير بحشوة سخية."
+      },
+      "fr": {
+       "name": "Lahmacun Başpınar (1,5 portion)",
+       "desc": "1,5 portion : grand lahmacun d’Antep généreusement garni."
+      }
+     }
+    },
+    {
+     "id": "soganli-lahmacun",
+     "name": "Soğanlı Lahmacun",
+     "weight": "150 g",
+     "price": 250,
+     "desc": "Bol soğan, nar ekşisi, ayva ve ceviz ile; tatlı-ekşi Antep usulü.",
+     "i18n": {
+      "en": {
+       "name": "Walnut & Onion Lahmacun",
+       "desc": "Onion, pomegranate molasses, quince and walnuts: sweet-sour Antep style."
+      },
+      "de": {
+       "name": "Zwiebel-Walnuss-Lahmacun",
+       "desc": "Viel Zwiebel, Granatapfelsirup, Quitte und Walnüsse: süß-sauer nach Antep-Art."
+      },
+      "ru": {
+       "name": "Лахмаджун с луком и орехом",
+       "desc": "Много лука, гранатовый соус, айва и грецкие орехи: кисло-сладкий, по-антепски."
+      },
+      "ar": {
+       "name": "لحم بعجين بالبصل والجوز",
+       "desc": "بصل وفير ودبس رمان وسفرجل وجوز؛ حلو وحامض على طريقة عنتاب."
+      },
+      "fr": {
+       "name": "Lahmacun aux Oignons & Noix",
+       "desc": "Oignons, mélasse de grenade, coing et noix : aigre-doux, à la mode d’Antep."
+      }
+     }
+    },
+    {
+     "id": "findik-lahmacun",
+     "name": "Fındık Lahmacun",
+     "price": 180,
+     "img": "assets/menu/findik.webp",
+     "desc": "Antep lahmacununun küçük boyu; atıştırmalık ya da paylaşmalık.",
+     "i18n": {
+      "en": {
+       "name": "Mini Crisp Lahmacun",
+       "desc": "Mini Antep lahmacun, for a snack or for sharing."
+      },
+      "de": {
+       "name": "Mini-Lahmacun",
+       "desc": "Kleiner Antep-Lahmacun, als Snack oder zum Teilen."
+      },
+      "ru": {
+       "name": "Мини-лахмаджун",
+       "desc": "Маленький антепский лахмаджун, на закуску или на компанию."
+      },
+      "ar": {
+       "name": "لحم بعجين ميني مقرمش",
+       "desc": "لحم بعجين عنتابي صغير، كوجبة خفيفة أو للمشاركة."
+      },
+      "fr": {
+       "name": "Mini Lahmacun",
+       "desc": "Mini-lahmacun d’Antep, à grignoter ou à partager."
+      }
+     }
+    },
+    {
+     "id": "vegan-lahmacun",
+     "name": "Vegan Lahmacun",
+     "weight": "140 g",
+     "price": 200,
+     "img": "assets/menu/vegan.webp",
+     "desc": "Domates, soğan, biber, sarımsak, maydanoz ve zeytinyağlı sebze harcı.",
+     "i18n": {
+      "en": {
+       "name": "Vegan Lahmacun",
+       "desc": "Vegetable topping of tomato, onion, peppers, garlic, parsley and olive oil."
+      },
+      "de": {
+       "name": "Veganer Lahmacun",
+       "desc": "Gemüsebelag aus Tomate, Zwiebel, Paprika, Knoblauch, Petersilie und Olivenöl."
+      },
+      "ru": {
+       "name": "Веганский лахмаджун",
+       "desc": "Овощная начинка: помидоры, лук, перец, чеснок, петрушка и оливковое масло."
+      },
+      "ar": {
+       "name": "لحم بعجين نباتي (فيغان)",
+       "desc": "حشوة خضار من الطماطم والبصل والفلفل والثوم والبقدونس وزيت الزيتون."
+      },
+      "fr": {
+       "name": "Lahmacun Végane",
+       "desc": "Garniture de légumes : tomate, oignon, poivron, ail, persil et huile d’olive."
+      }
+     }
+    },
+    {
+     "id": "kasarli-pide",
+     "name": "Kaşarlı Pide",
+     "weight": "180 g",
+     "price": 490,
+     "img": "assets/menu/kasarli-pide.webp",
+     "desc": "Bol eritmelik kaşar peyniri.",
+     "i18n": {
+      "en": {
+       "name": "Kaşar Cheese Pide",
+       "desc": "Generous melted kaşar cheese."
+      },
+      "de": {
+       "name": "Pide mit Kaşar-Käse",
+       "desc": "Reichlich geschmolzener Kaşar-Käse."
+      },
+      "ru": {
+       "name": "Пиде с сыром кашар",
+       "desc": "Много расплавленного сыра кашар."
+      },
+      "ar": {
+       "name": "بيدا بجبن القشقوان",
+       "desc": "جبن قشقوان ذائب وفير."
+      },
+      "fr": {
+       "name": "Pide au Fromage Kaşar",
+       "desc": "Kaşar fondu en abondance."
+      }
+     }
+    },
+    {
+     "id": "kasarli-sucuklu-pide",
+     "name": "Kaşarlı Sucuklu Pide",
+     "weight": "200 g",
+     "price": 530,
+     "desc": "Kaşar peyniri ve dilim sucuk.",
+     "i18n": {
+      "en": {
+       "name": "Sucuk & Cheese Pide",
+       "desc": "Kaşar cheese and sliced sucuk."
+      },
+      "de": {
+       "name": "Pide mit Sucuk & Käse",
+       "desc": "Kaşar-Käse und Sucuk in Scheiben."
+      },
+      "ru": {
+       "name": "Пиде с суджуком и сыром",
+       "desc": "Сыр кашар и ломтики суджука."
+      },
+      "ar": {
+       "name": "بيدا بالسجق والجبن",
+       "desc": "جبن قشقوان وشرائح السجق."
+      },
+      "fr": {
+       "name": "Pide Sucuk & Fromage",
+       "desc": "Kaşar et tranches de sucuk."
+      }
+     }
+    },
+    {
+     "id": "kusbasili-pide",
+     "name": "Kuşbaşılı Pide",
+     "weight": "180 g",
+     "price": 590,
+     "img": "assets/menu/kusbasili-pide.webp",
+     "desc": "Kuşbaşı kuzu eti, domates ve biber.",
+     "i18n": {
+      "en": {
+       "name": "Diced Meat Pide",
+       "desc": "Diced lamb, tomato and pepper."
+      },
+      "de": {
+       "name": "Pide mit gewürfeltem Fleisch",
+       "desc": "Lammwürfel, Tomate und Paprika."
+      },
+      "ru": {
+       "name": "Пиде с рубленым мясом",
+       "desc": "Кусочки баранины, помидоры и перец."
+      },
+      "ar": {
+       "name": "بيدا برأس العصفور",
+       "desc": "مكعبات لحم ضأن وطماطم وفلفل."
+      },
+      "fr": {
+       "name": "Pide à la Viande en Dés",
+       "desc": "Dés d’agneau, tomate et poivron."
+      }
+     }
+    },
+    {
+     "id": "kasarli-kusbasili-pide",
+     "name": "Kaşarlı Kuşbaşılı Pide",
+     "weight": "200 g",
+     "price": 640,
+     "img": "assets/menu/kasarli-kusbasili-pide.webp",
+     "desc": "Kuşbaşı kuzu eti, domates, biber ve kaşar.",
+     "i18n": {
+      "en": {
+       "name": "Diced Meat & Cheese Pide",
+       "desc": "Diced lamb, tomato, pepper and kaşar cheese."
+      },
+      "de": {
+       "name": "Pide mit Fleisch & Käse",
+       "desc": "Lammwürfel, Tomate, Paprika und Kaşar-Käse."
+      },
+      "ru": {
+       "name": "Пиде с мясом и сыром",
+       "desc": "Кусочки баранины, помидоры, перец и сыр кашар."
+      },
+      "ar": {
+       "name": "بيدا برأس العصفور والجبن",
+       "desc": "مكعبات لحم ضأن وطماطم وفلفل وجبن قشقوان."
+      },
+      "fr": {
+       "name": "Pide Viande en Dés & Fromage",
+       "desc": "Dés d’agneau, tomate, poivron et kaşar."
+      }
+     }
+    },
+    {
+     "id": "kiymali-pide",
+     "name": "Kıymalı Pide",
+     "weight": "180 g",
+     "price": 560,
+     "desc": "Zırh kıyması kuzu, domates, biber ve maydanoz.",
+     "i18n": {
+      "en": {
+       "name": "Minced Meat Pide",
+       "desc": "Hand-minced lamb, tomato, pepper and parsley."
+      },
+      "de": {
+       "name": "Pide mit Hackfleisch",
+       "desc": "Handgehacktes Lamm, Tomate, Paprika und Petersilie."
+      },
+      "ru": {
+       "name": "Пиде с фаршем",
+       "desc": "Рубленая вручную баранина, помидоры, перец и петрушка."
+      },
+      "ar": {
+       "name": "بيدا باللحم المفروم",
+       "desc": "لحم ضأن مفروم يدوياً وطماطم وفلفل وبقدونس."
+      },
+      "fr": {
+       "name": "Pide à la Viande Hachée",
+       "desc": "Agneau haché à la main, tomate, poivron et persil."
+      }
+     }
+    },
+    {
+     "id": "kasarli-kiymali-pide",
+     "name": "Kaşarlı Kıymalı Pide",
+     "weight": "180 g",
+     "price": 610,
+     "desc": "Zırh kıyması kuzu ve bol kaşar.",
+     "i18n": {
+      "en": {
+       "name": "Minced Meat & Cheese Pide",
+       "desc": "Hand-minced lamb with plenty of kaşar cheese."
+      },
+      "de": {
+       "name": "Pide mit Hackfleisch & Käse",
+       "desc": "Handgehacktes Lamm mit reichlich Kaşar-Käse."
+      },
+      "ru": {
+       "name": "Пиде с фаршем и сыром",
+       "desc": "Рубленая вручную баранина и много сыра кашар."
+      },
+      "ar": {
+       "name": "بيدا باللحم المفروم والجبن",
+       "desc": "لحم ضأن مفروم يدوياً مع جبن قشقوان وفير."
+      },
+      "fr": {
+       "name": "Pide Viande Hachée & Fromage",
+       "desc": "Agneau haché à la main et beaucoup de kaşar."
+      }
+     }
+    },
+    {
+     "id": "karisik-pide",
+     "name": "Karışık Pide",
+     "weight": "180 g",
+     "price": 650,
+     "img": "assets/menu/karisik-pide.webp",
+     "desc": "Kıyma, kuşbaşı kuzu eti, kaşar ve sucuk.",
+     "i18n": {
+      "en": {
+       "name": "Mixed Pide",
+       "desc": "Minced lamb, diced lamb, kaşar cheese and sucuk."
+      },
+      "de": {
+       "name": "Gemischte Pide",
+       "desc": "Lammhack, Lammwürfel, Kaşar-Käse und Sucuk."
+      },
+      "ru": {
+       "name": "Пиде ассорти",
+       "desc": "Рубленая баранина, кусочки баранины, сыр кашар и суджук."
+      },
+      "ar": {
+       "name": "بيدا مشكل",
+       "desc": "لحم ضأن مفروم ومكعبات ضأن وجبن قشقوان وسجق."
+      },
+      "fr": {
+       "name": "Pide Mixte",
+       "desc": "Agneau haché, dés d’agneau, kaşar et sucuk."
+      }
+     }
+    },
+    {
+     "id": "tavuklu-pide",
+     "name": "Tavuklu Pide",
+     "weight": "180 g",
+     "price": 500,
+     "img": "assets/menu/tavuklu-pide.webp",
+     "desc": "Kuşbaşı tavuk, domates ve biber.",
+     "i18n": {
+      "en": {
+       "name": "Chicken Pide",
+       "desc": "Diced chicken, tomato and pepper."
+      },
+      "de": {
+       "name": "Pide mit Hähnchen",
+       "desc": "Hähnchenwürfel, Tomate und Paprika."
+      },
+      "ru": {
+       "name": "Пиде с курицей",
+       "desc": "Кусочки курицы, помидоры и перец."
+      },
+      "ar": {
+       "name": "بيدا بالدجاج",
+       "desc": "مكعبات دجاج وطماطم وفلفل."
+      },
+      "fr": {
+       "name": "Pide au Poulet",
+       "desc": "Dés de poulet, tomate et poivron."
+      }
+     }
+    },
+    {
+     "id": "kasarli-tavuklu-pide",
+     "name": "Kaşarlı Tavuklu Pide",
+     "weight": "200 g",
+     "price": 550,
+     "img": "assets/menu/kasarli-tavuklu-pide.webp",
+     "desc": "Kuşbaşı tavuk, domates, biber ve kaşar.",
+     "i18n": {
+      "en": {
+       "name": "Chicken & Cheese Pide",
+       "desc": "Diced chicken, tomato, pepper and kaşar cheese."
+      },
+      "de": {
+       "name": "Pide mit Hähnchen & Käse",
+       "desc": "Hähnchenwürfel, Tomate, Paprika und Kaşar-Käse."
+      },
+      "ru": {
+       "name": "Пиде с курицей и сыром",
+       "desc": "Кусочки курицы, помидоры, перец и сыр кашар."
+      },
+      "ar": {
+       "name": "بيدا بالدجاج والجبن",
+       "desc": "مكعبات دجاج وطماطم وفلفل وجبن قشقوان."
+      },
+      "fr": {
+       "name": "Pide Poulet & Fromage",
+       "desc": "Dés de poulet, tomate, poivron et kaşar."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "kebaplar",
+   "name": "Kebaplar",
+   "note": "Köz ateşinde, çift şiş kebaplar ve paylaşmalık karışık tabaklar",
+   "i18n": {
+    "en": {
+     "name": "Kebabs",
+     "note": "Charcoal-grilled double-skewer kebabs and mixed platters to share"
+    },
+    "de": {
+     "name": "Kebabs",
+     "note": "Doppelspieß-Kebabs über Holzkohle und gemischte Platten zum Teilen"
+    },
+    "ru": {
+     "name": "Кебабы",
+     "note": "Кебабы на двойном шампуре на углях и ассорти-тарелки на компанию"
+    },
+    "ar": {
+     "name": "الكباب",
+     "note": "كباب بسيخين على الجمر وأطباق مشكلة للمشاركة"
+    },
+    "fr": {
+     "name": "Kebabs",
+     "note": "Kebabs en double brochette sur braises et assiettes mixtes à partager"
+    }
+   },
+   "items": [
+    {
+     "id": "adana-kebap",
+     "name": "Adana Kebap",
+     "weight": "250 g",
+     "price": 800,
+     "img": "assets/menu/adana.webp",
+     "desc": "Zırh kıyması kuzu ve kuyruk yağı, acılı; lavaş, közlenmiş domates, biber ve soğanla.",
+     "i18n": {
+      "en": {
+       "name": "Spicy Adana Kebab",
+       "desc": "Spicy hand-minced lamb with tail fat; with lavash, charred tomato, pepper and onion."
+      },
+      "de": {
+       "name": "Würziger Adana-Kebab",
+       "desc": "Scharfes, handgehacktes Lamm mit Schwanzfett; mit Lavash, gegrillter Tomate, Paprika und Zwiebel."
+      },
+      "ru": {
+       "name": "Острый Адана кебаб",
+       "desc": "Острая рубленая баранина с курдючным жиром; с лавашом, печёными помидорами, перцем и луком."
+      },
+      "ar": {
+       "name": "كباب أضنة حار",
+       "desc": "لحم ضأن مفروم يدوياً مع لية، حار؛ مع خبز اللافاش وطماطم وفلفل مشويين وبصل."
+      },
+      "fr": {
+       "name": "Kebab Adana Épicé",
+       "desc": "Agneau haché à la main et graisse de queue, relevé ; lavash, tomate et poivron grillés, oignon."
+      }
+     }
+    },
+    {
+     "id": "urfa-kebap",
+     "name": "Urfa Kebap",
+     "weight": "250 g",
+     "price": 800,
+     "img": "assets/menu/urfa.webp",
+     "desc": "Zırh kıyması kuzu ve kuyruk yağı, acısız; lavaş ve közle.",
+     "i18n": {
+      "en": {
+       "name": "Mild Urfa Kebab",
+       "desc": "Mild hand-minced lamb with tail fat; with lavash and charred vegetables."
+      },
+      "de": {
+       "name": "Milder Urfa-Kebab",
+       "desc": "Mildes, handgehacktes Lamm mit Schwanzfett; mit Lavash und Grillgemüse."
+      },
+      "ru": {
+       "name": "Неострый Урфа кебаб",
+       "desc": "Неострая рубленая баранина с курдючным жиром; с лавашом и овощами на огне."
+      },
+      "ar": {
+       "name": "كباب أورفة غير حار",
+       "desc": "لحم ضأن مفروم يدوياً مع لية، غير حار؛ مع اللافاش وخضار مشوية."
+      },
+      "fr": {
+       "name": "Kebab Urfa Doux",
+       "desc": "Agneau haché à la main et graisse de queue, doux ; lavash et légumes grillés."
+      }
+     }
+    },
+    {
+     "id": "beyti-kebabi",
+     "name": "Beyti Kebabı",
+     "price": 870,
+     "desc": "Zırh kıyması lavaşa sarılıp dilimlenir, fırınlanır; özel sos ve yoğurtla.",
+     "i18n": {
+      "en": {
+       "name": "Beyti Kebab",
+       "desc": "Hand-minced lamb wrapped in lavash, sliced and baked; with tomato sauce and yogurt."
+      },
+      "de": {
+       "name": "Beyti-Kebab",
+       "desc": "Handgehacktes Lamm in Lavash gerollt, geschnitten und gebacken; mit Sauce und Joghurt."
+      },
+      "ru": {
+       "name": "Бейти кебаб",
+       "desc": "Рубленая баранина в лаваше, нарезанная и запечённая; с соусом и йогуртом."
+      },
+      "ar": {
+       "name": "كباب بيتي",
+       "desc": "لحم ضأن مفروم ملفوف باللافاش، يُقطّع ويُخبز؛ مع الصلصة واللبن."
+      },
+      "fr": {
+       "name": "Kebab Beyti",
+       "desc": "Agneau haché roulé dans du lavash, tranché et passé au four ; sauce et yaourt."
+      }
+     }
+    },
+    {
+     "id": "kuzu-sis-kusbasi",
+     "name": "Kuzu Şiş Kuşbaşı",
+     "weight": "250 g",
+     "price": 890,
+     "img": "assets/menu/kuzu-sis.webp",
+     "desc": "Marine kuşbaşı kuzu eti, dört çöp şiş; lavaş ve közle.",
+     "i18n": {
+      "en": {
+       "name": "Lamb Shish Skewers",
+       "desc": "Marinated lamb cubes on four skewers; with lavash and charred vegetables."
+      },
+      "de": {
+       "name": "Lammspieß (Kuzu Şiş)",
+       "desc": "Marinierte Lammwürfel an vier Spießen; mit Lavash und Grillgemüse."
+      },
+      "ru": {
+       "name": "Шашлык из ягнёнка",
+       "desc": "Маринованные кусочки баранины на четырёх шпажках; с лавашом и овощами на огне."
+      },
+      "ar": {
+       "name": "شيش لحم ضأن",
+       "desc": "مكعبات ضأن متبلة على أربعة أسياخ؛ مع اللافاش وخضار مشوية."
+      },
+      "fr": {
+       "name": "Brochettes d’Agneau",
+       "desc": "Dés d’agneau marinés sur quatre brochettes ; lavash et légumes grillés."
+      }
+     }
+    },
+    {
+     "id": "maras-tarakligi",
+     "name": "Maraş Taraklığı",
+     "weight": "240 g",
+     "price": 810,
+     "img": "assets/menu/maras.webp",
+     "desc": "Kuzu kaburgadan, doğal yağ dokusuyla köz ateşinde ağır ağır.",
+     "i18n": {
+      "en": {
+       "name": "Maraş Lamb Rib Cut",
+       "desc": "Lamb rib cut, slow-grilled over charcoal in its own marbling."
+      },
+      "de": {
+       "name": "Maraş Lammrippen-Kebab",
+       "desc": "Lammrippe, im eigenen Fett langsam über Holzkohle gegrillt."
+      },
+      "ru": {
+       "name": "Мараш Тараклыгы (баранина)",
+       "desc": "Баранья корейка, медленно жаренная на углях в собственном жире."
+      },
+      "ar": {
+       "name": "ريش ضأن مرعش (تاراكليك)",
+       "desc": "ريش ضأن تُشوى ببطء على الجمر بدهنها الطبيعي."
+      },
+      "fr": {
+       "name": "Côte d’Agneau Maraş",
+       "desc": "Côte d’agneau grillée lentement à la braise dans son gras naturel."
+      }
+     }
+    },
+    {
+     "id": "tavuk-sis",
+     "name": "Tavuk Şiş",
+     "weight": "300 g",
+     "price": 670,
+     "img": "assets/menu/tavuk-sis.webp",
+     "desc": "Pul biberle marine kuşbaşı tavuk, iki çöp şiş.",
+     "i18n": {
+      "en": {
+       "name": "Chicken Shish Skewers",
+       "desc": "Chili-marinated chicken cubes on two skewers."
+      },
+      "de": {
+       "name": "Hähnchenspieß",
+       "desc": "In Chili marinierte Hähnchenwürfel an zwei Spießen."
+      },
+      "ru": {
+       "name": "Куриный шашлык",
+       "desc": "Кусочки курицы в остром маринаде на двух шпажках."
+      },
+      "ar": {
+       "name": "شيش طاووق",
+       "desc": "مكعبات دجاج متبلة بالفلفل على سيخين."
+      },
+      "fr": {
+       "name": "Brochettes de Poulet",
+       "desc": "Dés de poulet marinés au piment sur deux brochettes."
+      }
+     }
+    },
+    {
+     "id": "tavuk-kanat",
+     "name": "Tavuk Kanat",
+     "weight": "420 g",
+     "price": 700,
+     "img": "assets/menu/tavuk-kanat.webp",
+     "desc": "Pul biberle marine kanat; dışı çıtır, içi sulu.",
+     "i18n": {
+      "en": {
+       "name": "Chicken Wings",
+       "desc": "Chili-marinated wings, crisp outside and juicy inside."
+      },
+      "de": {
+       "name": "Gegrillte Hähnchenflügel",
+       "desc": "In Chili marinierte Flügel, außen knusprig, innen saftig."
+      },
+      "ru": {
+       "name": "Куриные крылышки гриль",
+       "desc": "Крылышки в остром маринаде: хрустящие снаружи, сочные внутри."
+      },
+      "ar": {
+       "name": "أجنحة دجاج مشوية",
+       "desc": "أجنحة متبلة بالفلفل، مقرمشة من الخارج وطرية من الداخل."
+      },
+      "fr": {
+       "name": "Ailes de Poulet Grillées",
+       "desc": "Ailes marinées au piment, croustillantes dehors, juteuses dedans."
+      }
+     }
+    },
+    {
+     "id": "karisik-kebap-2-kisilik",
+     "name": "Karışık Kebap (2 Kişilik)",
+     "price": 3600,
+     "img": "assets/menu/karisik-2.webp",
+     "desc": "Adana, tavuk şiş, kuzu şiş ve diğer kebaplar bir tabakta.",
+     "i18n": {
+      "en": {
+       "name": "Mixed Kebab Platter for 2",
+       "desc": "Adana, chicken shish, lamb shish and more on one platter."
+      },
+      "de": {
+       "name": "Gemischte Kebab-Platte für 2 Personen",
+       "desc": "Adana, Hähnchenspieß, Lammspieß und weitere Kebabs auf einer Platte."
+      },
+      "ru": {
+       "name": "Ассорти-кебаб на 2 персоны",
+       "desc": "Адана, куриный и бараний шиш и другие кебабы на одном блюде."
+      },
+      "ar": {
+       "name": "مشاوي مشكلة لشخصين",
+       "desc": "أضنة وشيش دجاج وشيش ضأن وغيرها في طبق واحد."
+      },
+      "fr": {
+       "name": "Plateau de Kebabs Mixtes pour 2",
+       "desc": "Adana, brochettes de poulet et d’agneau et d’autres kebabs sur un plat."
+      }
+     }
+    },
+    {
+     "id": "karisik-kebap-3-kisilik",
+     "name": "Karışık Kebap (3 Kişilik)",
+     "price": 4900,
+     "img": "assets/menu/karisik-3.webp",
+     "desc": "Kuzu ve tavuk kebap çeşitlerinden doyurucu, paylaşmalık tabak.",
+     "i18n": {
+      "en": {
+       "name": "Mixed Kebab Platter for 3",
+       "desc": "A generous sharing platter of lamb and chicken kebabs."
+      },
+      "de": {
+       "name": "Gemischte Kebab-Platte für 3 Personen",
+       "desc": "Üppige Platte mit Lamm- und Hähnchenkebabs zum Teilen."
+      },
+      "ru": {
+       "name": "Ассорти-кебаб на 3 персоны",
+       "desc": "Сытное блюдо из бараньих и куриных кебабов на компанию."
+      },
+      "ar": {
+       "name": "مشاوي مشكلة لـ 3 أشخاص",
+       "desc": "طبق وفير للمشاركة من كباب الضأن والدجاج."
+      },
+      "fr": {
+       "name": "Plateau de Kebabs Mixtes pour 3",
+       "desc": "Grand plat à partager de kebabs d’agneau et de poulet."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "durumler",
+   "name": "Dürümler",
+   "note": "Sıcak lavaşa sarılı, çiğ köfte ikramlı dürümler",
+   "i18n": {
+    "en": {
+     "name": "Wraps",
+     "note": "Wraps in warm lavash with çiğ köfte"
+    },
+    "de": {
+     "name": "Dürüm / Wraps",
+     "note": "Gegrillte Wraps im warmen Fladenbrot mit Çiğ Köfte"
+    },
+    "ru": {
+     "name": "Дюрюм (роллы)",
+     "note": "Кебабы в тёплом лаваше с чиг кёфте"
+    },
+    "ar": {
+     "name": "اللفائف (دوروم)",
+     "note": "مشويات ملفوفة بخبز اللافاژ الساخن مع تشي كفتة"
+    },
+    "fr": {
+     "name": "Wraps (Dürüm)",
+     "note": "Grillades roulées en lavash chaud avec çiğ köfte"
+    }
+   },
+   "items": [
+    {
+     "id": "adana-durum",
+     "name": "Adana Dürüm",
+     "weight": "130 g",
+     "price": 470,
+     "img": "assets/menu/durum.webp",
+     "desc": "Acılı Adana; soğan, maydanoz ve domatesle.",
+     "i18n": {
+      "en": {
+       "name": "Spicy Adana Wrap",
+       "desc": "Spicy Adana with onion, parsley and tomato."
+      },
+      "de": {
+       "name": "Adana Dürüm (scharf)",
+       "desc": "Scharfes Adana mit Zwiebel, Petersilie und Tomate."
+      },
+      "ru": {
+       "name": "Адана дюрюм (острый)",
+       "desc": "Острая адана с луком, петрушкой и помидорами."
+      },
+      "ar": {
+       "name": "ساندويتش كباب أضنة",
+       "desc": "أضنة حار مع البصل والبقدونس والطماطم."
+      },
+      "fr": {
+       "name": "Wrap Adana Épicé",
+       "desc": "Adana relevé, oignon, persil et tomate."
+      }
+     }
+    },
+    {
+     "id": "urfa-durum",
+     "name": "Urfa Dürüm",
+     "weight": "130 g",
+     "price": 470,
+     "img": "assets/menu/durum.webp",
+     "desc": "Acısız Urfa; soğan, maydanoz ve domatesle.",
+     "i18n": {
+      "en": {
+       "name": "Mild Urfa Wrap",
+       "desc": "Mild Urfa with onion, parsley and tomato."
+      },
+      "de": {
+       "name": "Urfa Dürüm (mild)",
+       "desc": "Mildes Urfa mit Zwiebel, Petersilie und Tomate."
+      },
+      "ru": {
+       "name": "Урфа дюрюм (неострый)",
+       "desc": "Неострая урфа с луком, петрушкой и помидорами."
+      },
+      "ar": {
+       "name": "ساندويتش كباب أورفة",
+       "desc": "أورفة غير حار مع البصل والبقدونس والطماطم."
+      },
+      "fr": {
+       "name": "Wrap Urfa Doux",
+       "desc": "Urfa doux, oignon, persil et tomate."
+      }
+     }
+    },
+    {
+     "id": "kuzu-sis-durum",
+     "name": "Kuzu Şiş Dürüm",
+     "weight": "130 g",
+     "price": 540,
+     "img": "assets/menu/durum.webp",
+     "desc": "Köz ateşinde kuşbaşı kuzu eti.",
+     "i18n": {
+      "en": {
+       "name": "Lamb Shish Wrap",
+       "desc": "Charcoal-grilled lamb cubes."
+      },
+      "de": {
+       "name": "Lammspieß Dürüm",
+       "desc": "Lammwürfel vom Holzkohlegrill."
+      },
+      "ru": {
+       "name": "Дюрюм с ягнёнком",
+       "desc": "Кусочки баранины на углях."
+      },
+      "ar": {
+       "name": "ساندويتش شيش ضأن",
+       "desc": "مكعبات ضأن مشوية على الجمر."
+      },
+      "fr": {
+       "name": "Wrap Brochette d’Agneau",
+       "desc": "Dés d’agneau grillés à la braise."
+      }
+     }
+    },
+    {
+     "id": "maras-tarakligi-durum",
+     "name": "Maraş Taraklığı Dürüm",
+     "weight": "130 g",
+     "price": 480,
+     "img": "assets/menu/durum.webp",
+     "desc": "Kuzu kaburga eti, köz ateşinde.",
+     "i18n": {
+      "en": {
+       "name": "Maraş Lamb Rib Wrap",
+       "desc": "Charcoal-grilled lamb rib meat."
+      },
+      "de": {
+       "name": "Maraş Lammrippen Dürüm",
+       "desc": "Lammrippenfleisch vom Holzkohlegrill."
+      },
+      "ru": {
+       "name": "Дюрюм Мараш Тараклыгы",
+       "desc": "Мясо бараньих рёбер на углях."
+      },
+      "ar": {
+       "name": "ساندويتش لحم مرعش",
+       "desc": "لحم أضلاع الضأن على الجمر."
+      },
+      "fr": {
+       "name": "Wrap Agneau Maraş",
+       "desc": "Viande de côte d’agneau à la braise."
+      }
+     }
+    },
+    {
+     "id": "tavuk-sis-durum",
+     "name": "Tavuk Şiş Dürüm",
+     "weight": "160 g",
+     "price": 420,
+     "img": "assets/menu/durum.webp",
+     "desc": "Pul biberle marine tavuk.",
+     "i18n": {
+      "en": {
+       "name": "Chicken Shish Wrap",
+       "desc": "Chili-marinated chicken."
+      },
+      "de": {
+       "name": "Hähnchenspieß Dürüm",
+       "desc": "In Chili mariniertes Hähnchen."
+      },
+      "ru": {
+       "name": "Дюрюм с курицей",
+       "desc": "Курица в остром маринаде."
+      },
+      "ar": {
+       "name": "ساندويتش شيش طاووق",
+       "desc": "دجاج متبل بالفلفل."
+      },
+      "fr": {
+       "name": "Wrap Poulet Grillé",
+       "desc": "Poulet mariné au piment."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "ara-sicaklar",
+   "name": "Ara Sıcaklar",
+   "note": "İçli köfte, dolma ve çiğ köfte",
+   "i18n": {
+    "en": {
+     "name": "Starters",
+     "note": "İçli köfte, stuffed vegetables and çiğ köfte"
+    },
+    "de": {
+     "name": "Vorspeisen",
+     "note": "İçli Köfte, Dolma und Çiğ Köfte"
+    },
+    "ru": {
+     "name": "Закуски",
+     "note": "Ичли кёфте, долма и чиг кёфте"
+    },
+    "ar": {
+     "name": "المقبلات",
+     "note": "إتشلي كفتة ودولمة وتشي كفتة"
+    },
+    "fr": {
+     "name": "Entrées",
+     "note": "İçli köfte, dolma et çiğ köfte"
+    }
+   },
+   "items": [
+    {
+     "id": "icli-kofte",
+     "name": "İçli Köfte",
+     "weight": "100 g",
+     "price": 210,
+     "img": "assets/menu/icli-kofte.webp",
+     "desc": "Bulgur ve irmik kabuk; kuzu kıyması, soğan ve cevizli iç.",
+     "i18n": {
+      "en": {
+       "name": "Stuffed Bulgur Meatball (İçli Köfte)",
+       "desc": "Bulgur and semolina shell filled with minced lamb, onion and walnuts."
+      },
+      "de": {
+       "name": "Gefüllte Bulgurklöße (İçli Köfte)",
+       "desc": "Hülle aus Bulgur und Grieß, gefüllt mit Lammhack, Zwiebel und Walnüssen."
+      },
+      "ru": {
+       "name": "Ичли кёфте (фаршированный булгур)",
+       "desc": "Оболочка из булгура и манки с бараньим фаршем, луком и грецкими орехами."
+      },
+      "ar": {
+       "name": "كبة مقلية عنتابية",
+       "desc": "قشرة من البرغل والسميد محشوة بلحم ضأن مفروم وبصل وجوز."
+      },
+      "fr": {
+       "name": "İçli Köfte (Boulghour Farci)",
+       "desc": "Coque de boulgour et semoule farcie d’agneau haché, d’oignon et de noix."
+      }
+     }
+    },
+    {
+     "id": "dolma",
+     "name": "Dolma",
+     "price": 270,
+     "img": "assets/menu/dolma.webp",
+     "desc": "Bir porsiyon: iki patlıcan, bir biber dolması.",
+     "i18n": {
+      "en": {
+       "name": "Stuffed Aubergine & Pepper",
+       "desc": "One portion: two stuffed aubergines and one stuffed pepper."
+      },
+      "de": {
+       "name": "Gefüllte Aubergine & Paprika",
+       "desc": "Eine Portion: zwei gefüllte Auberginen und eine gefüllte Paprika."
+      },
+      "ru": {
+       "name": "Долма",
+       "desc": "Порция: два фаршированных баклажана и один перец."
+      },
+      "ar": {
+       "name": "الدولمة المشكلة",
+       "desc": "حصة واحدة: باذنجانتان محشوتان وفلفلة محشوة."
+      },
+      "fr": {
+       "name": "Aubergine & Poivron Farcis",
+       "desc": "Une portion : deux aubergines farcies et un poivron farci."
+      }
+     }
+    },
+    {
+     "id": "cig-kofte-porsiyon",
+     "name": "Çiğ Köfte Porsiyon",
+     "price": 320,
+     "desc": "İnce bulgur, soğan, sarımsak, salça ve maydanoz ile yoğrulur.",
+     "i18n": {
+      "en": {
+       "name": "House Çiğ Köfte Platter",
+       "desc": "Fine bulgur kneaded with onion, garlic, pepper paste and parsley."
+      },
+      "de": {
+       "name": "Çiğ Köfte Portion",
+       "desc": "Feiner Bulgur, geknetet mit Zwiebel, Knoblauch, Paprikamark und Petersilie."
+      },
+      "ru": {
+       "name": "Чиг кёфте (порция)",
+       "desc": "Мелкий булгур, вымешанный с луком, чесноком, перечной пастой и петрушкой."
+      },
+      "ar": {
+       "name": "طبق تشي كفتة",
+       "desc": "برغل ناعم معجون بالبصل والثوم ومعجون الفلفل والبقدونس."
+      },
+      "fr": {
+       "name": "Assiette de Çiğ Köfte",
+       "desc": "Boulgour fin pétri avec oignon, ail, concentré de poivron et persil."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "icecekler",
+   "name": "İçecekler",
+   "note": "Çorba ve kebapların soğuk eşlikçileri",
+   "i18n": {
+    "en": {
+     "name": "Drinks",
+     "note": "Cold traditional pairings for soups and grill"
+    },
+    "de": {
+     "name": "Getränke",
+     "note": "Kalte Begleiter zu Suppen und Grillgerichten"
+    },
+    "ru": {
+     "name": "Напитки",
+     "note": "Прохладительные напитки к супам и кебабам"
+    },
+    "ar": {
+     "name": "المشروبات",
+     "note": "مشروبات باردة تقليدية مع الشوربة والمشويات"
+    },
+    "fr": {
+     "name": "Boissons",
+     "note": "Boissons fraîches traditionnelles"
+    }
+   },
+   "items": [
+    {
+     "id": "ayran",
+     "name": "Ayran",
+     "price": 80,
+     "i18n": {
+      "en": {
+       "name": "Cold Ayran"
+      },
+      "de": {
+       "name": "Kalter Ayran"
+      },
+      "ru": {
+       "name": "Айран"
+      },
+      "ar": {
+       "name": "عيران بارد"
+      },
+      "fr": {
+       "name": "Ayran Frais"
+      }
+     }
+    },
+    {
+     "id": "salgam",
+     "name": "Şalgam",
+     "price": 90,
+     "desc": "Acılı ya da acısız.",
+     "i18n": {
+      "en": {
+       "name": "Fermented Şalgam",
+       "desc": "Hot or mild."
+      },
+      "de": {
+       "name": "Şalgam (Rübensaft)",
+       "desc": "Scharf oder mild."
+      },
+      "ru": {
+       "name": "Шалгам",
+       "desc": "Острый или неострый."
+      },
+      "ar": {
+       "name": "شراب الشلغم",
+       "desc": "حار أو غير حار."
+      },
+      "fr": {
+       "name": "Jus de Şalgam",
+       "desc": "Piquant ou doux."
+      }
+     }
+    },
+    {
+     "id": "kola",
+     "name": "Kola",
+     "price": 90,
+     "i18n": {
+      "en": {
+       "name": "Cola"
+      },
+      "de": {
+       "name": "Cola"
+      },
+      "ru": {
+       "name": "Кола"
+      },
+      "ar": {
+       "name": "كولا"
+      },
+      "fr": {
+       "name": "Cola"
+      }
+     }
+    },
+    {
+     "id": "fanta",
+     "name": "Fanta",
+     "price": 90,
+     "i18n": {
+      "en": {
+       "name": "Fanta"
+      },
+      "de": {
+       "name": "Fanta"
+      },
+      "ru": {
+       "name": "Фанта"
+      },
+      "ar": {
+       "name": "فانتا"
+      },
+      "fr": {
+       "name": "Fanta"
+      }
+     }
+    },
+    {
+     "id": "su",
+     "name": "Su",
+     "price": 30,
+     "i18n": {
+      "en": {
+       "name": "Spring Water"
+      },
+      "de": {
+       "name": "Wasser"
+      },
+      "ru": {
+       "name": "Вода"
+      },
+      "ar": {
+       "name": "ماء"
+      },
+      "fr": {
+       "name": "Eau Minérale"
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

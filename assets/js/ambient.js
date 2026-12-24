@@ -1,5 +1,7 @@
 // Ambient motion for the "Gece & Pirinç" theme: hero embers and
 // header scroll progress. Respects prefers-reduced-motion; pauses off-screen.
+import { SITE } from './site-data.js?v=17';
+
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 function initScrollProgress() {
@@ -99,7 +101,7 @@ function initEmbers() {
 }
 
 // Light snowfall behind the page content (one fixed canvas, ~30 fps).
-// To switch the snow off, remove the initSnow() call at the end of this file.
+// Switched on and off from the panel (site.json: snow).
 function initSnow() {
   if (reduced) return;
   const canvas = document.createElement('canvas');
@@ -169,4 +171,4 @@ function initSnow() {
 
 initScrollProgress();
 initEmbers();
-initSnow();
+if (SITE.snow) initSnow();

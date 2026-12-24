@@ -1,5 +1,7 @@
-import { LANGUAGES, UI_STRINGS, DISH_NAMES, CATEGORY_LABELS } from './i18n.js?v=16';
-import { MENU_CATEGORIES } from './menu-data.js?v=16';
+import { LANGUAGES } from './i18n.js?v=17';
+import {
+  MENU_CATEGORIES, PICKS, text, itemName, catMeta, statusText, phoneIntl, applyShared
+} from './site-data.js?v=17';
 
 let currentLang = 'tr';
 try {
@@ -10,59 +12,36 @@ try {
   // Ignore storage restrictions
 }
 
-const t = (key) => UI_STRINGS[currentLang]?.[key] ?? UI_STRINGS.tr[key] ?? '';
-
-// Open 08:00; closes 02:00 for Mon–Fri evenings, 04:00 for Sat–Sun evenings.
-// After midnight the shop still runs on the previous day's hours. day: 0 = Sunday.
-function shopStatus(day, minutes) {
-  const shopDay = minutes < 8 * 60 ? (day + 6) % 7 : day;
-  const closeHour = shopDay === 0 || shopDay === 6 ? 4 : 2;
-  return { isOpen: minutes >= 8 * 60 || minutes < closeHour * 60, closes: `0${closeHour}:00` };
-}
+const t = (key) => text(currentLang, key);
 
 function updateLiveStatus() {
-  const pills = document.querySelectorAll('[data-live-status]');
-  const setAll = (text, isClosed) => pills.forEach((pill) => {
+  const { text: label, isClosed } = statusText(currentLang);
+  document.querySelectorAll('[data-live-status]').forEach((pill) => {
     pill.classList.toggle('is-closed', isClosed);
-    const label = pill.querySelector('[data-live-status-text]');
-    if (label) label.textContent = text;
+    const el = pill.querySelector('[data-live-status-text]');
+    if (el) el.textContent = label;
   });
-
-  // Istanbul time as a plain Date, read through its UTC getters.
-  const now = new Date(Date.now() + 3 * 3600 * 1000);
-  const { isOpen, closes } = shopStatus(now.getUTCDay(), now.getUTCHours() * 60 + now.getUTCMinutes());
-  setAll(isOpen ? t('openNow').replace('{c}', closes) : t('closedNow'), !isOpen);
 }
 
-// Signature dishes on the home page. Names, photos and prices come from
-// menu-data.js; each card opens that dish's row on the menu page.
-const PICKS = [
-  ['Adana Kebap', 'yemek-adana-kebap'],
-  ['Beyran', 'yemek-beyran'],
-  ['Antep Lahmacunu', 'yemek-antep-lahmacunu'],
-  ['Antep Yuvalama', 'yemek-antep-yuvalama'],
-  ['Başpınar Lahmacunu', 'yemek-baspinar-lahmacunu']
-];
-
+// Signature dishes on the home page; each card opens that dish on the menu page.
 function renderPicks() {
   const grid = document.getElementById('picks-grid');
   if (!grid) return;
   grid.replaceChildren();
-  const items = MENU_CATEGORIES.flatMap((c) => c.items);
-  for (const [name, id] of PICKS) {
-    const item = items.find((i) => i.name === name && i.img);
-    if (!item) continue;
+  for (const item of PICKS) {
+    if (!item.img) continue;
     const card = document.createElement('a');
     card.className = 'pick';
-    card.href = `menu.html?lang=${currentLang}#${id}`;
+    card.href = `menu.html?lang=${currentLang}#yemek-${item.id}`;
     const img = document.createElement('img');
     Object.assign(img, { src: item.img, alt: '', width: 640, height: 640, loading: 'lazy', decoding: 'async' });
     const title = document.createElement('span');
     title.className = 'pick-name';
-    title.textContent = currentLang === 'tr' ? name : (DISH_NAMES[name]?.[currentLang] || name);
+    title.textContent = itemName(item, currentLang);
     const price = document.createElement('span');
     price.className = 'pick-price';
-    price.textContent = `${new Intl.NumberFormat('tr-TR').format(item.price)} ₺`;
+    price.textContent = item.soldOut ? t('soldOut')
+      : item.price == null ? t('askPrice') : `${new Intl.NumberFormat('tr-TR').format(item.price)} ₺`;
     const text = document.createElement('span');
     text.className = 'pick-text';
     text.append(title, price);
@@ -88,12 +67,7 @@ function applyLanguage(lang) {
     btn.setAttribute('aria-pressed', btn.dataset.langBtn === currentLang ? 'true' : 'false');
   });
 
-  document.querySelectorAll('[data-i18n]').forEach((el) => {
-    const val = t(el.dataset.i18n);
-    if (!val) return;
-    if (el.dataset.i18nHtml === 'true') el.innerHTML = val;
-    else el.textContent = val;
-  });
+  applyShared(currentLang);
 
   const waNote = document.getElementById('wa-note');
   if (waNote) waNote.placeholder = t('waNotePh');
@@ -109,7 +83,9 @@ function applyLanguage(lang) {
   });
 
   document.querySelectorAll('[data-cat-label]').forEach((a) => {
-    a.textContent = CATEGORY_LABELS[a.dataset.catLabel]?.[currentLang]?.[0] ?? a.textContent;
+    const cat = MENU_CATEGORIES.find((c) => c.id === a.dataset.catLabel);
+    if (cat) a.textContent = catMeta(cat, currentLang).label;
+    a.closest('li').hidden = !cat;
   });
 
   renderPicks();
@@ -269,7 +245,7 @@ function initWhatsApp() {
     const parts = ['Merhaba Çorbacı Hanifi Kadıköy,', `${guests} kişi için bilgi/masa müsaitliği sormak istiyorum.`];
     if (time) parts.push(`Tahmini saat: ${time}`);
     if (note) parts.push(`Not: ${note}`);
-    window.open(`https://wa.me/905314367427?text=${encodeURIComponent(parts.join(' '))}`, '_blank', 'noopener,noreferrer');
+    window.open(`https://wa.me/${phoneIntl}?text=${encodeURIComponent(parts.join(' '))}`, '_blank', 'noopener,noreferrer');
     waDialog.close();
   });
 }
@@ -371,3 +347,6 @@ initVideos();
 initWhatsApp();
 initHeaderAndReveal();
 applyLanguage(currentLang);
+
+// Open/closed can change while the page stays open.
+setInterval(updateLiveStatus, 60000);

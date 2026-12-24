@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Çorbacı Hanifi Kadıköy — Gaziantep Çorba, Lahmacun &amp; Kebap</title>
-  <meta name="description" content="Gaziantep Çorbacı Hanifi Kadıköy (Caferağa, Güneşli Bahçe Sok. No:18). 1985'ten beri; 15 saat kaynatılan kelle paça, beyran, Antep lahmacunu ve köz ateşinde kebaplar. Hafta içi 08:00–02:00, hafta sonu 08:00–04:00.">
+  <meta name="description" content="Gaziantep Çorbacı Hanifi Kadıköy (Caferağa, Güneşli Bahçe Sok. No:18). 1985'ten beri; 15 saat kaynatılan kelle paça, beyran, Antep lahmacunu ve köz ateşinde kebaplar.">
   <link rel="canonical" href="https://emre-ferik.github.io/corbaci-hanifi-kadikoy/">
   <meta property="og:type" content="restaurant">
   <meta property="og:locale" content="tr_TR">
   <meta property="og:url" content="https://emre-ferik.github.io/corbaci-hanifi-kadikoy/">
   <meta property="og:title" content="Çorbacı Hanifi Kadıköy">
-  <meta property="og:description" content="Beyran, kelle paça, Antep lahmacunu ve zırh kebap. Güneşli Bahçe Sok. No: 18, Kadıköy. Hafta içi 08:00–02:00, hafta sonu 08:00–04:00.">
+  <meta property="og:description" content="Beyran, kelle paça, Antep lahmacunu ve zırh kebap. Güneşli Bahçe Sok. No: 18, Kadıköy.">
   <meta property="og:image" content="https://emre-ferik.github.io/corbaci-hanifi-kadikoy/assets/og-kapak.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -22,8 +22,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@400;500;600&family=Gloock&family=Markazi+Text:wght@400;500;600&family=Onest:wght@400..700&family=PT+Serif:wght@400;700&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="assets/video/hero-mutfak-poster.webp?v=1" fetchpriority="high">
+  <link rel="preload" href="assets/data/site.json" as="fetch" crossorigin>
   <link rel="stylesheet" href="assets/css/styles.css?v=11">
-  <link rel="stylesheet" href="assets/css/theme-gece.css?v=8">
+  <link rel="stylesheet" href="assets/css/theme-gece.css?v=9">
 
   <script type="application/ld+json">
   {
@@ -45,12 +46,12 @@
     },
     "openingHoursSpecification": [{
       "@type": "OpeningHoursSpecification",
-      "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"],
+      "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Sunday"],
       "opens": "08:00",
       "closes": "02:00"
     }, {
       "@type": "OpeningHoursSpecification",
-      "dayOfWeek": ["Saturday","Sunday"],
+      "dayOfWeek": ["Friday","Saturday"],
       "opens": "08:00",
       "closes": "04:00"
     }]
@@ -124,7 +125,7 @@
       <div class="stage-copy">
         <p class="eyebrow" data-i18n="heroEyebrow">Caferağa · Güneşli Bahçe Sokak · Kadıköy</p>
         <h1 id="hero-title" class="stage-title" data-i18n="heroTitle" data-i18n-html="true">Beyran, kelle paça <em>&amp;</em> lahmacun.</h1>
-        <p class="stage-desc" data-i18n="heroDesc">Kelle paça, beyran ve Antep usulü çorbalar; fırından sıcak lahmacun ve zırh kıyması kebap. Hafta içi 08:00–02:00, hafta sonu 08:00–04:00.</p>
+        <p class="stage-desc" data-i18n="heroDesc">Kelle paça, beyran ve Antep usulü çorbalar; fırından sıcak lahmacun ve zırh kıyması kebap. Pazar–Perşembe 08:00–02:00, Cuma–Cumartesi 08:00–04:00.</p>
         <div class="stage-actions">
           <a class="btn btn-primary btn-go" href="menu.html" data-menu-link data-i18n="heroCtaMenu">Menüye göz at</a>
           <a class="btn btn-outline-light" href="https://www.google.com/maps/search/?api=1&amp;query=Gaziantep+%C3%87orbac%C4%B1+Hanifi+Cafera%C4%9Fa+G%C3%BCne%C5%9Fli+Bah%C3%A7e+Sok+No+18+Kad%C4%B1k%C3%B6y+%C4%B0stanbul" target="_blank" rel="noopener noreferrer" data-i18n="heroCtaMap">Yol tarifi al</a>
@@ -158,7 +159,7 @@
     <div class="facts">
       <div class="fact" data-live-status>
         <span class="status-dot" aria-hidden="true"></span>
-        <span data-live-status-text>Hafta içi 08:00–02:00</span>
+        <span data-live-status-text>08:00’den gece 02:00’ye</span>
       </div>
       <a class="fact" href="https://www.google.com/maps/search/?api=1&amp;query=Gaziantep+%C3%87orbac%C4%B1+Hanifi+Cafera%C4%9Fa+G%C3%BCne%C5%9Fli+Bah%C3%A7e+Sok+No+18+Kad%C4%B1k%C3%B6y+%C4%B0stanbul" target="_blank" rel="noopener noreferrer">Güneşli Bahçe Sok. No: 18, Kadıköy</a>
       <a class="fact" href="tel:+905314367427"><bdi>0531 436 74 27</bdi></a>
@@ -167,7 +168,7 @@
 
     <div class="kutnu" aria-hidden="true"></div>
 
-    <!-- 2. Signature dishes (rendered from menu-data.js, so prices never drift) -->
+    <!-- 2. Signature dishes (rendered from site.json, so prices never drift) -->
     <section class="section picks reveal" aria-labelledby="picks-heading">
       <div class="section-header">
         <h2 id="picks-heading" class="section-heading" data-i18n="featuredHeading">En sevilen lezzetler</h2>
@@ -182,19 +183,19 @@
       <h2 id="pillars-heading" class="section-heading" data-i18n="trioHeading">Çorba, fırın &amp; ocakbaşı</h2>
       <div class="doors">
         <a class="door" href="menu.html#corbalar" data-menu-hash="#corbalar">
-          <span class="door-media"><img src="assets/video/kapi-corba.webp?v=1" alt="" width="720" height="900" loading="lazy" decoding="async"></span>
+          <span class="door-media"><img data-photo="kapi-corba" src="assets/video/kapi-corba.webp?v=1" alt="" width="720" height="900" loading="lazy" decoding="async"></span>
           <span class="door-title" role="heading" aria-level="3" data-i18n="trio1Tag">Çorbalar</span>
           <span class="door-desc" data-i18n="trio1Desc">Mercimek, Beyran, Kelle Paça, Dil Paça, Karışık Paça ve Antep Yuvalama. Taşköprü sarımsağı ve tırnaklı pideyle.</span>
           <span class="door-link" data-i18n="trio1Link">Çorba menüsünü incele →</span>
         </a>
         <a class="door" href="menu.html#lahmacun-pideler" data-menu-hash="#lahmacun-pideler">
-          <span class="door-media"><img src="assets/video/kapi-firin.webp?v=1" alt="" width="720" height="900" loading="lazy" decoding="async"></span>
+          <span class="door-media"><img data-photo="kapi-firin" src="assets/video/kapi-firin.webp?v=1" alt="" width="720" height="900" loading="lazy" decoding="async"></span>
           <span class="door-title" role="heading" aria-level="3" data-i18n="trio2Tag">Fırın</span>
           <span class="door-desc" data-i18n="trio2Desc">140 g Antep lahmacunu, cevizli soğanlı lahmacun, vegan seçenek ve kaşarlı kuşbaşılı pideler fırından sıcak çıkar.</span>
           <span class="door-link" data-i18n="trio2Link">Fırın menüsünü incele →</span>
         </a>
         <a class="door" href="menu.html#kebaplar" data-menu-hash="#kebaplar">
-          <span class="door-media"><img src="assets/video/kapi-ocakbasi.webp?v=1" alt="" width="720" height="900" loading="lazy" decoding="async"></span>
+          <span class="door-media"><img data-photo="kapi-ocakbasi" src="assets/video/kapi-ocakbasi.webp?v=1" alt="" width="720" height="900" loading="lazy" decoding="async"></span>
           <span class="door-title" role="heading" aria-level="3" data-i18n="trio3Tag">Ocakbaşı</span>
           <span class="door-desc" data-i18n="trio3Desc">250 g Adana ve Urfa kebapları, kuzu kaburgadan Maraş taraklığı ve 7 şişlik 850 g karışık kebap.</span>
           <span class="door-link" data-i18n="trio3Link">Kebap menüsünü incele →</span>
@@ -210,12 +211,12 @@
         </div>
       </div>
       <dl class="gloss-grid">
-        <div class="gloss-item"><dt>Beyran</dt><dd data-i18n="gBeyran">Kuzu eti, pirinç, bol sarımsak ve kızgın pul biber yağı. Antep’te sabahları içilir.</dd></div>
-        <div class="gloss-item"><dt>Kelle Paça</dt><dd data-i18n="gKelle">Kuzu kellesi, 15 saat kısık ateşte kaynar. Sarımsağı boldur.</dd></div>
-        <div class="gloss-item"><dt>Başpınar</dt><dd data-i18n="gAtom">Bir buçuk porsiyonluk büyük Antep lahmacunu.</dd></div>
-        <div class="gloss-item"><dt>Yuvalama</dt><dd data-i18n="gYuvalama">Minik pirinç köfteleri, nohut ve kuzu eti, yoğurtlu et suyunda. Antep’te bayram yemeğidir.</dd></div>
-        <div class="gloss-item"><dt>Zırh</dt><dd data-i18n="gZirh">İki saplı, kavisli kıyma bıçağı. Adana ve Urfa’nın eti makinede değil, bununla kıyılır.</dd></div>
-        <div class="gloss-item"><dt>Tırnaklı Pide</dt><dd data-i18n="gTirnakli">Parmak uçlarıyla bastırılarak açılan fırın pidesi. Çorbanın yanında gelir.</dd></div>
+        <div class="gloss-item"><dt data-i18n="gBeyranT">Beyran</dt><dd data-i18n="gBeyran">Kuzu eti, pirinç, bol sarımsak ve kızgın pul biber yağı. Antep’te sabahları içilir.</dd></div>
+        <div class="gloss-item"><dt data-i18n="gKelleT">Kelle Paça</dt><dd data-i18n="gKelle">Kuzu kellesi, 15 saat kısık ateşte kaynar. Sarımsağı boldur.</dd></div>
+        <div class="gloss-item"><dt data-i18n="gAtomT">Başpınar</dt><dd data-i18n="gAtom">Bir buçuk porsiyonluk büyük Antep lahmacunu.</dd></div>
+        <div class="gloss-item"><dt data-i18n="gYuvalamaT">Yuvalama</dt><dd data-i18n="gYuvalama">Minik pirinç köfteleri, nohut ve kuzu eti, yoğurtlu et suyunda. Antep’te bayram yemeğidir.</dd></div>
+        <div class="gloss-item"><dt data-i18n="gZirhT">Zırh</dt><dd data-i18n="gZirh">İki saplı, kavisli kıyma bıçağı. Adana ve Urfa’nın eti makinede değil, bununla kıyılır.</dd></div>
+        <div class="gloss-item"><dt data-i18n="gTirnakliT">Tırnaklı Pide</dt><dd data-i18n="gTirnakli">Parmak uçlarıyla bastırılarak açılan fırın pidesi. Çorbanın yanında gelir.</dd></div>
       </dl>
     </section>
 
@@ -281,7 +282,7 @@
     <section id="iletisim" class="section visit-band reveal" aria-labelledby="visit-heading">
       <div class="visit-grid">
         <figure class="visit-photo">
-          <img src="assets/video/dukkan-giris.webp?v=1" alt="Çorbacı Hanifi Kadıköy dükkân girişi ve ışıklı tabelası" width="760" height="1380" loading="lazy" decoding="async">
+          <img data-photo="dukkan-giris" src="assets/video/dukkan-giris.webp?v=1" alt="Çorbacı Hanifi Kadıköy dükkân girişi ve ışıklı tabelası" width="760" height="1380" loading="lazy" decoding="async">
           <figcaption data-i18n="signCaption">Sokakta bu tabelayı arayın.</figcaption>
         </figure>
         <div>
@@ -296,7 +297,7 @@
             </div>
             <div class="visit-row">
               <span class="visit-row-label" data-i18n="visitHoursLabel">Saatler</span>
-              <span class="visit-row-val" data-i18n="visitHoursVal">Hafta içi 08:00–02:00, hafta sonu 08:00–04:00</span>
+              <span class="visit-row-val" data-i18n="visitHoursVal">Pazar–Perşembe 08:00–02:00, Cuma–Cumartesi 08:00–04:00</span>
             </div>
             <div class="visit-row">
               <span class="visit-row-label" data-i18n="visitPhoneLabel">Telefon</span>
@@ -355,7 +356,7 @@
           </span>
           <span class="brand-name" style="color: var(--on-dark); font-size: 1.55rem;">Çorbacı Hanifi</span>
         </div>
-        <p class="footer-brand-desc" data-i18n="footerDesc">Caferağa, Güneşli Bahçe Sok. No:18, Kadıköy. Gaziantep çorba, lahmacun ve kebap mutfağı. Hafta içi 08:00–02:00, hafta sonu 08:00–04:00.</p>
+        <p class="footer-brand-desc" data-i18n="footerDesc">Caferağa, Güneşli Bahçe Sok. No:18, Kadıköy. Gaziantep çorba, lahmacun ve kebap mutfağı. Pazar–Perşembe 08:00–02:00, Cuma–Cumartesi 08:00–04:00.</p>
       </div>
 
       <div class="footer-col">
@@ -390,6 +391,7 @@
 
     <div class="footer-bottom">
       <span>© 2026 Gaziantep Çorbacı Hanifi · Kadıköy (Gaşe Gıda ve Lokanta Konaklama Ltd. Şti.)</span>
+      <a class="footer-admin" href="yonetim.html" rel="nofollow">Yönetim</a>
     </div>
   </footer>
 
@@ -453,7 +455,7 @@
     </button>
   </nav>
 
-  <script type="module" src="assets/js/app.js?v=16"></script>
-<script type="module" src="assets/js/ambient.js?v=4"></script>
+  <script type="module" src="assets/js/app.js?v=17"></script>
+<script type="module" src="assets/js/ambient.js?v=5"></script>
 </body>
 </html>

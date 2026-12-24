@@ -1,6 +1,7 @@
-import { DISH_DESC } from './dish-desc.js?v=16';
-import { MENU_CATEGORIES } from './menu-data.js?v=16';
-import { LANGUAGES, UI_STRINGS, CATEGORY_LABELS, DISH_NAMES } from './i18n.js?v=16';
+import { LANGUAGES } from './i18n.js?v=17';
+import {
+  MENU_CATEGORIES, SIGNATURE_ID, text, itemName, itemDesc, catMeta, applyShared
+} from './site-data.js?v=17';
 
 let currentLang = 'tr';
 try {
@@ -13,7 +14,7 @@ try {
 
 const selectedMap = new Map();
 
-const t = (key) => UI_STRINGS[currentLang]?.[key] ?? UI_STRINGS.tr[key] ?? '';
+const t = (key) => text(currentLang, key);
 const formatPrice = (v) => (v == null ? t('askPrice') : `${new Intl.NumberFormat('tr-TR').format(v)} ₺`);
 const normalize = (s) =>
   s
@@ -21,16 +22,11 @@ const normalize = (s) =>
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '');
 
-const getDishName = (item) =>
-  currentLang === 'tr' ? item.name : (DISH_NAMES[item.name]?.[currentLang] || item.name);
+const getDishName = (item) => itemName(item, currentLang);
 
-const getDishDesc = (item) =>
-  currentLang === 'tr' ? (item.desc || '') : (DISH_DESC[item.name]?.[currentLang] || item.descEn || item.desc || '');
+const getDishDesc = (item) => itemDesc(item, currentLang);
 
-const getCatMeta = (cat) => {
-  const entry = CATEGORY_LABELS[cat.id]?.[currentLang];
-  return entry ? { label: entry[0], subtitle: entry[1] } : { label: cat.label, subtitle: cat.subtitle };
-};
+const getCatMeta = (cat) => catMeta(cat, currentLang);
 
 // Total of the picks; a dish without a listed price is flagged, not counted as 0.
 const totalText = (total) => {
@@ -39,7 +35,7 @@ const totalText = (total) => {
   return total > 0 ? `${formatPrice(total)} + ${t('askPrice')}` : t('askPrice');
 };
 
-const itemKey = (item) => `${item.name}|${item.weight ?? ''}|${item.price}`;
+const itemKey = (item) => item.id;
 
 function updateTray() {
   const tray = document.getElementById('qr-tray');
@@ -141,11 +137,11 @@ function renderContinuousList() {
   let totalRendered = 0;
 
   for (const cat of MENU_CATEGORIES) {
-    if (q && cat.id === 'en-sevilenler') continue;
+    if (q && cat.id === SIGNATURE_ID) continue;
 
     const items = q
       ? cat.items.filter((item) =>
-          normalize(`${item.name} ${getDishName(item)} ${item.desc ?? ''} ${item.descEn ?? ''} ${getDishDesc(item)}`).includes(q)
+          normalize(`${item.name} ${getDishName(item)} ${item.desc ?? ''} ${getDishDesc(item)}`).includes(q)
         )
       : cat.items;
 
@@ -171,7 +167,7 @@ function renderContinuousList() {
       const existing = selectedMap.get(key);
 
       const row = document.createElement('article');
-      row.className = 'qr-item-row';
+      row.className = item.soldOut ? 'qr-item-row is-out' : 'qr-item-row';
 
       const top = document.createElement('div');
       top.className = 'qr-card-top';
@@ -189,7 +185,7 @@ function renderContinuousList() {
 
       const price = document.createElement('span');
       price.className = 'qr-card-price';
-      price.textContent = formatPrice(item.price);
+      price.textContent = item.soldOut ? t('soldOut') : formatPrice(item.price);
 
       top.append(h3, price);
       row.appendChild(top);
@@ -205,10 +201,6 @@ function renderContinuousList() {
       const foot = document.createElement('div');
       foot.className = 'qr-card-foot';
 
-      const rating = document.createElement('span');
-      rating.className = 'menu-row-rating';
-      rating.textContent = '';
-
       const addBtn = document.createElement('button');
       addBtn.type = 'button';
       addBtn.className = `qr-add-btn${existing ? ' is-added' : ''}`;
@@ -221,8 +213,8 @@ function renderContinuousList() {
         renderContinuousList();
       });
 
-      foot.append(rating, addBtn);
-      row.appendChild(foot);
+      foot.append(addBtn);
+      if (!item.soldOut) row.appendChild(foot);
       sec.appendChild(row);
     }
 
@@ -253,10 +245,7 @@ function applyLang(lang) {
     btn.setAttribute('aria-pressed', btn.dataset.langBtn === currentLang ? 'true' : 'false');
   });
 
-  document.querySelectorAll('[data-i18n]').forEach((el) => {
-    const val = t(el.dataset.i18n);
-    if (val) el.textContent = val;
-  });
+  applyShared(currentLang);
 
   document.querySelectorAll('[data-home-link]').forEach((a) => {
     a.href = `index.html?lang=${currentLang}`;

@@ -1,6 +1,7 @@
-import { DISH_DESC } from './dish-desc.js?v=16';
-import { MENU_CATEGORIES } from './menu-data.js?v=16';
-import { LANGUAGES, UI_STRINGS, CATEGORY_LABELS, DISH_NAMES } from './i18n.js?v=16';
+import { LANGUAGES } from './i18n.js?v=17';
+import {
+  MENU_CATEGORIES, SIGNATURE_ID, text, itemName, itemDesc, catMeta, applyShared
+} from './site-data.js?v=17';
 
 let currentLang = 'tr';
 try {
@@ -11,37 +12,26 @@ try {
   // Ignore
 }
 
-const t = (key) => UI_STRINGS[currentLang]?.[key] ?? UI_STRINGS.tr[key] ?? '';
+const t = (key) => text(currentLang, key);
 const formatPrice = (v) => `${new Intl.NumberFormat('tr-TR').format(v)} ₺`;
-const priceText = (item) => (item.price == null ? t('askPrice') : formatPrice(item.price));
+const noPrice = (item) => item.soldOut || item.price == null;
+const priceText = (item) =>
+  item.soldOut ? t('soldOut') : item.price == null ? t('askPrice') : formatPrice(item.price);
 const normalize = (s) =>
   s
     .toLocaleLowerCase('tr-TR')
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '');
 
-const getDishName = (item) =>
-  currentLang === 'tr' ? item.name : (DISH_NAMES[item.name]?.[currentLang] || item.name);
+const getDishName = (item) => itemName(item, currentLang);
 
-const getDishDesc = (item) =>
-  currentLang === 'tr' ? (item.desc || '') : (DISH_DESC[item.name]?.[currentLang] || item.descEn || item.desc || '');
+const getDishDesc = (item) => itemDesc(item, currentLang);
 
-const getCatMeta = (cat) => {
-  const entry = CATEGORY_LABELS[cat.id]?.[currentLang];
-  return entry ? { label: entry[0], subtitle: entry[1] } : { label: cat.label, subtitle: cat.subtitle };
-};
-
-const SIGNATURE_ID = 'en-sevilenler';
-
-const slugify = (s) =>
-  normalize(s)
-    .replace(/ı/g, 'i')
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-|-$/g, '');
+const getCatMeta = (cat) => catMeta(cat, currentLang);
 
 // "En Sevilenler": compact signature cards (name + price) that link to the
 // full row in its own category, instead of repeating every description.
-function renderSignature(cat, dishIds) {
+function renderSignature(cat) {
   const { label, subtitle } = getCatMeta(cat);
 
   const section = document.createElement('section');
@@ -62,7 +52,7 @@ function renderSignature(cat, dishIds) {
   for (const item of cat.items) {
     const card = document.createElement('a');
     card.className = item.img ? 'sig-card has-img' : 'sig-card';
-    card.href = `#${dishIds.get(item.name) || 'corbalar'}`;
+    card.href = `#yemek-${item.id}`;
 
     if (item.img) {
       const img = document.createElement('img');
@@ -180,29 +170,18 @@ function renderContinuousMenu() {
   const q = normalize((searchInput?.value ?? '').trim());
   let totalRendered = 0;
 
-  // Anchor id for each dish's first appearance in a regular category,
-  // so signature cards can jump straight to the full row.
-  const dishIds = new Map();
-  for (const cat of MENU_CATEGORIES) {
-    if (cat.id === SIGNATURE_ID) continue;
-    for (const item of cat.items) {
-      if (!dishIds.has(item.name)) dishIds.set(item.name, `yemek-${slugify(item.name)}`);
-    }
-  }
-  const assignedIds = new Set();
-
   for (const cat of MENU_CATEGORIES) {
     // Skip duplicate "En Sevilenler" when searching so results don't repeat
     if (q && cat.id === SIGNATURE_ID) continue;
 
     if (cat.id === SIGNATURE_ID) {
-      host.appendChild(renderSignature(cat, dishIds));
+      host.appendChild(renderSignature(cat));
       continue;
     }
 
     const matchingItems = q
       ? cat.items.filter((item) => {
-          const hay = normalize(`${item.name} ${getDishName(item)} ${item.desc ?? ''} ${item.descEn ?? ''} ${getDishDesc(item)}`);
+          const hay = normalize(`${item.name} ${getDishName(item)} ${item.desc ?? ''} ${getDishDesc(item)}`);
           return hay.includes(q);
         })
       : cat.items;
@@ -230,12 +209,8 @@ function renderContinuousMenu() {
 
     for (const item of matchingItems) {
       const row = document.createElement('article');
-      row.className = 'menu-row';
-      const rowId = dishIds.get(item.name);
-      if (rowId && !assignedIds.has(rowId)) {
-        row.id = rowId;
-        assignedIds.add(rowId);
-      }
+      row.className = item.soldOut ? 'menu-row is-out' : 'menu-row';
+      row.id = `yemek-${item.id}`;
 
       const top = document.createElement('div');
       top.className = 'menu-row-top';
@@ -259,8 +234,8 @@ function renderContinuousMenu() {
       }
 
       const priceWrap = document.createElement('div');
-      priceWrap.className = item.price == null ? 'menu-row-price is-ask' : 'menu-row-price';
-      if (item.oldPrice) {
+      priceWrap.className = noPrice(item) ? 'menu-row-price is-ask' : 'menu-row-price';
+      if (item.oldPrice && !noPrice(item)) {
         const old = document.createElement('span');
         old.className = 'menu-row-old';
         old.textContent = formatPrice(item.oldPrice);
@@ -360,10 +335,7 @@ function applyLang(lang) {
     btn.setAttribute('aria-pressed', btn.dataset.langBtn === currentLang ? 'true' : 'false');
   });
 
-  document.querySelectorAll('[data-i18n]').forEach((el) => {
-    const val = t(el.dataset.i18n);
-    if (val) el.textContent = val;
-  });
+  applyShared(currentLang);
 
   document.querySelectorAll('[data-home-link]').forEach((a) => {
     a.href = `index.html?lang=${currentLang}`;

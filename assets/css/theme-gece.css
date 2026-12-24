@@ -733,3 +733,10 @@ dialog.photo-dialog, dialog.dish-dialog { background: #1d0b0a; }
 .reveal.is-visible { translate: none; transform: none; } /* katman oluşturmasın, kar arkada kalsın */
 main > .section > *, .menu-sheet > *, .site-footer > *, .facts > * { position: relative; z-index: 2; }
 @media print { .snow { display: none; } }
+
+/* Panelden yönetilen parçalar */
+.notice-bar { margin: 0; padding: 0.7rem var(--gutter, 1.25rem); background: var(--brass, #d6b26e); color: #1a0b08; font-weight: 600; text-align: center; position: relative; z-index: 2; }
+.notice-bar[hidden] { display: none; }
+.draft-bar { position: fixed; inset: auto 0 0 0; z-index: 200; margin: 0; padding: 0.7rem 1rem; background: #1f4038; color: #fff; font-weight: 600; text-align: center; }
+.menu-row.is-out .menu-row-name, .menu-row.is-out .menu-row-thumb, .qr-item-row.is-out .qr-card-name { opacity: 0.55; }
+.footer-admin { color: var(--ink-muted); font-size: 0.9rem; }
