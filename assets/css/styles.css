@@ -23,8 +23,8 @@
 
   --grain: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
 
-  --font-display: "Newsreader", Georgia, "Times New Roman", serif;
-  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: "Gloock", Georgia, "Times New Roman", serif;
+  --font-sans: "Onest", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 
   --gutter: max(clamp(1.1rem, 3.8vw, 4rem), calc((100% - 82rem) / 2));
   --radius-sm: 0.25rem;
@@ -1648,8 +1648,8 @@ dialog.dish-dialog::backdrop {
 
 /* Arabic: real Arabic typefaces; letter-spacing breaks cursive joins */
 html[lang="ar"] {
-  --font-display: "El Messiri", "Newsreader", Georgia, serif;
-  --font-sans: "Markazi Text", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-display: "El Messiri", "Gloock", Georgia, serif;
+  --font-sans: "Markazi Text", "Onest", system-ui, sans-serif;
   font-size: 18px;
 }
 

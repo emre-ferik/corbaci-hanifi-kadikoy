@@ -1,4 +1,5 @@
-import { LANGUAGES, UI_STRINGS } from './i18n.js?v=13';
+import { LANGUAGES, UI_STRINGS, DISH_NAMES } from './i18n.js?v=14';
+import { MENU_CATEGORIES } from './menu-data.js?v=14';
 
 let currentLang = 'tr';
 try {
@@ -12,9 +13,12 @@ try {
 const t = (key) => UI_STRINGS[currentLang]?.[key] ?? UI_STRINGS.tr[key] ?? '';
 
 function updateLiveStatus() {
-  const pill = document.querySelector('[data-live-status]');
-  const label = document.querySelector('[data-live-status-text]');
-  if (!pill || !label) return;
+  const pills = document.querySelectorAll('[data-live-status]');
+  const setAll = (text, isClosed) => pills.forEach((pill) => {
+    pill.classList.toggle('is-closed', isClosed);
+    const label = pill.querySelector('[data-live-status-text]');
+    if (label) label.textContent = text;
+  });
 
   try {
     const parts = new Intl.DateTimeFormat('en-GB', {
@@ -28,10 +32,46 @@ function updateLiveStatus() {
     const totalMinutes = hour * 60 + minute;
     const isClosed = totalMinutes >= 210 && totalMinutes < 510;
 
-    pill.classList.toggle('is-closed', isClosed);
-    label.textContent = isClosed ? t('closedNow') : t('openNow');
+    setAll(isClosed ? t('closedNow') : t('openNow'), isClosed);
   } catch {
-    label.textContent = '08:30–03:30';
+    setAll('08:30–03:30', false);
+  }
+}
+
+// Signature dishes on the home page. Names, photos and prices come from
+// menu-data.js; each card opens that dish's row on the menu page.
+const PICKS = [
+  ['Adana Kebap', 'yemek-adana-kebap'],
+  ['Beyran', 'yemek-beyran'],
+  ['Antep Lahmacunu', 'yemek-antep-lahmacunu'],
+  ['Antep Yuvalama', 'yemek-antep-yuvalama'],
+  ['Başpınar Lahmacunu', 'yemek-baspinar-lahmacunu']
+];
+
+function renderPicks() {
+  const grid = document.getElementById('picks-grid');
+  if (!grid) return;
+  grid.replaceChildren();
+  const items = MENU_CATEGORIES.flatMap((c) => c.items);
+  for (const [name, id] of PICKS) {
+    const item = items.find((i) => i.name === name && i.img);
+    if (!item) continue;
+    const card = document.createElement('a');
+    card.className = 'pick';
+    card.href = `menu.html?lang=${currentLang}#${id}`;
+    const img = document.createElement('img');
+    Object.assign(img, { src: item.img, alt: '', width: 640, height: 640, loading: 'lazy', decoding: 'async' });
+    const title = document.createElement('span');
+    title.className = 'pick-name';
+    title.textContent = currentLang === 'tr' ? name : (DISH_NAMES[name]?.[currentLang] || name);
+    const price = document.createElement('span');
+    price.className = 'pick-price';
+    price.textContent = `${new Intl.NumberFormat('tr-TR').format(item.price)} ₺`;
+    const text = document.createElement('span');
+    text.className = 'pick-text';
+    text.append(title, price);
+    card.append(img, text);
+    grid.appendChild(card);
   }
 }
 
@@ -47,6 +87,7 @@ function applyLanguage(lang) {
     // Ignore
   }
 
+  document.querySelectorAll('[data-lang-select]').forEach((sel) => { sel.value = currentLang; });
   document.querySelectorAll('[data-lang-btn]').forEach((btn) => {
     btn.setAttribute('aria-pressed', btn.dataset.langBtn === currentLang ? 'true' : 'false');
   });
@@ -71,6 +112,7 @@ function applyLanguage(lang) {
     a.href = `qr-menu.html?lang=${currentLang}`;
   });
 
+  renderPicks();
   updateLiveStatus();
   document.dispatchEvent(new CustomEvent('hanifi:lang'));
 }
@@ -271,6 +313,7 @@ function initHeaderAndReveal() {
   revealVisible();
 }
 
+document.querySelector('[data-lang-select]')?.addEventListener('change', (e) => applyLanguage(e.target.value));
 document.querySelectorAll('[data-lang-btn]').forEach((btn) => {
   btn.addEventListener('click', () => applyLanguage(btn.dataset.langBtn));
 });

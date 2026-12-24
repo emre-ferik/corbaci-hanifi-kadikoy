@@ -1,5 +1,5 @@
-import { MENU_CATEGORIES } from './menu-data.js?v=13';
-import { LANGUAGES, UI_STRINGS, CATEGORY_LABELS, DISH_NAMES } from './i18n.js?v=13';
+import { MENU_CATEGORIES } from './menu-data.js?v=14';
+import { LANGUAGES, UI_STRINGS, CATEGORY_LABELS, DISH_NAMES } from './i18n.js?v=14';
 
 let currentLang = 'tr';
 try {
@@ -12,6 +12,7 @@ try {
 
 const t = (key) => UI_STRINGS[currentLang]?.[key] ?? UI_STRINGS.tr[key] ?? '';
 const formatPrice = (v) => `${new Intl.NumberFormat('tr-TR').format(v)} ₺`;
+const priceText = (item) => (item.price == null ? t('askPrice') : formatPrice(item.price));
 const normalize = (s) =>
   s
     .toLocaleLowerCase('tr-TR')
@@ -86,7 +87,7 @@ function renderSignature(cat, dishIds) {
 
     const price = document.createElement('span');
     price.className = 'sig-price';
-    price.textContent = formatPrice(item.price);
+    price.textContent = priceText(item);
 
     const see = document.createElement('span');
     see.className = 'sig-see';
@@ -120,7 +121,7 @@ function openPhoto(item) {
   photoDialog.querySelector('img').src = item.img;
   photoDialog.querySelector('img').alt = getDishName(item);
   photoDialog.querySelector('.photo-name').textContent = getDishName(item);
-  photoDialog.querySelector('.photo-price').textContent = formatPrice(item.price);
+  photoDialog.querySelector('.photo-price').textContent = priceText(item);
   photoDialog.showModal();
 }
 
@@ -257,7 +258,7 @@ function renderContinuousMenu() {
       }
 
       const priceWrap = document.createElement('div');
-      priceWrap.className = 'menu-row-price';
+      priceWrap.className = item.price == null ? 'menu-row-price is-ask' : 'menu-row-price';
       if (item.oldPrice) {
         const old = document.createElement('span');
         old.className = 'menu-row-old';
@@ -265,7 +266,7 @@ function renderContinuousMenu() {
         priceWrap.appendChild(old);
       }
       const price = document.createElement('span');
-      price.textContent = formatPrice(item.price);
+      price.textContent = priceText(item);
       priceWrap.appendChild(price);
 
       const leader = document.createElement('span');
@@ -342,6 +343,7 @@ function applyLang(lang) {
     // Ignore
   }
 
+  document.querySelectorAll('[data-lang-select]').forEach((sel) => { sel.value = currentLang; });
   document.querySelectorAll('[data-lang-btn]').forEach((btn) => {
     btn.setAttribute('aria-pressed', btn.dataset.langBtn === currentLang ? 'true' : 'false');
   });
@@ -368,6 +370,7 @@ function applyLang(lang) {
   renderContinuousMenu();
 }
 
+document.querySelector('[data-lang-select]')?.addEventListener('change', (e) => applyLang(e.target.value));
 document.querySelectorAll('[data-lang-btn]').forEach((btn) => {
   btn.addEventListener('click', () => applyLang(btn.dataset.langBtn));
 });
@@ -398,3 +401,13 @@ syncHeaderOffset();
 window.addEventListener('resize', syncHeaderOffset, { passive: true });
 
 applyLang(currentLang);
+
+// Rows are rendered by script, so land on the requested dish or category here.
+if (location.hash.length > 1) {
+  const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  if (target) {
+    const land = () => target.isConnected && target.scrollIntoView({ block: 'start', behavior: 'instant' });
+    land();
+    document.fonts?.ready.then(() => { syncHeaderOffset(); if (window.scrollY) land(); });
+  }
+}

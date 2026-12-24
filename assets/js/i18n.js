@@ -9,6 +9,8 @@ export const LANGUAGES = [
 
 export const UI_STRINGS = {
   tr: {
+    askPrice: 'Fiyatı sorunuz',
+    signCaption: 'Sokakta bu tabelayı arayın.',
     skip: 'İçeriğe geç',
     navLezzetler: 'Lezzetler',
     navSofra: 'Şef Önerisi',
@@ -153,6 +155,8 @@ export const UI_STRINGS = {
     qrShowWaiter: 'Garsona Göster'
   },
   en: {
+    askPrice: 'Ask for price',
+    signCaption: 'Look for this sign on the street.',
     skip: 'Skip to content',
     navLezzetler: 'Craft',
     navSofra: 'Pairings',
@@ -297,6 +301,8 @@ export const UI_STRINGS = {
     qrShowWaiter: 'Show to Waiter'
   },
   de: {
+    askPrice: 'Preis auf Anfrage',
+    signCaption: 'Halten Sie nach diesem Schild Ausschau.',
     skip: 'Zum Inhalt springen',
     navLezzetler: 'Küche',
     navSofra: 'Empfehlungen',
@@ -441,6 +447,8 @@ export const UI_STRINGS = {
     qrShowWaiter: 'Dem Kellner zeigen'
   },
   ru: {
+    askPrice: 'Цену уточняйте',
+    signCaption: 'Ищите на улице эту вывеску.',
     skip: 'Перейти к содержанию',
     navLezzetler: 'Кухня',
     navSofra: 'Подборки',
@@ -585,6 +593,8 @@ export const UI_STRINGS = {
     qrShowWaiter: 'Показать официанту'
   },
   ar: {
+    askPrice: 'السعر عند الطلب',
+    signCaption: 'ابحث عن هذه اللافتة في الشارع.',
     skip: 'تخطي إلى المحتوى',
     navLezzetler: 'أطباقنا',
     navSofra: 'اقتراحات',
@@ -729,6 +739,8 @@ export const UI_STRINGS = {
     qrShowWaiter: 'عرض للنادل'
   },
   fr: {
+    askPrice: 'Prix sur demande',
+    signCaption: 'Repérez cette enseigne dans la rue.',
     skip: 'Aller au contenu',
     navLezzetler: 'Cuisine',
     navSofra: 'Accords',
@@ -946,6 +958,7 @@ export const DISH_NAMES = {
   'Mercimek Çorbası': { en: 'Red Lentil Soup', de: 'Rote Linsensuppe', ru: 'Чечевичный суп', ar: 'شوربة العدس', fr: 'Soupe de Lentilles Rouges' },
   'Etli Mercimek Çorbası': { en: 'Meat-Topped Lentil Soup', de: 'Linsensuppe mit Fleisch', ru: 'Чечевичный суп с мясом', ar: 'شوربة عدس باللحم', fr: 'Soupe de Lentilles à la Viande' },
   'Beyran': { en: 'Gaziantep Beyran Soup', de: 'Gaziantep Beyran-Suppe', ru: 'Суп Бейран (Газиантеп)', ar: 'شوربة البيران العنتابية', fr: 'Soupe Beyran de Gaziantep' },
+  'Atom Çorba': { en: 'Atom Soup (Trio Bone Broth)', de: 'Atom-Suppe (Dreier-Brühe)', ru: 'Суп Атом (три вида мяса)', ar: 'شوربة أتوم (خلطة الكوارع واللحم)', fr: 'Soupe Atom (Trio à l’Os)' },
   'Kelle Paça': { en: 'Kelle Paça Soup', de: 'Kelle Paça Suppe', ru: 'Келле Пача', ar: 'شوربة كيلي باتشا', fr: 'Soupe Kelle Paça' },
   'Karışık Paça': { en: 'Mixed Paça (Head, Tongue & Brain)', de: 'Gemischte Paça (Kopf, Zunge & Hirn)', ru: 'Смешанная Пача', ar: 'شوربة مشكلة', fr: 'Paça Mixte (Tête, Langue & Cervelle)' },
   'Dil Paça': { en: 'Lamb Tongue Broth (Dil Paça)', de: 'Lammzungen-Suppe (Dil Paça)', ru: 'Суп Диль Пача (с языком)', ar: 'شوربة اللسان (ديل باتشا)', fr: 'Soupe à la Langue (Dil Paça)' },

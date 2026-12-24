@@ -11,7 +11,7 @@ export const MENU_CATEGORIES = [
     subtitle: 'En çok sipariş edilenler',
     items: [
       { name: 'Beyran', price: 470, img: IMG('paca') },
-      { name: 'Antep Lahmacunu', weight: '140 g', price: 220, img: IMG('findik') },
+      { name: 'Antep Lahmacunu', weight: '140 g', price: 220, img: IMG('antep-lahmacun') },
       { name: 'Adana Kebap', weight: '250 g', price: 800, img: IMG('adana') },
       { name: 'Karışık Kebap (2 Kişilik)', price: 3600, img: IMG('karisik-2') },
       { name: 'Başpınar Lahmacunu', price: 370, img: IMG('baspinar') },
@@ -73,6 +73,12 @@ export const MENU_CATEGORIES = [
         descEn: 'Lamb head meat, tongue and brain together, with garlic and chili.'
       },
       {
+        // No price on the in-store menu yet: shown as "ask for price".
+        name: 'Atom Çorba',
+        desc: 'Gerdan eti, et paça ve kelle paça karışımı; hafif acılı, Taşköprü sarımsağı ile.',
+        descEn: 'A mildly spicy blend of lamb neck, et paça and kelle paça with Taşköprü garlic.'
+      },
+      {
         name: 'Beyin Kavurma',
         price: 470,
         img: IMG('beyin-kavurma'),
@@ -111,7 +117,7 @@ export const MENU_CATEGORIES = [
         name: 'Antep Lahmacunu',
         weight: '140 g',
         price: 220,
-        img: IMG('findik'),
+        img: IMG('antep-lahmacun'),
         desc: 'İnce hamur; zırh kıyması kuzu, domates, sarımsak, biber ve maydanoz.',
         descEn: 'Thin crust with hand-minced lamb, tomato, garlic, pepper and parsley.'
       },

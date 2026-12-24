@@ -1,4 +1,4 @@
-// Ambient motion for the "Gece & Pirinç" theme: hero embers, card spotlight,
+// Ambient motion for the "Gece & Pirinç" theme: hero embers and
 // header scroll progress. Respects prefers-reduced-motion; pauses off-screen.
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -17,19 +17,8 @@ function initScrollProgress() {
   update();
 }
 
-function initSpotlight() {
-  if (!window.matchMedia('(hover: hover)').matches) return;
-  document.querySelectorAll('.pillar-card').forEach((card) => {
-    card.addEventListener('pointermove', (e) => {
-      const r = card.getBoundingClientRect();
-      card.style.setProperty('--mx', `${e.clientX - r.left}px`);
-      card.style.setProperty('--my', `${e.clientY - r.top}px`);
-    });
-  });
-}
-
 function initEmbers() {
-  const hero = document.querySelector('.hero');
+  const hero = document.querySelector('.stage');
   if (!hero || reduced) return;
   const canvas = document.createElement('canvas');
   canvas.className = 'hero-embers';
@@ -110,5 +99,4 @@ function initEmbers() {
 }
 
 initScrollProgress();
-initSpotlight();
 initEmbers();

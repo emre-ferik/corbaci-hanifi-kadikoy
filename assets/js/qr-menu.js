@@ -1,5 +1,5 @@
-import { MENU_CATEGORIES } from './menu-data.js?v=13';
-import { LANGUAGES, UI_STRINGS, CATEGORY_LABELS, DISH_NAMES } from './i18n.js?v=13';
+import { MENU_CATEGORIES } from './menu-data.js?v=14';
+import { LANGUAGES, UI_STRINGS, CATEGORY_LABELS, DISH_NAMES } from './i18n.js?v=14';
 
 let currentLang = 'tr';
 try {
@@ -13,7 +13,7 @@ try {
 const selectedMap = new Map();
 
 const t = (key) => UI_STRINGS[currentLang]?.[key] ?? UI_STRINGS.tr[key] ?? '';
-const formatPrice = (v) => `${new Intl.NumberFormat('tr-TR').format(v)} ₺`;
+const formatPrice = (v) => (v == null ? t('askPrice') : `${new Intl.NumberFormat('tr-TR').format(v)} ₺`);
 const normalize = (s) =>
   s
     .toLocaleLowerCase('tr-TR')
@@ -31,6 +31,13 @@ const getCatMeta = (cat) => {
   return entry ? { label: entry[0], subtitle: entry[1] } : { label: cat.label, subtitle: cat.subtitle };
 };
 
+// Total of the picks; a dish without a listed price is flagged, not counted as 0.
+const totalText = (total) => {
+  const open = [...selectedMap.values()].some(({ item }) => item.price == null);
+  if (!open) return formatPrice(total);
+  return total > 0 ? `${formatPrice(total)} + ${t('askPrice')}` : t('askPrice');
+};
+
 const itemKey = (item) => `${item.name}|${item.weight ?? ''}|${item.price}`;
 
 function updateTray() {
@@ -40,10 +47,10 @@ function updateTray() {
   let total = 0;
   for (const { item, qty } of selectedMap.values()) {
     count += qty;
-    total += item.price * qty;
+    total += (item.price ?? 0) * qty;
   }
   if (tray) tray.hidden = count === 0;
-  if (totalEl) totalEl.textContent = `${count} · ${formatPrice(total)}`;
+  if (totalEl) totalEl.textContent = `${count} · ${totalText(total)}`;
 }
 
 function renderWaiterDialog() {
@@ -56,7 +63,7 @@ function renderWaiterDialog() {
 
   for (const [key, entry] of selectedMap.entries()) {
     const { item, qty } = entry;
-    total += item.price * qty;
+    total += (item.price ?? 0) * qty;
 
     const li = document.createElement('li');
     li.className = 'waiter-row';
@@ -105,7 +112,7 @@ function renderWaiterDialog() {
     listEl.appendChild(li);
   }
 
-  totalEl.textContent = formatPrice(total);
+  totalEl.textContent = totalText(total);
 }
 
 function renderCats() {
