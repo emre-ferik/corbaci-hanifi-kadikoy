@@ -1,7 +1,7 @@
 // Shop panel. Edits a draft of assets/data/site.json in this browser and
 // publishes it as one commit, which puts it live through GitHub Pages.
-import { UI_STRINGS } from './i18n.js?v=17';
-import { DATA_URL, DRAFT_KEY, SITE, hoursText } from './site-data.js?v=17';
+import { UI_STRINGS } from './i18n.js?v=18';
+import { DATA_URL, DRAFT_KEY, SITE, hoursText } from './site-data.js?v=18';
 
 const REPO = 'emre-ferik/corbaci-hanifi-kadikoy';
 const API = `https://api.github.com/repos/${REPO}`;
@@ -15,18 +15,13 @@ const HALF_HOURS = Array.from({ length: 48 }, (_, i) => `${String(i >> 1).padSta
 const TEXT_GROUPS = [
   ['Açılış', [['heroEyebrow', 'Üst satır'], ['heroTitle', 'Büyük başlık'], ['heroDesc', 'Açıklama'], ['since1985', 'Kuruluş yazısı']]],
   ['En sevilenler', [['featuredHeading', 'Başlık'], ['featuredNote', 'Alttaki not']]],
-  ['Çorba, fırın, ocakbaşı', [['trioHeading', 'Başlık'], ['trio1Tag', '1. kart adı'], ['trio1Desc', '1. kart yazısı'], ['trio2Tag', '2. kart adı'], ['trio2Desc', '2. kart yazısı'], ['trio3Tag', '3. kart adı'], ['trio3Desc', '3. kart yazısı']]],
-  ['Beyran nedir bölümü', [['glossHeading', 'Başlık'], ['gBeyranT', '1. kelime'], ['gBeyran', '1. açıklama'], ['gKelleT', '2. kelime'], ['gKelle', '2. açıklama'], ['gAtomT', '3. kelime'], ['gAtom', '3. açıklama'], ['gYuvalamaT', '4. kelime'], ['gYuvalama', '4. açıklama'], ['gZirhT', '5. kelime'], ['gZirh', '5. açıklama'], ['gTirnakliT', '6. kelime'], ['gTirnakli', '6. açıklama']]],
-  ['Mutfak videoları', [['craftHeading', 'Başlık'], ['craftLead', 'Açıklama'], ['cap1', '1. video yazısı'], ['cap2', '2. video yazısı'], ['cap3', '3. video yazısı'], ['cap4', '4. video yazısı'], ['cap5', '5. video yazısı']]],
+  ['Mutfak videoları', [['craftHeading', 'Başlık'], ['cap1', '1. video yazısı'], ['cap2', '2. video yazısı'], ['cap3', '3. video yazısı']]],
   ['Adres bölümü', [['visitHeading', 'Başlık'], ['signCaption', 'Fotoğraf altı yazısı'], ['visitPayVal', 'Ödeme yolları'], ['visitPressVal', 'Basında']]],
   ['Menü sayfası', [['menuHeading', 'Başlık'], ['menuLead', 'Açıklama'], ['hospitalityText', 'İkram notu']]],
   ['Sayfa altı', [['footerDesc', 'Kısa tanıtım']]]
 ];
 const PHOTO_SLOTS = [
-  ['dukkan-giris', 'Adres bölümü: dükkân fotoğrafı', 760, 1380],
-  ['kapi-corba', 'Çorbalar kartı', 880, 1100],
-  ['kapi-firin', 'Fırın kartı', 880, 1100],
-  ['kapi-ocakbasi', 'Ocakbaşı kartı', 880, 1100]
+  ['dukkan-giris', 'Adres bölümü: dükkân fotoğrafı', 760, 1380]
 ];
 
 const app = document.getElementById('app');

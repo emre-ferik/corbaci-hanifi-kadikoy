@@ -1,7 +1,7 @@
-import { LANGUAGES } from './i18n.js?v=17';
+import { LANGUAGES } from './i18n.js?v=18';
 import {
-  MENU_CATEGORIES, PICKS, text, itemName, catMeta, statusText, phoneIntl, applyShared
-} from './site-data.js?v=17';
+  MENU_CATEGORIES, PICKS, SIGNATURE_ID, text, itemName, catMeta, statusText, phoneIntl, applyShared
+} from './site-data.js?v=18';
 
 let currentLang = 'tr';
 try {
@@ -50,6 +50,29 @@ function renderPicks() {
   }
 }
 
+// Every menu section on one line with its price range; a tap opens it.
+function renderCatIndex() {
+  const list = document.getElementById('cat-index');
+  if (!list) return;
+  const lira = new Intl.NumberFormat('tr-TR');
+  list.replaceChildren(...MENU_CATEGORIES.filter((c) => c.id !== SIGNATURE_ID).map((cat) => {
+    const prices = cat.items.map((i) => i.price).filter((p) => p != null);
+    const link = document.createElement('a');
+    link.href = `menu.html?lang=${currentLang}#${cat.id}`;
+    const name = document.createElement('span');
+    name.className = 'cat-index-name';
+    name.textContent = catMeta(cat, currentLang).label;
+    const range = document.createElement('bdi');
+    range.className = 'cat-index-range';
+    const low = Math.min(...prices), high = Math.max(...prices);
+    if (prices.length) range.textContent = `${low === high ? lira.format(low) : `${lira.format(low)}–${lira.format(high)}`} ₺`;
+    link.append(name, range);
+    const li = document.createElement('li');
+    li.append(link);
+    return li;
+  }));
+}
+
 function applyLanguage(lang) {
   const meta = LANGUAGES.find((l) => l.code === lang) ?? LANGUAGES[0];
   currentLang = meta.code;
@@ -75,42 +98,18 @@ function applyLanguage(lang) {
   document.querySelectorAll('[data-menu-link]').forEach((a) => {
     a.href = `menu.html?lang=${currentLang}`;
   });
-  document.querySelectorAll('[data-menu-hash]').forEach((a) => {
-    a.href = `menu.html?lang=${currentLang}${a.dataset.menuHash}`;
-  });
-  document.querySelectorAll('[data-qr-link]').forEach((a) => {
-    a.href = `qr-menu.html?lang=${currentLang}`;
-  });
-
-  document.querySelectorAll('[data-cat-label]').forEach((a) => {
-    const cat = MENU_CATEGORIES.find((c) => c.id === a.dataset.catLabel);
-    if (cat) a.textContent = catMeta(cat, currentLang).label;
-    a.closest('li').hidden = !cat;
-  });
-
   renderPicks();
+  renderCatIndex();
   updateLiveStatus();
   document.dispatchEvent(new CustomEvent('hanifi:lang'));
-}
-
-function showToast(message) {
-  const toast = document.getElementById('toast');
-  if (!toast) return;
-  toast.textContent = message;
-  toast.hidden = false;
-  clearTimeout(showToast._timer);
-  showToast._timer = setTimeout(() => {
-    toast.hidden = true;
-  }, 2400);
 }
 
 function initVideos() {
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Single Hero intro video + live 2px gold progress bar + pause/play toggle
+  // Hero video with its pause/play toggle
   const heroVideo = document.getElementById('hero-main-video');
   const heroPauseBtn = document.getElementById('hero-pause-btn');
-  const progressFill = document.getElementById('hero-progress-fill');
 
   if (heroVideo) {
     const syncHeroBtn = () => {
@@ -124,12 +123,6 @@ function initVideos() {
     heroVideo.addEventListener('play', syncHeroBtn);
     heroVideo.addEventListener('pause', syncHeroBtn);
 
-    heroVideo.addEventListener('timeupdate', () => {
-      if (progressFill && heroVideo.duration) {
-        progressFill.style.width = `${(heroVideo.currentTime / heroVideo.duration) * 100}%`;
-      }
-    });
-
     heroPauseBtn?.addEventListener('click', () => {
       if (heroVideo.paused) heroVideo.play().catch(() => {});
       else heroVideo.pause();
@@ -137,10 +130,8 @@ function initVideos() {
     });
   }
 
-  // 5-square horizontal video row controls (individual click + master pause/play)
+  // Kitchen clips: a tap pauses or plays each one
   const squareCards = Array.from(document.querySelectorAll('[data-square-video]'));
-  const masterBtn = document.getElementById('strip-pause-all');
-  let allPaused = prefersReduced;
 
   const syncSquare = (card) => {
     const v = card.querySelector('video');
@@ -185,7 +176,7 @@ function initVideos() {
           const v = card.querySelector('video');
           if (!v) continue;
           if (entry.isIntersecting) {
-            if (!allPaused && !card.dataset.userPaused) v.play().catch(() => {});
+            if (!prefersReduced && !card.dataset.userPaused) v.play().catch(() => {});
           } else if (!v.paused) {
             v.pause();
           }
@@ -196,26 +187,6 @@ function initVideos() {
     squareCards.forEach((card) => io.observe(card));
   } else if (!prefersReduced) {
     squareCards.forEach((card) => card.querySelector('video')?.play().catch(() => {}));
-  }
-
-  if (masterBtn) {
-    const syncMaster = () => {
-      masterBtn.textContent = allPaused ? t('stripPlay') : t('stripPause');
-    };
-    syncMaster();
-    document.addEventListener('hanifi:lang', syncMaster);
-    masterBtn.addEventListener('click', () => {
-      allPaused = !allPaused;
-      squareCards.forEach((card) => {
-        const v = card.querySelector('video');
-        if (!v) return;
-        delete card.dataset.userPaused;
-        if (allPaused) v.pause();
-        else v.play().catch(() => {});
-        syncSquare(card);
-      });
-      syncMaster();
-    });
   }
 }
 
@@ -293,18 +264,6 @@ document.querySelector('[data-lang-select]')?.addEventListener('change', (e) => 
 document.querySelectorAll('[data-lang-btn]').forEach((btn) => {
   btn.addEventListener('click', () => applyLanguage(btn.dataset.langBtn));
 });
-
-document.querySelector('[data-copy-address]')?.addEventListener('click', async () => {
-  const addr = 'Caferağa Mahallesi, Güneşli Bahçe Sok. No: 18, 34710 Kadıköy / İstanbul';
-  try {
-    await navigator.clipboard.writeText(addr);
-    showToast(t('copiedToast'));
-  } catch {
-    showToast(addr);
-  }
-});
-
-document.querySelector('[data-print-qr]')?.addEventListener('click', () => window.print());
 
 function initBackgroundMusic() {
   const audio = document.getElementById('bg-music');

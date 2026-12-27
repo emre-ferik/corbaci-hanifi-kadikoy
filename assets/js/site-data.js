@@ -1,6 +1,6 @@
 // Everything the shop can change lives in assets/data/site.json and is edited
 // from yonetim.html. This module loads it and hands it to the pages.
-import { UI_STRINGS } from './i18n.js?v=17';
+import { UI_STRINGS } from './i18n.js?v=18';
 
 export const DATA_URL = 'assets/data/site.json';
 export const DRAFT_KEY = 'hanifi_taslak';
