@@ -1,6 +1,6 @@
 // Everything the shop can change lives in assets/data/site.json and is edited
 // from yonetim.html. This module loads it and hands it to the pages.
-import { UI_STRINGS } from './i18n.js?v=18';
+import { UI_STRINGS } from './i18n.js?v=19';
 
 export const DATA_URL = 'assets/data/site.json';
 export const DRAFT_KEY = 'hanifi_taslak';
@@ -118,6 +118,7 @@ const byId = new Map(menu.flatMap((c) => c.items).map((i) => [i.id, i]));
 const pick = (ids) => (ids ?? []).map((id) => byId.get(id)).filter(Boolean);
 
 export const PICKS = pick(SITE.picks);
+export const VIDEOS = (SITE.videos ?? []).filter((v) => !v.hidden && v.src);
 export const SIGNATURE_ID = 'en-sevilenler';
 const favorites = pick(SITE.favorites);
 const langs = Object.keys(UI_STRINGS).filter((l) => l !== 'tr');
@@ -157,6 +158,12 @@ export function applyShared(lang) {
   document.querySelectorAll('a[href^="https://wa.me/"]').forEach((a) => {
     a.href = a.href.replace(/wa\.me\/\d+/, `wa.me/${phoneIntl}`);
   });
+  // Links between the pages keep the language, and the draft while previewing.
+  document.querySelectorAll('a[href]').forEach((a) => {
+    const m = /^((?:index|menu|videolar)\.html)(?:\?[^#]*)?(#.*)?$/.exec(a.getAttribute('href'));
+    if (m) a.setAttribute('href', `${m[1]}?lang=${lang}${isDraft ? '&taslak=1' : ''}${m[2] ?? ''}`);
+  });
+  document.querySelectorAll('[data-video-link]').forEach((a) => { a.hidden = !VIDEOS.length; });
   document.querySelectorAll('[data-photo]').forEach((img) => {
     const src = SITE.photos?.[img.dataset.photo];
     if (src) img.src = src;

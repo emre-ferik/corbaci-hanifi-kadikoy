@@ -1612,5 +1612,122 @@
     }
    ]
   }
+ ],
+ "videos": [
+  {
+   "id": "corba-tezgahi",
+   "title": "Çorba Tezgahı & Servis",
+   "i18n": {
+    "en": {
+     "title": "Soup Counter & Serving"
+    },
+    "de": {
+     "title": "Suppentheke & Service"
+    },
+    "ru": {
+     "title": "Суповая стойка и подача"
+    },
+    "ar": {
+     "title": "ركن الشوربة والتقديم"
+    },
+    "fr": {
+     "title": "Comptoir à soupes & service"
+    }
+   },
+   "src": "assets/video/tile-acilis-servis.mp4",
+   "poster": "assets/video/tile-acilis-servis.webp"
+  },
+  {
+   "id": "zirh-adana",
+   "title": "Zırhta Adana Kebap",
+   "i18n": {
+    "en": {
+     "title": "Adana Kebab from the Zırh"
+    },
+    "de": {
+     "title": "Adana-Kebab vom Zırh"
+    },
+    "ru": {
+     "title": "Адана-кебаб, рубленый зырхом"
+    },
+    "ar": {
+     "title": "كباب أضنة بسكين الزرح"
+    },
+    "fr": {
+     "title": "Kebab Adana au zırh"
+    }
+   },
+   "src": "assets/video/tile-zirh-adana.mp4",
+   "poster": "assets/video/tile-zirh-adana.webp"
+  },
+  {
+   "id": "alacali-lahmacun",
+   "title": "Alacalı Antep Lahmacunu",
+   "i18n": {
+    "en": {
+     "title": "Alacalı Antep Lahmacunu"
+    },
+    "de": {
+     "title": "Alacalı Antep Lahmacunu"
+    },
+    "ru": {
+     "title": "Антепский лахмаджун «Аладжалы»"
+    },
+    "ar": {
+     "title": "لحم بعجين عنتابي ألاجالي"
+    },
+    "fr": {
+     "title": "Alacalı Antep Lahmacunu"
+    }
+   },
+   "src": "assets/video/tile-alacali-lahmacun.mp4",
+   "poster": "assets/video/tile-alacali-lahmacun.webp"
+  },
+  {
+   "id": "beyin-kavurma",
+   "title": "Beyin Kavurma & Çorba",
+   "i18n": {
+    "en": {
+     "title": "Beyin Kavurma & Soup"
+    },
+    "de": {
+     "title": "Beyin Kavurma & Suppe"
+    },
+    "ru": {
+     "title": "Бейин кавурма и суп"
+    },
+    "ar": {
+     "title": "بيين كافورما وشوربة"
+    },
+    "fr": {
+     "title": "Beyin Kavurma & soupe"
+    }
+   },
+   "src": "assets/video/tile-beyin-corba.mp4",
+   "poster": "assets/video/tile-beyin-corba.webp"
+  },
+  {
+   "id": "karisik-kebap",
+   "title": "Karışık Kebap Tepsisi",
+   "i18n": {
+    "en": {
+     "title": "Mixed Kebab Tray"
+    },
+    "de": {
+     "title": "Gemischte Kebab-Platte"
+    },
+    "ru": {
+     "title": "Поднос ассорти-кебаб"
+    },
+    "ar": {
+     "title": "صينية كباب مشكل"
+    },
+    "fr": {
+     "title": "Plateau de kebabs mixtes"
+    }
+   },
+   "src": "assets/video/tile-karisik-kebap.mp4",
+   "poster": "assets/video/tile-karisik-kebap.webp"
+  }
  ]
 }

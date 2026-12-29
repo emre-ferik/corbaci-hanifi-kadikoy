@@ -1,7 +1,8 @@
 // Shop panel. Edits a draft of assets/data/site.json in this browser and
 // publishes it as one commit, which puts it live through GitHub Pages.
-import { UI_STRINGS } from './i18n.js?v=18';
-import { DATA_URL, DRAFT_KEY, SITE, hoursText } from './site-data.js?v=18';
+import { UI_STRINGS } from './i18n.js?v=19';
+import { LOCAL, saveVideo, loadVideo, dropVideo, videoUrl } from './video-store.js?v=19';
+import { DATA_URL, DRAFT_KEY, SITE, hoursText } from './site-data.js?v=19';
 
 const REPO = 'emre-ferik/corbaci-hanifi-kadikoy';
 const API = `https://api.github.com/repos/${REPO}`;
@@ -14,8 +15,7 @@ const HALF_HOURS = Array.from({ length: 48 }, (_, i) => `${String(i >> 1).padSta
 
 const TEXT_GROUPS = [
   ['Açılış', [['heroEyebrow', 'Üst satır'], ['heroTitle', 'Büyük başlık'], ['heroDesc', 'Açıklama'], ['since1985', 'Kuruluş yazısı']]],
-  ['En sevilenler', [['featuredHeading', 'Başlık'], ['featuredNote', 'Alttaki not']]],
-  ['Mutfak videoları', [['craftHeading', 'Başlık'], ['cap1', '1. video yazısı'], ['cap2', '2. video yazısı'], ['cap3', '3. video yazısı']]],
+  ['En sevilenler', [['featuredHeading', 'Başlık']]],
   ['Adres bölümü', [['visitHeading', 'Başlık'], ['signCaption', 'Fotoğraf altı yazısı'], ['visitPayVal', 'Ödeme yolları'], ['visitPressVal', 'Basında']]],
   ['Menü sayfası', [['menuHeading', 'Başlık'], ['menuLead', 'Açıklama'], ['hospitalityText', 'İkram notu']]],
   ['Sayfa altı', [['footerDesc', 'Kısa tanıtım']]]
@@ -131,6 +131,15 @@ function listChanges() {
   if (!!base.snow !== !!data.snow) out.push(`Kar yağışı ${data.snow ? 'açıldı' : 'kapatıldı'}`);
   if (!same(base.picks, data.picks)) out.push('Ana sayfadaki yemekler değişti');
   if (!same(base.favorites, data.favorites)) out.push('En Sevilenler listesi değişti');
+  const vids = (d) => new Map((d.videos ?? []).map((v) => [v.id, v]));
+  const oldV = vids(base), nowV = vids(data);
+  for (const [id, v] of nowV) {
+    if (!oldV.has(id)) out.push(`Yeni video: ${v.title}`);
+    else if (!same(oldV.get(id), v)) out.push(`Video düzenlendi: ${v.title}`);
+  }
+  for (const [id, v] of oldV) if (!nowV.has(id)) out.push(`Video silindi: ${v.title}`);
+  const vOrder = (d, other) => (d.videos ?? []).map((v) => v.id).filter((id) => other.has(id));
+  if (!same(vOrder(base, nowV), vOrder(data, oldV))) out.push('Video sırası değişti');
   if (!same(base.photos ?? {}, data.photos ?? {})) out.push('Site fotoğrafları değişti');
   for (const [title, keys] of TEXT_GROUPS) {
     if (keys.some(([k]) => !same(base.texts?.[k] ?? {}, data.texts?.[k] ?? {}))) out.push(`Yazılar: ${title}`);
@@ -147,6 +156,7 @@ function findProblem() {
       if (i.price != null && !(i.price > 0 && i.price < 100000)) return `${i.name}: fiyatı kontrol et.`;
     }
   }
+  if (data.videos.some((v) => !v.title.trim())) return 'Başlığı boş olan bir video var.';
   if (data.hours.some((d) => !d.closed && (!d.open || !d.close))) return 'Saatlerde boş bırakılmış bir gün var.';
   if (data.phone.replace(/\D/g, '').length < 10) return 'Telefon numarası eksik görünüyor.';
   if (data.notice.active && !data.notice.text.tr.trim()) return 'Duyuru açık ama yazısı boş.';
@@ -154,9 +164,10 @@ function findProblem() {
 }
 
 /* ---------- Publishing ---------- */
-async function commit(next, message, files) {
+async function commit(next, message, files, onFile) {
   const tree = [];
-  for (const f of files) {
+  for (const [n, f] of files.entries()) {
+    onFile(n + 1, files.length);
     const blob = await api('/git/blobs', { method: 'POST', body: { content: f.b64, encoding: 'base64' } });
     tree.push({ path: f.path, mode: '100644', type: 'blob', sha: blob.sha });
   }
@@ -189,7 +200,25 @@ function takePhotos(next) {
     return path;
   };
   next.menu.forEach((c) => c.items.forEach((i) => { if (i.img) i.img = move(i.img, i.id); }));
+  next.videos.forEach((v) => { v.poster = move(v.poster, `video-${v.id}`); });
   Object.keys(next.photos ?? {}).forEach((k) => { next.photos[k] = move(next.photos[k], k); });
+  return files;
+}
+
+async function takeVideos(next) {
+  const files = [];
+  for (const v of next.videos) {
+    if (!v.src.startsWith(LOCAL)) continue;
+    const blob = await loadVideo(v.src.slice(LOCAL.length)).catch(() => null);
+    if (!blob) throw new ApiError(0, `“${v.title}” videosu bu cihazda bulunamadı. Videoyu silip yeniden ekle.`);
+    v.src = `assets/foto/${v.src.slice(LOCAL.length)}.mp4`;
+    files.push({ path: v.src, b64: await new Promise((resolve, reject) => {
+      const rd = new FileReader();
+      rd.onload = () => resolve(rd.result.slice(rd.result.indexOf(',') + 1));
+      rd.onerror = () => reject(rd.error);
+      rd.readAsDataURL(blob);
+    }) });
+  }
   return files;
 }
 
@@ -239,10 +268,13 @@ function openPublish() {
         return;
       }
       const next = clone(data);
-      const files = takePhotos(next);
+      const files = [...takePhotos(next), ...await takeVideos(next)];
       next.updatedAt = new Date().toISOString();
       const head = changes.length === 1 ? changes[0] : `${changes[0]} ve ${changes.length - 1} değişiklik daha`;
-      const sha = await commit(next, `Panel: ${head}\n\n${changes.map((c) => `- ${c}`).join('\n')}`, files);
+      const sha = await commit(next, `Panel: ${head}\n\n${changes.map((c) => `- ${c}`).join('\n')}`, files, (n, all) => {
+        status.textContent = `Yükleniyor (${n}/${all})… Bu sayfayı kapatma.`;
+      });
+      for (const v of data.videos) if (v.src.startsWith(LOCAL)) dropVideo(v.src.slice(LOCAL.length)).catch(() => {});
       // The published state is known now, so editing can go on while the site builds.
       base = next; baseSha = sha; data = clone(base);
       saveDraft(); render();
@@ -514,6 +546,157 @@ function menuTab() {
   ];
 }
 
+/* ---------- Videos ---------- */
+const VIDEO_SECONDS = 90;
+const VIDEO_BYTES = 20 * 1024 * 1024;
+
+const heard = (el, ok, bad = 'error') => new Promise((resolve, reject) => {
+  el.addEventListener(ok, resolve, { once: true });
+  el.addEventListener(bad, () => reject(new Error('Bu video açılamadı. Videoyu WhatsApp’tan kendine gönder, oradan kaydedip onu seç.')), { once: true });
+});
+
+// H.264 plays on every phone and computer; newer iPhone recordings (HEVC) do not.
+async function isPlainMp4(file) {
+  const s = new TextDecoder('latin1').decode(await file.arrayBuffer());
+  return s.includes('avc1') && !/hvc1|hev1|dvh1/.test(s);
+}
+
+// Plays the video once and records it smaller, as H.264.
+async function shrink(v, onProgress) {
+  const mime = ['video/mp4;codecs="avc1.4d401f,mp4a.40.2"', 'video/mp4;codecs="avc1.42E01F,mp4a.40.2"', 'video/mp4;codecs="avc1.42E01E,mp4a.40.2"']
+    .find((m) => window.MediaRecorder?.isTypeSupported(m));
+  if (!mime) throw new Error('Bu tarayıcı videoyu küçültemiyor. Videoyu WhatsApp’tan kendine gönder, oradan kaydedip onu seç.');
+  const k = Math.min(1, 1280 / Math.max(v.videoWidth, v.videoHeight));
+  const even = (n) => Math.round((n * k) / 2) * 2;
+  const canvas = h('canvas', { width: even(v.videoWidth), height: even(v.videoHeight) });
+  const ctx = canvas.getContext('2d');
+  const audio = new AudioContext();
+  const out = audio.createMediaStreamDestination();
+  audio.createMediaElementSource(v).connect(out);
+  audio.resume().catch(() => {});
+  const stream = canvas.captureStream(30);
+  stream.addTrack(out.stream.getAudioTracks()[0]);
+  const rec = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 1_600_000, audioBitsPerSecond: 96_000 });
+  const parts = [];
+  rec.ondataavailable = (e) => { if (e.data.size) parts.push(e.data); };
+  const timer = setInterval(() => {
+    ctx.drawImage(v, 0, 0, canvas.width, canvas.height);
+    onProgress(v.currentTime / v.duration);
+  }, 33);
+  try {
+    v.currentTime = 0;
+    ctx.drawImage(v, 0, 0, canvas.width, canvas.height);
+    v.muted = false;
+    await v.play().catch(() => { v.muted = true; return v.play(); });
+    rec.start(1000);
+    await heard(v, 'ended');
+    const stopped = heard(rec, 'stop');
+    rec.stop();
+    await stopped;
+  } finally {
+    clearInterval(timer);
+    v.pause();
+    audio.close();
+  }
+  return new Blob(parts, { type: 'video/mp4' });
+}
+
+// The still picture shown before a video starts.
+async function stillOf(v, at) {
+  const seeked = heard(v, 'seeked');
+  v.currentTime = at;
+  await seeked;
+  const w = 576, hgt = 720;
+  const k = Math.max(w / v.videoWidth, hgt / v.videoHeight);
+  const c = h('canvas', { width: w, height: hgt });
+  c.getContext('2d').drawImage(v, (w - v.videoWidth * k) / 2, (hgt - v.videoHeight * k) / 2, v.videoWidth * k, v.videoHeight * k);
+  const webp = c.toDataURL('image/webp', 0.8);
+  return webp.startsWith('data:image/webp') ? webp : c.toDataURL('image/jpeg', 0.82);
+}
+
+async function addVideo(file) {
+  const status = h('p', { className: 'help', role: 'status' }, 'Video açılıyor…');
+  const bar = h('progress', { max: 1, value: 0 });
+  let left = false;
+  const dlg = dialog('Video hazırlanıyor', [status, bar], () => { left = true; });
+  const v = h('video', { muted: true, playsInline: true, preload: 'auto' });
+  const url = URL.createObjectURL(file);
+  try {
+    const ready = heard(v, 'loadeddata');
+    v.src = url;
+    v.load();
+    await ready;
+    if (!v.videoWidth) throw new Error('Bu dosyada görüntü yok. Başka bir video seç.');
+    if (Number.isFinite(v.duration) && v.duration > VIDEO_SECONDS + 1) {
+      throw new Error(`Video ${Math.round(v.duration)} saniye. En fazla ${VIDEO_SECONDS} saniye olabilir; telefonunda kısaltıp yeniden seç.`);
+    }
+    const poster = await stillOf(v, Math.min(1, (v.duration || 2) / 2));
+    let blob = file;
+    if (file.size > VIDEO_BYTES || !(await isPlainMp4(file))) {
+      status.textContent = 'Video küçültülüyor. Videonun süresi kadar sürer, bu sayfayı açık tut.';
+      blob = await shrink(v, (p) => { bar.value = p; });
+    }
+    if (left) return;
+    const id = `video-${Date.now().toString(36)}`;
+    await saveVideo(id, new Blob([blob], { type: 'video/mp4' }));
+    const video = { id, title: '', src: LOCAL + id, poster };
+    change(() => data.videos.unshift(video));
+    dlg.close();
+    render();
+    editVideo(video);
+  } catch (e) {
+    if (left) return;
+    bar.remove();
+    status.className = 'error';
+    status.textContent = e.name === 'QuotaExceededError' ? 'Bu cihazda yer kalmadı. Biraz yer açıp yeniden dene.' : e.message;
+  } finally {
+    v.removeAttribute('src');
+    URL.revokeObjectURL(url);
+  }
+}
+
+function editVideo(video) {
+  const player = h('video', { controls: true, playsInline: true, preload: 'metadata', poster: video.poster ?? '', className: 'video-edit' });
+  videoUrl(video.src).then((u) => { if (u) player.src = u; });
+  const move = (step) => () => change(() => {
+    if (!moveIn(data.videos, data.videos.indexOf(video), step)) toast(step < 0 ? 'Zaten en başta.' : 'Zaten en sonda.');
+  });
+  const dlg = dialog(video.title || 'Yeni video', [
+    player,
+    field('Başlık', input(video.title, (v) => { video.title = v; }, { placeholder: 'Örnek: Fırından yeni çıkan lahmacun', maxLength: 80 })),
+    check('Sitede gizle', video.hidden, (v) => setOrDelete(video, 'hidden', v)),
+    otherLangs(video, [['title', 'başlık']]),
+    h('div', { className: 'dlg-foot' },
+      h('button', { type: 'button', className: 'btn', onclick: move(-1) }, 'Öne al'),
+      h('button', { type: 'button', className: 'btn', onclick: move(1) }, 'Geriye al'),
+      h('button', { type: 'button', className: 'btn btn-danger', onclick: () => {
+        if (!confirm(`${video.title || 'Bu video'} silinsin mi?`)) return;
+        change(() => data.videos.splice(data.videos.indexOf(video), 1));
+        dlg.close();
+      } }, 'Videoyu sil'),
+      h('button', { type: 'button', className: 'btn btn-main', onclick: () => dlg.close() }, 'Tamam'))
+  ], render);
+}
+
+function videosTab() {
+  return [
+    h('h2', {}, 'Videolar'),
+    h('p', { className: 'help' }, `Sitedeki Videolar sayfasında bu sırayla görünür. Bir video en fazla ${VIDEO_SECONDS} saniye olabilir.`),
+    h('div', { className: 'tools' }, h('label', { className: 'btn btn-main btn-file' }, '+ Video ekle',
+      h('input', { type: 'file', accept: 'video/*', onchange: (e) => {
+        const f = e.target.files[0];
+        e.target.value = '';
+        if (f) addVideo(f);
+      } }))),
+    h('section', { className: 'card' }, data.videos.length
+      ? data.videos.map((v) => h('div', { className: v.hidden ? 'dish is-off' : 'dish' },
+        h('img', { className: 'dish-photo', src: v.poster ?? '', alt: '', loading: 'lazy' }),
+        h('button', { type: 'button', className: 'dish-open', onclick: () => editVideo(v) },
+          h('strong', {}, v.title || 'Başlık yaz'), h('span', {}, `Düzenle${v.hidden ? ' (gizli)' : ''}`))))
+      : h('p', { className: 'help' }, 'Henüz video yok. Video eklenince sitede Videolar sekmesi çıkar.'))
+  ];
+}
+
 /* ---------- Hours, notice, texts, look, history ---------- */
 function hoursTab() {
   const preview = h('p', { className: 'warn' });
@@ -602,7 +785,7 @@ function historyTab() {
         i === 0 ? h('small', {}, 'Şu an canlı') : h('button', { type: 'button', className: 'btn btn-sm', onclick: async () => {
           try {
             const old = await loadPublished(c.sha);
-            change(() => { data = old.data; data.updatedAt = base.updatedAt; });
+            change(() => { data = old.data; data.updatedAt = base.updatedAt; data.videos ??= clone(base.videos); });
             render();
             toast('O günkü hâl taslağa alındı. Canlıya almak için Yayınla’ya bas.');
           } catch (e) { toast(e.message); }
@@ -618,7 +801,7 @@ function historyTab() {
   ];
 }
 
-const TABS = [['menu', 'Menü', menuTab], ['hours', 'Saatler', hoursTab], ['notice', 'Duyuru', noticeTab], ['texts', 'Yazılar', textsTab], ['look', 'Görünüm', lookTab], ['history', 'Geçmiş', historyTab]];
+const TABS = [['menu', 'Menü', menuTab], ['videos', 'Videolar', videosTab], ['hours', 'Saatler', hoursTab], ['notice', 'Duyuru', noticeTab], ['texts', 'Yazılar', textsTab], ['look', 'Görünüm', lookTab], ['history', 'Geçmiş', historyTab]];
 
 /* ---------- Shell ---------- */
 function renderBar() {
@@ -646,7 +829,7 @@ function render() {
         if (!confirm('Yayınlanmamış tüm değişiklikler silinsin mi?')) return;
         data = clone(base); saveDraft(); render();
       } }, 'Vazgeç'),
-      h('button', { type: 'button', className: 'btn', onclick: () => window.open(tab === 'menu' ? 'menu.html?taslak=1&lang=tr' : 'index.html?taslak=1&lang=tr', '_blank') }, 'Önizle'),
+      h('button', { type: 'button', className: 'btn', onclick: () => window.open(`${{ menu: 'menu', videos: 'videolar' }[tab] ?? 'index'}.html?taslak=1&lang=tr`, '_blank') }, 'Önizle'),
       h('button', { type: 'button', className: 'btn btn-main', onclick: openPublish }, 'Yayınla'))));
   renderBar();
   window.scrollTo(0, y);
@@ -660,12 +843,16 @@ function forgetToken() {
 
 async function start() {
   const live = DEMO ? { sha: 'deneme', data: clone(SITE) } : await loadPublished();
+  live.data.videos ??= [];
   base = live.data; baseSha = live.sha; data = clone(base);
   try {
     const draft = JSON.parse(localStorage.getItem(DRAFT_KEY));
     if (draft?.data?.menu && !same(draft.data, base)) {
       // Keep the draft's own starting point, so a publish from elsewhere is noticed.
       data = draft.data; baseSha = draft.sha; base = draft.base ?? base;
+      // Drafts from before the videos page must not wipe the published videos.
+      data.videos ??= clone(live.data.videos);
+      base.videos ??= clone(live.data.videos);
     }
   } catch { /* no draft */ }
   render();

@@ -1,7 +1,7 @@
-import { LANGUAGES } from './i18n.js?v=18';
+import { LANGUAGES } from './i18n.js?v=19';
 import {
   MENU_CATEGORIES, SIGNATURE_ID, text, itemName, itemDesc, catMeta, applyShared
-} from './site-data.js?v=18';
+} from './site-data.js?v=19';
 
 let currentLang = 'tr';
 try {

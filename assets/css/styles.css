@@ -693,81 +693,6 @@ h3,
    Home Section 3: Dark Kitchen Real Reels + Verified Facts
    ========================================================================== */
 
-.kitchen-band {
-  background: var(--brand-dark);
-  background-image: var(--grain);
-  color: var(--on-dark);
-}
-
-.kitchen-band .eyebrow {
-  color: var(--accent);
-}
-
-.kitchen-band .section-heading {
-  color: var(--on-dark);
-  font-size: clamp(1.95rem, 3.6vw, 3.1rem);
-}
-
-.video-strip {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 0.9rem;
-}
-
-.video-square {
-  position: relative;
-  aspect-ratio: 4 / 5;
-  border-radius: 2px;
-  overflow: hidden;
-  border: 1px solid rgba(240, 213, 140, 0.18);
-  background: var(--brand-darker);
-  cursor: pointer;
-  transition: border-color 0.28s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
-}
-
-.video-square:hover {
-  border-color: rgba(240, 213, 140, 0.5);
-}
-
-.video-square video {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.video-square-caption {
-  position: absolute;
-  inset: auto 0 0 0;
-  z-index: 3;
-  padding: 1.8rem 0.75rem 0.65rem;
-  background: linear-gradient(180deg, transparent 0%, rgba(20, 8, 6, 0.88) 100%);
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 0.4rem;
-}
-
-.video-square-caption strong {
-  font-family: var(--font-display);
-  font-style: italic;
-  font-size: 0.98rem;
-  font-weight: 400;
-  line-height: 1.15;
-  color: var(--on-dark);
-}
-
-.video-square-state {
-  display: none;
-  color: var(--accent);
-  flex: none;
-}
-
-.video-square.is-paused .video-square-state {
-  display: block;
-}
-
 /* ==========================================================================
    Home Section 4: 6-Language QR Menu Compact Showcase
    ========================================================================== */
@@ -964,29 +889,6 @@ h3,
    Dedicated Continuous Printed Menu Page (menu.html)
    ========================================================================== */
 
-.menu-hero {
-  background: var(--brand-dark);
-  background-image: var(--grain);
-  color: var(--on-dark);
-  padding: clamp(2.5rem, 5vw, 4rem) var(--gutter);
-}
-
-.menu-hero .eyebrow {
-  color: var(--accent);
-}
-
-.menu-hero h1 {
-  font-size: clamp(2.4rem, 4.8vw, 4.4rem);
-  line-height: 1;
-  letter-spacing: -0.04em;
-}
-
-.menu-hero p {
-  margin: 0.85rem 0 0;
-  max-width: 54ch;
-  color: var(--on-dark-muted);
-}
-
 .menu-jump-bar {
   position: sticky;
   top: var(--header-h, 66px);
@@ -995,14 +897,6 @@ h3,
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--edge);
   padding: 0.75rem var(--gutter);
-}
-
-.menu-jump-inner {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.85rem 1.25rem;
 }
 
 .menu-jump-links {
@@ -1035,12 +929,6 @@ h3,
 
 .menu-jump-link:hover {
   color: var(--spice);
-}
-
-.menu-search-wrap {
-  position: relative;
-  flex: 0 1 280px;
-  min-width: 210px;
 }
 
 .menu-search {
@@ -1126,13 +1014,6 @@ h3,
   border-bottom: 1px dashed var(--edge);
 }
 
-.menu-row-top {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 1rem;
-}
-
 .menu-row-name {
   font-family: var(--font-display);
   font-size: 1.24rem;
@@ -1171,12 +1052,6 @@ h3,
   font-size: 0.88rem;
   color: var(--ink-muted);
   line-height: 1.5;
-}
-
-.menu-row-rating {
-  font-size: 0.76rem;
-  color: var(--spice);
-  font-weight: 600;
 }
 
 .menu-hospitality-banner {
@@ -1504,15 +1379,6 @@ dialog.dish-dialog::backdrop {
   }
 
   /* Mobile video strip: bigger squares, next one peeks to signal swipe */
-  .video-strip {
-    grid-auto-columns: 68%;
-    gap: 0.7rem;
-    scroll-snap-type: x mandatory;
-  }
-
-  .video-square:hover {
-    transform: none;
-  }
 
   .visit-row {
     grid-template-columns: 1fr;
@@ -1611,19 +1477,9 @@ html[lang="ar"] * {
 }
 
 /* Menu: dotted leaders between dish name and price */
-.menu-row-top {
-  gap: 0.6rem;
-}
 
 .menu-row-name {
   flex: 0 1 auto;
-}
-
-.menu-row-leader {
-  flex: 1 1 1.25rem;
-  min-width: 1.25rem;
-  border-bottom: 2px dotted rgba(85, 68, 58, 0.42);
-  transform: translateY(-0.3em);
 }
 
 .menu-row {
@@ -1636,63 +1492,11 @@ html[lang="ar"] * {
 }
 
 /* Menu: "En Sevilenler" as a light printed shortlist (name ..... price) */
-.sig-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0 2.5rem;
-  border-top: 1px solid var(--brand-dark);
-}
-
-.sig-card {
-  display: flex;
-  align-items: baseline;
-  gap: 0.6rem;
-  padding: 0.95rem 0;
-  border-bottom: 1px solid var(--edge);
-  color: var(--ink);
-  text-decoration: none;
-}
-
-.sig-card:hover .sig-name {
-  color: var(--spice);
-}
-
-.sig-name {
-  font-family: var(--font-display);
-  font-size: 1.24rem;
-  line-height: 1.2;
-  transition: color 0.18s ease;
-}
-
-.sig-card::after {
-  content: "";
-  order: 1;
-  flex: 1 1 1rem;
-  min-width: 1rem;
-  border-bottom: 2px dotted rgba(85, 68, 58, 0.42);
-  transform: translateY(-0.3em);
-}
-
-.sig-price {
-  order: 2;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums lining-nums;
-  color: var(--brand-dark);
-  white-space: nowrap;
-}
-
-.sig-see {
-  display: none;
-}
 
 /* Menu: active category in the sticky jump bar */
 .menu-jump-link[aria-current="true"] {
   color: var(--brand-dark);
   border-bottom-color: var(--spice);
-}
-
-@media (max-width: 1080px) {
-
 }
 
 @media (max-width: 820px) {
@@ -1760,29 +1564,6 @@ html[lang="ru"] {
 }
 
 /* Menu page header: printed-menu masthead on paper */
-.menu-hero {
-  background: transparent;
-  color: var(--ink);
-  text-align: center;
-  padding-block: clamp(2.2rem, 5vw, 3.6rem) clamp(1.6rem, 3vw, 2.2rem);
-  padding-inline: 0;
-  margin-inline: var(--gutter);
-  border-bottom: 3px double var(--brand-dark);
-}
-
-.menu-hero .eyebrow {
-  color: var(--spice);
-  justify-content: center;
-}
-
-.menu-hero h1 {
-  color: var(--brand-dark);
-}
-
-.menu-hero p {
-  margin-inline: auto;
-  color: var(--ink-muted);
-}
 
 /* Map: warm it slightly toward the paper palette */
 .visit-map-card iframe {
@@ -1793,20 +1574,3 @@ html[lang="ru"] {
   text-underline-offset: 3px;
 }
 
-@media (max-width: 1080px) {
-  .sig-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 820px) {
-  .sig-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-@media (max-width: 560px) {
-  .video-strip {
-    grid-auto-columns: 62%;
-  }
-}

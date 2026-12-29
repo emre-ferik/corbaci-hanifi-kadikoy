@@ -1,7 +1,7 @@
-import { LANGUAGES } from './i18n.js?v=18';
+import { LANGUAGES } from './i18n.js?v=19';
 import {
   MENU_CATEGORIES, SIGNATURE_ID, text, itemName, itemDesc, catMeta, applyShared
-} from './site-data.js?v=18';
+} from './site-data.js?v=19';
 
 let currentLang = 'tr';
 try {
@@ -23,74 +23,15 @@ const normalize = (s) =>
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '');
 
+// The favourites are marked on their own rows instead of being listed twice.
+const favorites = new Set(MENU_CATEGORIES.find((c) => c.id === SIGNATURE_ID)?.items.map((i) => i.id));
+const CATEGORIES = MENU_CATEGORIES.filter((c) => c.id !== SIGNATURE_ID);
+
 const getDishName = (item) => itemName(item, currentLang);
 
 const getDishDesc = (item) => itemDesc(item, currentLang);
 
 const getCatMeta = (cat) => catMeta(cat, currentLang);
-
-// "En Sevilenler": compact signature cards (name + price) that link to the
-// full row in its own category, instead of repeating every description.
-function renderSignature(cat) {
-  const { label, subtitle } = getCatMeta(cat);
-
-  const section = document.createElement('section');
-  section.id = cat.id;
-  section.className = 'menu-cat-block';
-
-  const head = document.createElement('div');
-  head.className = 'menu-cat-head';
-  const h2 = document.createElement('h2');
-  h2.textContent = label;
-  const p = document.createElement('p');
-  p.textContent = subtitle;
-  head.append(h2, p);
-
-  const grid = document.createElement('div');
-  grid.className = 'sig-grid';
-
-  for (const item of cat.items) {
-    const card = document.createElement('a');
-    card.className = item.img ? 'sig-card has-img' : 'sig-card';
-    card.href = `#yemek-${item.id}`;
-
-    if (item.img) {
-      const img = document.createElement('img');
-      img.className = 'sig-img';
-      img.src = item.img;
-      img.alt = '';
-      img.loading = 'lazy';
-      img.decoding = 'async';
-      img.width = 640;
-      img.height = 640;
-      card.appendChild(img);
-    }
-
-    const name = document.createElement('span');
-    name.className = 'sig-name';
-    name.textContent = getDishName(item);
-    if (item.weight) {
-      const w = document.createElement('span');
-      w.className = 'menu-row-weight';
-      w.textContent = item.weight;
-      name.appendChild(w);
-    }
-
-    const price = document.createElement('span');
-    price.className = 'sig-price';
-    price.textContent = priceText(item);
-
-    const see = document.createElement('span');
-    see.className = 'sig-see';
-    see.textContent = t('sigSee');
-
-    card.append(name, price, see);
-    grid.appendChild(card);
-  }
-
-  section.append(head, grid);
-  return section;
-}
 
 // Large photo view for a dish (native <dialog>, closes on backdrop tap or Esc)
 let photoDialog = null;
@@ -151,7 +92,7 @@ function renderJumpLinks() {
   if (!nav) return;
   nav.replaceChildren();
 
-  for (const cat of MENU_CATEGORIES) {
+  for (const cat of CATEGORIES) {
     const { label } = getCatMeta(cat);
     const a = document.createElement('a');
     a.className = 'menu-jump-link';
@@ -170,15 +111,7 @@ function renderContinuousMenu() {
   const q = normalize((searchInput?.value ?? '').trim());
   let totalRendered = 0;
 
-  for (const cat of MENU_CATEGORIES) {
-    // Skip duplicate "En Sevilenler" when searching so results don't repeat
-    if (q && cat.id === SIGNATURE_ID) continue;
-
-    if (cat.id === SIGNATURE_ID) {
-      host.appendChild(renderSignature(cat));
-      continue;
-    }
-
+  for (const cat of CATEGORIES) {
     const matchingItems = q
       ? cat.items.filter((item) => {
           const hay = normalize(`${item.name} ${getDishName(item)} ${item.desc ?? ''} ${getDishDesc(item)}`);
@@ -204,16 +137,16 @@ function renderContinuousMenu() {
     head.append(h2, p);
     section.appendChild(head);
 
+    // Sections without a photo (drinks) are a plain list: name ..... price.
+    const plain = !cat.items.some((i) => i.img);
+    const shown = new Set();
     const grid = document.createElement('div');
-    grid.className = 'menu-list-grid';
+    grid.className = plain ? 'menu-list-grid is-plain' : 'menu-list-grid';
 
     for (const item of matchingItems) {
       const row = document.createElement('article');
       row.className = item.soldOut ? 'menu-row is-out' : 'menu-row';
       row.id = `yemek-${item.id}`;
-
-      const top = document.createElement('div');
-      top.className = 'menu-row-top';
 
       const nameWrap = document.createElement('h3');
       nameWrap.className = 'menu-row-name';
@@ -233,6 +166,13 @@ function renderContinuousMenu() {
         nameWrap.appendChild(w);
       }
 
+      if (favorites.has(item.id)) {
+        const tag = document.createElement('span');
+        tag.className = 'menu-row-tag';
+        tag.textContent = t('favTag');
+        nameWrap.appendChild(tag);
+      }
+
       const priceWrap = document.createElement('div');
       priceWrap.className = noPrice(item) ? 'menu-row-price is-ask' : 'menu-row-price';
       if (item.oldPrice && !noPrice(item)) {
@@ -245,52 +185,31 @@ function renderContinuousMenu() {
       price.textContent = priceText(item);
       priceWrap.appendChild(price);
 
-      const leader = document.createElement('span');
-      leader.className = 'menu-row-leader';
-      leader.setAttribute('aria-hidden', 'true');
-
-      top.append(nameWrap, leader, priceWrap);
-
-      // Rows with a photo: thumbnail on the side, opens large on tap.
-      let body = row;
-      if (item.img) {
-        row.classList.add('has-img');
-        const thumb = document.createElement('button');
-        thumb.type = 'button';
-        thumb.className = 'menu-row-thumb';
-        thumb.setAttribute('aria-label', getDishName(item));
-        const img = document.createElement('img');
-        img.src = item.img;
-        img.alt = '';
-        img.loading = 'lazy';
-        img.decoding = 'async';
-        img.width = 640;
-        img.height = 640;
-        thumb.appendChild(img);
-        thumb.addEventListener('click', () => openPhoto(item));
-        body = document.createElement('div');
-        body.className = 'menu-row-body';
-        row.append(thumb, body);
-      }
-      // Same indent for dishes without a photo: a striped tile with the monogram.
-      if (!item.img && cat.items.some((i) => i.img)) {
-        row.classList.add('has-img');
-        const blank = document.createElement('span');
-        blank.className = 'menu-row-blank';
-        blank.setAttribute('aria-hidden', 'true');
-        blank.textContent = 'ÇH';
-        body = document.createElement('div');
-        body.className = 'menu-row-body';
-        row.append(blank, body);
-      }
-      body.appendChild(top);
-
+      const body = document.createElement('div');
+      body.className = 'menu-row-body';
+      body.appendChild(nameWrap);
       const descText = getDishDesc(item);
       if (descText) {
         const desc = document.createElement('p');
         desc.className = 'menu-row-desc';
         desc.textContent = descText;
         body.appendChild(desc);
+      }
+      body.appendChild(priceWrap);
+      row.appendChild(body);
+
+      // Several soups and wraps share one picture; show it once per section.
+      if (item.img && !shown.has(item.img)) {
+        shown.add(item.img);
+        const thumb = document.createElement('button');
+        thumb.type = 'button';
+        thumb.className = 'menu-row-thumb';
+        thumb.setAttribute('aria-label', getDishName(item));
+        const img = document.createElement('img');
+        Object.assign(img, { src: item.img, alt: '', loading: 'lazy', decoding: 'async', width: 640, height: 640 });
+        thumb.appendChild(img);
+        thumb.addEventListener('click', () => openPhoto(item));
+        row.appendChild(thumb);
       }
 
       grid.appendChild(row);
@@ -336,16 +255,6 @@ function applyLang(lang) {
   });
 
   applyShared(currentLang);
-
-  document.querySelectorAll('[data-home-link]').forEach((a) => {
-    a.href = `index.html?lang=${currentLang}`;
-  });
-  document.querySelectorAll('[data-home-contact]').forEach((a) => {
-    a.href = `index.html?lang=${currentLang}#iletisim`;
-  });
-  document.querySelectorAll('[data-qr-link]').forEach((a) => {
-    a.href = `qr-menu.html?lang=${currentLang}`;
-  });
 
   const search = document.getElementById('menu-search');
   if (search) search.placeholder = t('searchPlaceholder');

@@ -1,7 +1,7 @@
-import { LANGUAGES } from './i18n.js?v=18';
+import { LANGUAGES } from './i18n.js?v=19';
 import {
   MENU_CATEGORIES, PICKS, SIGNATURE_ID, text, itemName, catMeta, statusText, phoneIntl, applyShared
-} from './site-data.js?v=18';
+} from './site-data.js?v=19';
 
 let currentLang = 'tr';
 try {
@@ -95,9 +95,6 @@ function applyLanguage(lang) {
   const waNote = document.getElementById('wa-note');
   if (waNote) waNote.placeholder = t('waNotePh');
 
-  document.querySelectorAll('[data-menu-link]').forEach((a) => {
-    a.href = `menu.html?lang=${currentLang}`;
-  });
   renderPicks();
   renderCatIndex();
   updateLiveStatus();
@@ -128,65 +125,6 @@ function initVideos() {
       else heroVideo.pause();
       syncHeroBtn();
     });
-  }
-
-  // Kitchen clips: a tap pauses or plays each one
-  const squareCards = Array.from(document.querySelectorAll('[data-square-video]'));
-
-  const syncSquare = (card) => {
-    const v = card.querySelector('video');
-    if (v) card.classList.toggle('is-paused', v.paused);
-  };
-
-  squareCards.forEach((card) => {
-    const v = card.querySelector('video');
-    if (!v) return;
-    if (prefersReduced) v.pause();
-    syncSquare(card);
-
-    v.addEventListener('play', () => syncSquare(card));
-    v.addEventListener('pause', () => syncSquare(card));
-
-    const toggle = () => {
-      if (v.paused) {
-        delete card.dataset.userPaused;
-        v.play().catch(() => {});
-      } else {
-        card.dataset.userPaused = 'true';
-        v.pause();
-      }
-      syncSquare(card);
-    };
-
-    card.addEventListener('click', toggle);
-    card.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        toggle();
-      }
-    });
-  });
-
-  // Lazy play: square videos load and play only while on screen (saves data on mobile)
-  if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          const card = entry.target;
-          const v = card.querySelector('video');
-          if (!v) continue;
-          if (entry.isIntersecting) {
-            if (!prefersReduced && !card.dataset.userPaused) v.play().catch(() => {});
-          } else if (!v.paused) {
-            v.pause();
-          }
-        }
-      },
-      { rootMargin: '120px 0px', threshold: 0.15 }
-    );
-    squareCards.forEach((card) => io.observe(card));
-  } else if (!prefersReduced) {
-    squareCards.forEach((card) => card.querySelector('video')?.play().catch(() => {}));
   }
 }
 
