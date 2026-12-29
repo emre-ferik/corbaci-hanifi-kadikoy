@@ -712,17 +712,19 @@ dialog.video-dialog::backdrop { background: rgba(9, 8, 7, 0.94); }
 }
 
 /* ==========================================================================
-   v17 "Perde" (29.12.2026): girişte kutnu perde açılır (perde.js), arkasından
+   v17 "Perde" (29.12.2026): girişte tiyatro perdesi açılır (perde.js), arkasından
    tam ekran mutfak videosu çıkar.
    ========================================================================== */
-.perde { position: fixed; inset: 0; z-index: 500; display: grid; place-items: center; background: var(--kutnu); cursor: pointer; }
+.perde { position: fixed; inset: 0; z-index: 500; display: grid; place-items: center; background: #0c0205; cursor: pointer; }
+.perde.is-plain { background: repeating-linear-gradient(90deg, #15030a 0, #4a0c14 17px, #15030a 34px); }
 .perde.is-drawn { background: none; }
 .perde.is-open { pointer-events: none; }
 .perde.is-fade { opacity: 0; transition: opacity 0.6s ease; pointer-events: none; }
 .perde canvas { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; }
-.perde-etiket { position: relative; display: grid; justify-items: center; gap: 0.5rem; padding: 1.5rem 2.2rem 1.3rem; background: var(--gece); color: #f7ecd6; outline: 1px solid var(--brass); outline-offset: -8px; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5); direction: ltr; text-align: center; transition: opacity 0.45s ease, scale 0.6s var(--ease-out); }
-.perde-etiket b { font: 400 clamp(2rem, 8vw, 3.4rem)/1.05 var(--font-display); letter-spacing: -0.02em; }
-.perde-etiket span { color: var(--brass-hi); font-weight: 600; font-size: 0.95rem; }
+.perde-etiket { position: relative; display: grid; justify-items: center; gap: 0.7rem; padding: 3rem 2.5rem; color: #f3dfb4; background: radial-gradient(closest-side, rgba(20, 2, 6, 0.72), rgba(20, 2, 6, 0.4) 60%, transparent); direction: ltr; text-align: center; animation: perde-isim 0.9s 0.35s var(--ease-out) both; transition: opacity 0.45s ease, scale 0.6s var(--ease-out); }
+@keyframes perde-isim { from { opacity: 0; translate: 0 10px; } }
+.perde-etiket b { font: 400 clamp(2.6rem, 11.5vw, 5.4rem)/1.05 var(--font-display); letter-spacing: -0.02em; text-shadow: 0 2px 18px rgba(0, 0, 0, 0.6); white-space: nowrap; }
+.perde-etiket span { color: #dcc08a; font-weight: 600; font-size: 1.02rem; }
 .perde.is-open .perde-etiket { opacity: 0; scale: 1.14; }
 
 .perde-kapali .stage-copy > * { animation-play-state: paused; }
