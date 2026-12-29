@@ -1,8 +1,8 @@
 // Shop panel. Edits a draft of assets/data/site.json in this browser and
 // publishes it as one commit, which puts it live through GitHub Pages.
-import { UI_STRINGS } from './i18n.js?v=19';
-import { LOCAL, saveVideo, loadVideo, dropVideo, videoUrl } from './video-store.js?v=19';
-import { DATA_URL, DRAFT_KEY, SITE, hoursText } from './site-data.js?v=19';
+import { UI_STRINGS } from './i18n.js?v=20';
+import { LOCAL, saveVideo, loadVideo, dropVideo, videoUrl } from './video-store.js?v=20';
+import { DATA_URL, DRAFT_KEY, SITE, hoursText } from './site-data.js?v=20';
 
 const REPO = 'emre-ferik/corbaci-hanifi-kadikoy';
 const API = `https://api.github.com/repos/${REPO}`;
@@ -16,6 +16,8 @@ const HALF_HOURS = Array.from({ length: 48 }, (_, i) => `${String(i >> 1).padSta
 const TEXT_GROUPS = [
   ['Açılış', [['heroEyebrow', 'Üst satır'], ['heroTitle', 'Büyük başlık'], ['heroDesc', 'Açıklama'], ['since1985', 'Kuruluş yazısı']]],
   ['En sevilenler', [['featuredHeading', 'Başlık']]],
+  ['Bugün ne yesek', [['mealHeading', 'Başlık'], ['mealNote', 'Açıklama']]],
+  ['Ana sayfadaki videolar', [['homeVideos', 'Başlık']]],
   ['Adres bölümü', [['visitHeading', 'Başlık'], ['signCaption', 'Fotoğraf altı yazısı'], ['visitPayVal', 'Ödeme yolları'], ['visitPressVal', 'Basında']]],
   ['Menü sayfası', [['menuHeading', 'Başlık'], ['menuLead', 'Açıklama'], ['hospitalityText', 'İkram notu']]],
   ['Sayfa altı', [['footerDesc', 'Kısa tanıtım']]]

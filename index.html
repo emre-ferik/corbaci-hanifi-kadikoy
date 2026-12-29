@@ -24,7 +24,7 @@
   <link rel="preload" as="image" href="assets/video/hero-mutfak-poster.webp?v=1" fetchpriority="high">
   <link rel="preload" href="assets/data/site.json" as="fetch" crossorigin>
   <link rel="stylesheet" href="assets/css/styles.css?v=13">
-  <link rel="stylesheet" href="assets/css/theme-gece.css?v=11">
+  <link rel="stylesheet" href="assets/css/theme-gece.css?v=12">
 
   <script type="application/ld+json">
   {
@@ -143,10 +143,40 @@
         <a class="btn btn-outline-dark btn-go" href="menu.html" data-i18n="galleryBtn">Tüm menüyü gör</a>
       </div>
       <div id="picks-grid" class="picks-grid"></div>
-      <ul id="cat-index" class="cat-index"></ul>
     </section>
 
-    <!-- 3. Address and map -->
+    <!-- 3. One chapter per menu section: clip, then dishes with prices (app.js) -->
+    <section class="section chapter is-dark" data-chapter="corbalar"></section>
+    <section class="section chapter is-flipped" data-chapter="lahmacun-pideler"></section>
+
+    <section id="meal" class="section meal" aria-labelledby="meal-heading">
+      <div class="meal-text">
+        <h2 id="meal-heading" class="section-heading" data-i18n="mealHeading">Bugün ne yesek?</h2>
+        <p class="chapter-note" data-i18n="mealNote">Bir çorba, bir de ana yemek. Beğenmezsen değiştir.</p>
+        <button id="meal-again" class="btn btn-primary" type="button" data-i18n="mealAgain">Başka bir şey öner</button>
+      </div>
+      <div id="meal-cards" class="meal-cards" aria-live="polite"></div>
+    </section>
+
+    <section class="section chapter" data-chapter="kebaplar"></section>
+    <section class="section chapter is-dark is-flipped" data-chapter="yoresel"></section>
+
+    <!-- 4. The shop's own videos (managed from the panel) -->
+    <section id="home-videos" class="section home-videos" aria-labelledby="home-videos-heading">
+      <div class="section-header">
+        <h2 id="home-videos-heading" class="section-heading" data-i18n="homeVideos">Mutfaktan videolar</h2>
+        <a class="btn btn-outline-dark btn-go" href="videolar.html" data-i18n="chapterAll">Hepsini gör</a>
+      </div>
+      <ul id="home-video-grid" class="home-video-grid"></ul>
+    </section>
+
+    <section class="section more is-dark" aria-labelledby="more-heading">
+      <h2 id="more-heading" class="section-heading" data-i18n="moreHeading">Menüde dahası var</h2>
+      <ul id="cat-index" class="cat-index"></ul>
+      <a class="btn btn-primary btn-go" href="menu.html" data-i18n="galleryBtn">Tüm menüyü gör</a>
+    </section>
+
+    <!-- 5. Address and map -->
     <section id="iletisim" class="section visit-band reveal" aria-labelledby="visit-heading">
       <div class="visit-grid">
         <figure class="visit-photo">
@@ -292,7 +322,7 @@
     </a>
   </nav>
 
-  <script type="module" src="assets/js/app.js?v=19"></script>
-<script type="module" src="assets/js/ambient.js?v=7"></script>
+  <script type="module" src="assets/js/app.js?v=20"></script>
+<script type="module" src="assets/js/ambient.js?v=8"></script>
 </body>
 </html>

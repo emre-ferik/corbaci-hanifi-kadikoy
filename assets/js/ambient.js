@@ -1,5 +1,5 @@
 // Light snowfall. Respects prefers-reduced-motion; pauses in hidden tabs.
-import { SITE } from './site-data.js?v=19';
+import { SITE } from './site-data.js?v=20';
 
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
